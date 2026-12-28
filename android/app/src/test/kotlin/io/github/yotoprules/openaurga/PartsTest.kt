@@ -62,6 +62,15 @@ class PartsTest {
         assertEquals(listOf(3, 16, 33, 124, 41, 54, 31, 0, 8), TouchReports.single(TouchReports.Finger(0, 0.5f, 0.5f, true)).take(9).map { it.toInt() and 255 })
     }
 
+    @Test fun `a touchscreen covers the black bars that are cut off`() {
+        // A desktop of 1600x900 in a signal of 1600x1200.
+        assertEquals(0.125f, TouchReports.withBars(0f, 150, 900, 1200), 1e-6f)
+        assertEquals(0.5f, TouchReports.withBars(0.5f, 150, 900, 1200), 1e-6f)
+        assertEquals(0.875f, TouchReports.withBars(1f, 150, 900, 1200), 1e-6f)
+        assertEquals(0.3f, TouchReports.withBars(0.3f, 0, 1600, 1600), 1e-6f)
+        assertEquals(0.3f, TouchReports.withBars(0.3f, 0, 0, 0), 1e-6f)
+    }
+
     @Test fun `only newer versions with an app for Android count`() {
         fun release(tag: String, vararg files: String) = """{"tag_name":"$tag","assets":[${files.joinToString { """{"name":"$it"}""" }}]}"""
         val list = "[${release("v0.7.0", "OpenAurga-setup.exe")},${release("v0.6.0", "OpenAurga.apk")},${release("v0.10.0", "OpenAurga.apk")},${release("odd", "x.apk")}]"

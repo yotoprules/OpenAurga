@@ -62,7 +62,10 @@ class MainActivity : Activity() {
     /** Takes the colours that fit the settings. Views made before keep theirs. */
     private fun useLook() {
         val dark = Look.isDark(store.theme, resources.configuration)
-        setTheme(if (dark) R.style.Dark else R.style.Light)
+        val style = if (dark) R.style.Dark else R.style.Light
+        setTheme(style)
+        // Android only adds a theme to the ones before it. Going back to the first then gives controls the colours of the other.
+        theme.setTo(resources.newTheme().apply { applyStyle(style, true) })
         look = Look(this, dark)
         window.setBackgroundDrawable(ColorDrawable(look.p.page))
     }

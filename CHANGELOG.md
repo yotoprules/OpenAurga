@@ -1,6 +1,6 @@
 # Changes
 
-## 0.5.0
+## 0.5.1
 
 OpenAurga now also runs on Android phones and tablets, from Android 8.
 

@@ -154,6 +154,7 @@ class SessionScreen(
         }
         activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         build(resources.configuration)
+        logTouch()
         describeTouch()
     }
 
@@ -555,7 +556,14 @@ class SessionScreen(
         }
         val fingers = (0 until min(e.pointerCount, 4)).map { i ->
             val (px, py) = view.toDesktop(e.getX(i), e.getY(i))
-            TouchReports.Finger(e.getPointerId(i), px.coerceIn(0f, 1f), py.coerceIn(0f, 1f), gone != -2 && gone != i)
+            val (x, y) = px.coerceIn(0f, 1f) to py.coerceIn(0f, 1f)
+            val down = gone != -2 && gone != i
+            if (store.touch == Touch.WINDOWS) {
+                val (left, top, w, h) = desktop
+                TouchReports.Finger(e.getPointerId(i), TouchReports.withBars(x, left, w, size.first), TouchReports.withBars(y, top, h, size.second), down)
+            } else {
+                TouchReports.Finger(e.getPointerId(i), x, y, down)
+            }
         }
         val reports = if (store.touch == Touch.WINDOWS) TouchReports.windows(fingers, e.eventTime) else listOf(TouchReports.single(fingers.first()))
         reports.forEach { Native.report(session, it) }
@@ -732,9 +740,12 @@ class SessionScreen(
 
     override fun changed() {
         store.save()
+        logTouch()
         describeTouch()
         arrange()
     }
+
+    private fun logTouch() = Log.line("touch: ${store.touch}, relative mouse: ${store.relative}")
 
     private fun describeTouch() {
         hint.text = if (store.touch.ordinal > Touch.DIRECT.ordinal) {
@@ -784,6 +795,12 @@ class SessionScreen(
 /** Reports of the two touchscreens that the AURGA can pretend to be. */
 object TouchReports {
     class Finger(val id: Int, val x: Float, val y: Float, val down: Boolean)
+
+    /**
+     * A place on the desktop, in 0..1, as a place on the whole screen, whose black bars aren't shown.
+     * Windows takes a touchscreen to cover those too, while a mouse only covers the desktop.
+     */
+    fun withBars(at: Float, start: Int, length: Int, whole: Int) = if (whole > 0) (start + at * length) / whole else at
 
     private fun ByteArray.put(at: Int, value: Int) {
         this[at] = value.toByte()
