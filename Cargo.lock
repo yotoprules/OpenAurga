@@ -648,7 +648,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "openaurga-client"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "getrandom 0.2.17",
  "if-addrs",
@@ -658,7 +658,7 @@ dependencies = [
 
 [[package]]
 name = "openaurga-linux"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "aes",
  "cc",
@@ -677,7 +677,7 @@ dependencies = [
 
 [[package]]
 name = "openaurga-probe"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "getrandom 0.2.17",
  "openaurga-client",
@@ -687,7 +687,7 @@ dependencies = [
 
 [[package]]
 name = "openaurga-proto"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "aes",
  "ctr",
@@ -696,7 +696,7 @@ dependencies = [
 
 [[package]]
 name = "openaurga-ui"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "egui",
  "openaurga-client",
@@ -704,7 +704,7 @@ dependencies = [
 
 [[package]]
 name = "openaurga-windows"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "egui",
  "openaurga-client",

@@ -1,13 +1,13 @@
 # Changes
 
-## 0.4.0
+## 0.4.1
 
 OpenAurga now also runs on Linux.
 
 - One file for all distributions with glibc 2.28 or newer, such as Ubuntu 20.04, Debian 11 and anything newer, on 64-bit Intel and AMD processors
 - The same features and look as on Windows
 - Works on Wayland and X11. In full screen, the Windows key and Alt+Tab go to the connected computer
-- Decodes video on Intel, AMD and NVIDIA graphics cards, or on the processor
+- Decodes video on Intel, AMD and NVIDIA graphics cards, or on the processor. Decoding on a graphics card is untested on Linux so far
 
 Nothing changes on Windows.
 

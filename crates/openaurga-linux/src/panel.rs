@@ -19,6 +19,7 @@ pub struct Panel {
     pub cursor: CursorIcon,
     /// When the interface wants to be drawn again by itself, as for animations.
     pub again: Option<Instant>,
+    modifiers: egui::Modifiers,
 }
 
 impl Panel {
@@ -34,6 +35,7 @@ impl Panel {
             began: Instant::now(),
             cursor: CursorIcon::Default,
             again: None,
+            modifiers: egui::Modifiers::NONE,
         })
     }
 
@@ -54,7 +56,11 @@ impl Panel {
         let scale = self.scale();
         let (w, h) = window_size(self.window);
         let dark = unsafe { SDL_GetSystemTheme() } == SDL_SYSTEM_THEME_DARK;
-        self.events.insert(0, Event::ModifiersChanged(modifiers()));
+        // Any event makes the interface draw once more, so this one only goes in when needed.
+        let modifiers = modifiers();
+        if std::mem::replace(&mut self.modifiers, modifiers) != modifiers {
+            self.events.insert(0, Event::ModifiersChanged(modifiers));
+        }
         let mut input = egui::RawInput {
             screen_rect: Some(Rect::from_min_size(pos2(0.0, 0.0), vec2(w as f32, h as f32) / scale)),
             time: Some(self.began.elapsed().as_secs_f64()),
