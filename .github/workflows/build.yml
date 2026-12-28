@@ -1,0 +1,74 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TARGET: x86_64-pc-windows-gnu
+
+jobs:
+  windows:
+    name: Windows program and installer
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install tools
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add "$TARGET"
+          sudo apt-get update
+          sudo apt-get install -y gcc-mingw-w64-x86-64 nsis
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+      - name: Build the program
+        run: cargo build --release --locked --target "$TARGET" -p openaurga-windows
+
+      - name: Make the installer and zip
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "openaurga-windows").version')
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but Cargo.toml says $version"
+            exit 1
+          fi
+          makensis -V2 "-DVERSION=$version" installer/openaurga.nsi
+          mkdir dist
+          mv target/OpenAurga-setup.exe dist/
+          zip -j dist/OpenAurga-portable.zip "target/$TARGET/release/openaurga.exe" LICENSE NOTICE.md THIRD-PARTY-LICENSES.txt
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: OpenAurga-windows
+          path: dist/
+          if-no-files-found: error
+
+  # A tag such as v0.3.0 also makes a draft release, which stays hidden until someone publishes it.
+  release:
+    name: Draft release
+    needs: windows
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: OpenAurga-windows
+          path: dist
+
+      - name: Create the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --draft --prerelease --verify-tag --generate-notes --title "OpenAurga ${GITHUB_REF_NAME#v}"

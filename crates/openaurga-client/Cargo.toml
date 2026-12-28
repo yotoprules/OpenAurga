@@ -1,0 +1,13 @@
+[package]
+name = "openaurga-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Finds an AURGA Viewer, keeps a session with it and hands out video and sound"
+
+[dependencies]
+openaurga-proto = { path = "../openaurga-proto" }
+getrandom = "0.2"
+if-addrs = "0.13"
+socket2 = "0.5"

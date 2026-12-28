@@ -1,0 +1,13 @@
+[package]
+name = "openaurga-probe"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Command line check of the AURGA Viewer local network protocol"
+
+[dependencies]
+openaurga-proto = { path = "../openaurga-proto" }
+openaurga-client = { path = "../openaurga-client" }
+getrandom = "0.2"
+rpassword = "7"
