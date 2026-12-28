@@ -3,7 +3,10 @@
 //! The program around it feeds in what happened and carries out the returned [`Action`]s.
 
 pub mod look;
+pub mod menu;
+pub mod over;
 pub mod settings;
+pub mod shape;
 pub mod update;
 
 use openaurga_client::discover::{parse_place, Device};
@@ -18,6 +21,7 @@ use std::time::{Duration, Instant};
 pub const SHAPES: [&str; 5] = ["As sent", "16:10", "16:9", "4:3", "21:9"];
 pub const QUALITIES: [&str; 4] = ["Internet (lowest)", "Streaming", "HD", "Game (highest)"];
 pub const MAX_PASSCODE: usize = 16;
+const SAME_AS_SYSTEM: &str = if cfg!(windows) { "Same as Windows" } else { "Same as system" };
 const NOTICE_TIME: Duration = Duration::from_secs(5);
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -59,6 +63,8 @@ enum Dialog {
 
 pub struct Screens {
     pub settings: Settings,
+    /// Whether the display can show a picture partway through another. If not, nothing offers it.
+    pub can_tear: bool,
     version: &'static str,
     page: Page,
     dialog: Option<Dialog>,
@@ -85,6 +91,7 @@ impl Screens {
     pub fn new(settings: Settings, version: &'static str) -> Self {
         Self {
             settings,
+            can_tear: true,
             version,
             page: Page::Devices,
             dialog: None,
@@ -216,12 +223,7 @@ impl Screens {
     // Drawing
 
     pub fn show(&mut self, ui: &mut Ui) -> Vec<Action> {
-        let theme = match self.settings.theme {
-            Theme::System => egui::ThemePreference::System,
-            Theme::Light => egui::ThemePreference::Light,
-            Theme::Dark => egui::ThemePreference::Dark,
-        };
-        ui.ctx().set_theme(theme);
+        ui.ctx().set_theme(look::preference(self.settings.theme));
         let p = of(ui);
         let side = egui::Frame::new().fill(p.side).inner_margin(egui::Margin::symmetric(12, 18));
         egui::Panel::left("side").exact_size(196.0).resizable(false).show_separator_line(false).frame(side).show(ui, |ui| self.side(ui));
@@ -426,7 +428,7 @@ impl Screens {
         let s = &mut self.settings;
         section(ui, "Appearance", |ui| {
             row(ui, "Theme", "", |ui| {
-                for (theme, name) in [(Theme::Dark, "Dark"), (Theme::Light, "Light"), (Theme::System, "Same as Windows")] {
+                for (theme, name) in [(Theme::Dark, "Dark"), (Theme::Light, "Light"), (Theme::System, SAME_AS_SYSTEM)] {
                     ui.selectable_value(&mut s.theme, theme, name);
                 }
             });
@@ -457,7 +459,9 @@ impl Screens {
                 "Cut off black bars",
                 "Keeps the mouse in line when the computer adds bars around its desktop. Films with their own bars can confuse it.",
             );
-            switch_row(ui, &mut s.tear, "Lowest delay in full screen", "Shows each picture at once. Fast movement may show a tear.");
+            if self.can_tear {
+                switch_row(ui, &mut s.tear, "Lowest delay in full screen", "Shows each picture at once. Fast movement may show a tear.");
+            }
             row(ui, "Decode video on", "Use the processor if the picture is broken.", |ui| {
                 ui.selectable_value(&mut s.decode_on_processor, true, "Processor");
                 ui.selectable_value(&mut s.decode_on_processor, false, "Graphics card");

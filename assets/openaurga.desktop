@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=OpenAurga
+Comment=Unofficial client for AURGA Viewer
+Exec=openaurga
+Icon=openaurga
+Terminal=false
+Categories=Network;RemoteAccess;
+Keywords=AURGA;HDMI;KVM;remote;
+StartupWMClass=openaurga

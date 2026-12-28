@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/*"]
 
 [workspace.package]
-version = "0.3.1"
+version = "0.4.0"
 edition = "2021"
 license = "GPL-3.0-only"
 
@@ -14,3 +14,10 @@ lto = true
 # The picture tests go through many full-size pictures.
 [profile.test]
 opt-level = 2
+
+# For trying things out without the wait for a release build.
+[profile.quick]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true

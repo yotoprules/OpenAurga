@@ -2,7 +2,7 @@
 
 An open source client for [AURGA Viewer](https://www.aurga.com), the small HDMI and USB device that lets you see and control another computer. It works on your local network, without an AURGA account.
 
-**This is an early beta for Windows.** It has been used with one device, on firmware 5.0.0.0. Linux and Android versions are planned.
+**This is an early beta for Windows and Linux.** It has been used with one device, on firmware 5.0.0.0. An Android version is planned.
 
 OpenAurga is not made or supported by AURGA.
 
@@ -17,10 +17,12 @@ OpenAurga is not made or supported by AURGA.
 
 ## Getting started
 
-You need Windows 10 or 11 and an AURGA Viewer that is already set up on your network. Its first setup, including Wi-Fi, still needs the official app.
+You need Windows 10 or 11, or Linux on a 64-bit Intel or AMD processor, and an AURGA Viewer that is already set up on your network. Its first setup, including Wi-Fi, still needs the official app.
 
-1. Download the newest version from the [Releases page](https://github.com/yotoprules/OpenAurga/releases). Take the installer, `OpenAurga-setup.exe`, or the zip file, which you can unpack anywhere.
-2. Run it. Windows may warn about an unknown publisher, because the program isn't signed. Choose **More info**, then **Run anyway**.
+1. Download the newest version from the [Releases page](https://github.com/yotoprules/OpenAurga/releases). For Windows, take the installer, `OpenAurga-setup.exe`, or the zip file, which you can unpack anywhere. For Linux, take `OpenAurga-x86_64.AppImage`.
+2. Run it.
+   - Windows may warn about an unknown publisher, because the program isn't signed. Choose **More info**, then **Run anyway**.
+   - On Linux, first allow the file to run, in its properties or with `chmod +x OpenAurga-x86_64.AppImage`. If your system can't open AppImages, start it with `--appimage-extract-and-run`.
 3. Your AURGA should appear in the list. If it doesn't, choose **Add by address** and type its IP address.
 4. Choose **Connect** and type the passcode.
 
@@ -44,21 +46,34 @@ OpenAurga talks to your AURGA, with two exceptions:
 - When it starts, it asks GitHub whether there is a newer version. You can turn this off in the settings. It never downloads or installs anything by itself.
 - **Check for new firmware** asks aurga.com for the newest version number, only when you choose it.
 
-If you let it remember a passcode, Windows encrypts it for your user account. Settings are in `%APPDATA%\OpenAurga`. The log, `openaurga-log.txt`, is beside the program and never holds passcodes, typed text or pictures.
+If you let it remember a passcode on Windows, Windows encrypts it for your user account. On Linux it is encrypted with a key from your desktop's keyring. **Without a keyring, the passcode is stored unencrypted**, in a file that only your user account can read.
+
+| | Settings | Log |
+|---|---|---|
+| Windows | `%APPDATA%\OpenAurga` | `openaurga-log.txt`, beside the program |
+| Linux | `~/.config/openaurga` | `~/.local/state/openaurga/openaurga-log.txt` |
+
+The log never holds passcodes, typed text or pictures.
 
 ## Reporting a problem
 
-Open an issue and say what you did, what happened, your Windows version and your AURGA's firmware version. The log helps a lot. Never post your passcode.
+Open an issue and say what you did, what happened, your version of Windows or Linux and your AURGA's firmware version. The log helps a lot. Never post your passcode.
 
 ## Building
 
 You need [Rust](https://rustup.rs).
 
 - On Windows: `cargo build --release`
-- For the installer, also run `makensis -DVERSION=0.3.1 installer/openaurga.nsi` with [NSIS](https://nsis.sourceforge.io). On Windows, add `-DEXE=` with the path of the program you built
+- For the installer, also run `makensis -DVERSION=0.4.0 installer/openaurga.nsi` with [NSIS](https://nsis.sourceforge.io). On Windows, add `-DEXE=` with the path of the program you built
 - On Linux, for Windows: install MinGW-w64, run `rustup target add x86_64-pc-windows-gnu`, then `cargo build --release --target x86_64-pc-windows-gnu`
+- On Linux, for Linux: see below
 
-Run the tests with `cargo test`. `python tests/run.py target/release/openaurga-probe` also tries the connection against a simulated device, and needs ffmpeg, openssl and pexpect.
+The Linux program brings its own SDL and a small part of FFmpeg. On Ubuntu 24.04, install the packages listed in `tools/linux/packages.txt`, then `pip install ziglang` and `cargo install cargo-zigbuild`. After that:
+
+- `tools/linux/build.sh` builds a program that runs on older systems too, and `tools/linux/appimage.sh` packs it into an AppImage
+- `cargo build -p openaurga-linux` builds one for your own computer, once `tools/linux/headers.sh` and `tools/linux/ffmpeg.sh` have run
+
+Run the tests with `cargo test`. Leave out the Linux program with `--workspace --exclude openaurga-linux` if you haven't set up its build. `python tests/run.py target/release/openaurga-probe` also tries the connection against a simulated device, and needs ffmpeg, openssl and pexpect.
 
 | Folder | |
 |---|---|
@@ -66,6 +81,7 @@ Run the tests with `cargo test`. `python tests/run.py target/release/openaurga-p
 | `crates/openaurga-client` | finds a device, keeps the session going and queues input |
 | `crates/openaurga-ui` | device list, settings and help, drawn with egui |
 | `crates/openaurga-windows` | the Windows program |
+| `crates/openaurga-linux` | the Linux program |
 | `crates/openaurga-probe` | command line tool that tests a connection to a real device |
 | `docs/protocol.md` | how the device's network protocol works |
 | `tests` | a simulated device, and tests that use it |

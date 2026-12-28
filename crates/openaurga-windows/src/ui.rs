@@ -4,7 +4,7 @@ use crate::audio::{self, AudioMsg};
 use crate::log::{self, log};
 use crate::menu::{self, Choice, MouseMode, Now};
 use crate::panel::{self, Panel};
-use crate::screen::{client_size, fit, shape};
+use crate::screen::client_size;
 use crate::video::{self, Shared, VideoMsg};
 use crate::{net, settings};
 use openaurga_client::discover::{discover, nearby, parse_place};
@@ -13,6 +13,7 @@ use openaurga_client::link::Link;
 use openaurga_client::scancode::to_hid;
 use openaurga_client::{wake_computer, Client, Event, Options, State, Stats, Target};
 use openaurga_ui::settings::{SavedDevice, Settings};
+use openaurga_ui::shape::{fit, shape};
 use openaurga_ui::{Action, Screens};
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashSet;
@@ -1023,6 +1024,7 @@ impl App {
                     },
                     quality: o.quality,
                     can_wake: flags & 4 != 0,
+                    can_tear: screens.can_tear,
                     settings: screens.settings.clone(),
                 }
             };

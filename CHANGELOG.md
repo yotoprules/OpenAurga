@@ -1,5 +1,18 @@
 # Changes
 
+## 0.4.0
+
+OpenAurga now also runs on Linux.
+
+- One file for all distributions with glibc 2.28 or newer, such as Ubuntu 20.04, Debian 11 and anything newer, on 64-bit Intel and AMD processors
+- The same features and look as on Windows
+- Works on Wayland and X11. In full screen, the Windows key and Alt+Tab go to the connected computer
+- Decodes video on Intel, AMD and NVIDIA graphics cards, or on the processor
+
+Nothing changes on Windows.
+
+**Download** `OpenAurga-setup.exe` or `OpenAurga-portable.zip` for Windows, or `OpenAurga-x86_64.AppImage` for Linux. On Linux, allow the file to run in its properties, or with `chmod +x`, and open it.
+
 ## 0.3.1
 
 The first beta, for Windows 10 and 11.

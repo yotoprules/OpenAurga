@@ -57,6 +57,15 @@ pub fn of(ui: &egui::Ui) -> Palette {
     palette(ui.visuals().dark_mode)
 }
 
+/// What egui calls this setting.
+pub fn preference(theme: crate::settings::Theme) -> egui::ThemePreference {
+    match theme {
+        crate::settings::Theme::System => egui::ThemePreference::System,
+        crate::settings::Theme::Light => egui::ThemePreference::Light,
+        crate::settings::Theme::Dark => egui::ThemePreference::Dark,
+    }
+}
+
 /// The font family for titles and names.
 pub fn bold() -> FontFamily {
     FontFamily::Name("bold".into())

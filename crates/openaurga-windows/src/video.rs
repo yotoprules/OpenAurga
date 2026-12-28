@@ -2,9 +2,9 @@
 
 use crate::decoder::Decoder;
 use crate::log::log;
-use crate::measure::{Measure, SendInput};
 use crate::screen::Screen;
 use openaurga_client::bars::{Area, BarFinder, Luma};
+use openaurga_client::measure::{Measure, SendInput};
 use openaurga_client::{is_keyframe, without_reordering};
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering::Relaxed};
 use std::sync::mpsc::{channel, Receiver, Sender};
