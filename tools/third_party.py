@@ -1,5 +1,5 @@
-"""Collects the licences of everything built into a program: THIRD-PARTY-LICENSES.txt for Windows, and
-THIRD-PARTY-LICENSES-linux.txt with the argument "linux".
+"""Collects the licences of everything built into a program: THIRD-PARTY-LICENSES.txt for Windows, or
+THIRD-PARTY-LICENSES-linux.txt and -android.txt with the argument "linux" or "android".
 
 Run it from the repository's folder after changing dependencies. For Linux, build with tools/linux/build.sh first.
 """
@@ -7,9 +7,13 @@ import json, subprocess, sys
 from collections import defaultdict
 from pathlib import Path
 
-LINUX = sys.argv[1:] == ["linux"]
-TARGET = "x86_64-unknown-linux-gnu" if LINUX else "x86_64-pc-windows-gnu"
-PROGRAM = "openaurga-linux" if LINUX else "openaurga-windows"
+SYSTEM = (sys.argv[1:] or ["windows"])[0]
+NAME, TARGET, OUT = {
+    "windows": ("Windows", "x86_64-pc-windows-gnu", "THIRD-PARTY-LICENSES.txt"),
+    "linux": ("Linux", "x86_64-unknown-linux-gnu", "THIRD-PARTY-LICENSES-linux.txt"),
+    "android": ("Android", "aarch64-linux-android", "THIRD-PARTY-LICENSES-android.txt"),
+}[SYSTEM]
+PROGRAM = f"openaurga-{SYSTEM}"
 run = lambda *a: subprocess.run(a, stdout=subprocess.PIPE, text=True, check=True).stdout
 packages = {(p["name"], p["version"]): p for p in json.loads(run("cargo", "metadata", "--format-version", "1", "--filter-platform", TARGET))["packages"]}
 tree = run("cargo", "tree", "-p", PROGRAM, "--target", TARGET, "-e", "normal", "--prefix", "none", "--format", "{p}")
@@ -33,7 +37,7 @@ rust = Path(run("rustc", "--print", "sysroot").strip()) / "share/doc/rust/licens
 for f in ("MIT.txt", "Apache-2.0.txt"):
     texts[(rust / f).read_text(encoding="utf8").strip()].append(f"Rust standard library ({f})")
 
-if LINUX:
+if SYSTEM == "linux":
     source = Path("target/linux/src")
     sdl = next(Path(p["manifest_path"]).parent for (n, _), p in packages.items() if n == "sdl3-src")
     runtime = "https://raw.githubusercontent.com/AppImage/type2-runtime/20251108/LICENSE"
@@ -48,11 +52,16 @@ if LINUX:
         listing.append(f"{name}: {about}")
         texts[text.strip()].append(name)
 
+if SYSTEM == "android":
+    # The app itself uses nothing but Android and Kotlin's own library, which comes without a licence file.
+    listing.append("Kotlin standard library: Apache-2.0  https://github.com/JetBrains/kotlin")
+    texts[(rust / "Apache-2.0.txt").read_text(encoding="utf8").strip()].append("Kotlin standard library")
+
 line = "=" * 78
-out = [f"OpenAurga for {'Linux' if LINUX else 'Windows'} contains these libraries and fonts.\n", *listing, "Rust standard library: MIT OR Apache-2.0  https://github.com/rust-lang/rust"]
+out = [f"OpenAurga for {NAME} contains these libraries{'' if SYSTEM == 'android' else ' and fonts'}.\n", *listing, "Rust standard library: MIT OR Apache-2.0  https://github.com/rust-lang/rust"]
 if missing:
     out.append("\nThese packages come without a licence file. The licence named above applies, with the text given below for other packages:\n" + ", ".join(missing))
 for text, names in texts.items():
     out.append(f"\n{line}\n" + "\n".join(names) + f"\n{line}\n\n{text}")
-Path("THIRD-PARTY-LICENSES-linux.txt" if LINUX else "THIRD-PARTY-LICENSES.txt").write_text("\n".join(out) + "\n", encoding="utf8", newline="\n")
+Path(OUT).write_text("\n".join(out) + "\n", encoding="utf8", newline="\n")
 print(len(listing), "packages,", len(texts), "texts, without a file:", missing)

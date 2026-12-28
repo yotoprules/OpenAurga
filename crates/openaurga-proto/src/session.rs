@@ -132,7 +132,8 @@ pub fn mouse_move(buttons: u8, dx: i8, dy: i8, wheel: i8) -> Vec<u8> {
     record(&[2, buttons, dx as u8, dy as u8, wheel as u8])
 }
 
-fn record(report: &[u8]) -> Vec<u8> {
+/// Any report of a USB input device, as an input record.
+pub fn record(report: &[u8]) -> Vec<u8> {
     let mut r = ((report.len() + 3) as u16).to_le_bytes().to_vec();
     r.push(8);
     r.extend(report);

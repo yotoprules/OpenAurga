@@ -17,6 +17,8 @@ const REPEAT: Duration = Duration::from_millis(200);
 const GIVE_UP: Duration = Duration::from_secs(4);
 /// The device normally sends several packets a second, so this long without one means trouble.
 const SILENCE: Duration = Duration::from_secs(2);
+/// The same while it still answers commands, as a device does that no longer knows about the session.
+const NO_STREAM: Duration = Duration::from_secs(6);
 const PATIENCE: Duration = Duration::from_millis(100);
 /// Time for a requested keyframe to arrive before asking again.
 const KEYFRAME_WAIT: Duration = Duration::from_millis(400);
@@ -40,6 +42,10 @@ pub(crate) struct Worker {
     ever_connected: bool,
     failed_logins: u32,
     last_heard: Instant,
+    /// When the device last sent something on its own account.
+    last_stream: Instant,
+    /// Whether the connected computer sends a picture.
+    signal: bool,
 
     next_no: u32,
     queue: VecDeque<(u8, Vec<u8>)>,
@@ -74,6 +80,8 @@ impl Worker {
             ever_connected: false,
             failed_logins: 0,
             last_heard: now,
+            last_stream: now,
+            signal: false,
             next_no: u32::from(u16::from_le_bytes(r)) % 10000,
             queue: VecDeque::new(),
             flight: None,
@@ -273,7 +281,8 @@ impl Worker {
         if self.state != State::Connected {
             return;
         }
-        if now.duration_since(self.last_heard) >= SILENCE {
+        let forgotten = self.signal && now.duration_since(self.last_stream) >= NO_STREAM;
+        if now.duration_since(self.last_heard) >= SILENCE || forgotten {
             return self.connection_lost();
         }
         self.send_input(now);
@@ -310,6 +319,9 @@ impl Worker {
     }
 
     fn packet(&mut self, p: Packet, at: Instant) {
+        if !matches!(p.kind, kind::HANDSHAKE | kind::READY | kind::COMMAND | kind::INPUT) {
+            self.last_stream = at;
+        }
         match p.kind {
             kind::HANDSHAKE | kind::READY | kind::COMMAND => {
                 if self.flight.as_ref().is_some_and(|f| f.kind == p.kind && f.no == p.no) {
@@ -365,6 +377,7 @@ impl Worker {
                 self.parameter_sets = a.parameter_sets;
                 let (channels, rate) = a.audio.map_or((0, 0), |(c, r)| (c.into(), r.into()));
                 (self.on_event)(Event::AudioFormat { channels, rate });
+                self.signal = a.has_video;
                 (self.on_event)(Event::Signal(a.has_video));
                 self.queue.push_back((kind::READY, Vec::new()));
             }
@@ -385,6 +398,7 @@ impl Worker {
         }
         self.ever_connected = true;
         self.failed_logins = 0;
+        self.last_stream = at;
         let old = std::mem::take(&mut self.video).stats;
         self.earlier.lost_frames += old.lost_frames;
         self.earlier.repeated_blocks += old.repeated_blocks;
@@ -420,6 +434,7 @@ impl Worker {
             return;
         }
         let signal = p.id == 1;
+        self.signal = signal;
         (self.on_event)(Event::Signal(signal));
         if signal {
             self.video.reset();
