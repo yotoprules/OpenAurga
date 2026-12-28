@@ -70,7 +70,7 @@ Run the tests with `cargo test`. `python tests/run.py target/release/openaurga-p
 | `docs/protocol.md` | how the device's network protocol works |
 | `tests` | a simulated device, and tests that use it |
 
-To make a release, raise the version in `Cargo.toml`, describe it in `CHANGELOG.md`, then run the Build action by hand with "Also make a draft release" ticked. Look the draft over on the Releases page and publish it.
+To release a new version, describe it in `CHANGELOG.md` and raise the version in `Cargo.toml`. Once that reaches the main branch, the Build action publishes it. Other changes don't make a release.
 
 ## Licence
 

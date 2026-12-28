@@ -5,11 +5,6 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-    inputs:
-      draft_release:
-        description: Also make a draft release of this version
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -57,12 +52,13 @@ jobs:
           path: dist/
           if-no-files-found: error
 
-  # The draft stays hidden until someone publishes it, which also makes the tag, such as v0.3.1.
+  # Publishes a version the first time it reaches main. Other changes find their version already released.
   release:
-    name: Draft release
+    name: Release
     needs: windows
-    if: inputs.draft_release
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
+    concurrency: release
     permissions:
       contents: write
     env:
@@ -77,10 +73,15 @@ jobs:
           name: OpenAurga-windows
           path: dist
 
-      - name: Create the draft
+      - name: Publish if this version is new
         run: |
-          if gh release view "v$VERSION" > /dev/null 2>&1; then
-            echo "::error::There is already a release of $VERSION. Raise the version in Cargo.toml, or delete the draft."
+          releases=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[] | "\(.tag_name) \(.draft)"')
+          if grep -qxF "v$VERSION false" <<< "$releases"; then
+            echo "$VERSION is already released, so there is nothing to publish." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if grep -qxF "v$VERSION true" <<< "$releases"; then
+            echo "::error::There is a draft release of $VERSION. Publish or delete it."
             exit 1
           fi
           awk -v heading="## $VERSION" '/^## /{on = ($0 == heading); next} on' CHANGELOG.md > notes.md
@@ -88,4 +89,7 @@ jobs:
             echo "::error::CHANGELOG.md says nothing about $VERSION"
             exit 1
           fi
-          gh release create "v$VERSION" dist/* --draft --prerelease --target "$GITHUB_SHA" --title "OpenAurga $VERSION" --notes-file notes.md
+          # Versions before 1.0 are betas.
+          case "$VERSION" in 0.*) beta=--prerelease ;; *) beta= ;; esac
+          gh release create "v$VERSION" dist/* $beta --target "$GITHUB_SHA" --title "OpenAurga $VERSION" --notes-file notes.md
+          echo "Published $VERSION." | tee -a "$GITHUB_STEP_SUMMARY"
