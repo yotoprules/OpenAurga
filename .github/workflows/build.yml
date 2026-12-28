@@ -30,7 +30,7 @@ jobs:
           sudo apt-get install -y gcc-mingw-w64-x86-64 nsis
 
       - name: Test
-        run: cargo test --workspace --locked
+        run: cargo test --workspace --exclude openaurga-linux --locked
 
       - name: Build the program
         run: cargo build --release --locked --target "$TARGET" -p openaurga-windows
@@ -44,7 +44,6 @@ jobs:
           mkdir dist
           mv target/OpenAurga-setup.exe dist/
           zip -j dist/OpenAurga-portable.zip "target/$TARGET/release/openaurga.exe" LICENSE NOTICE.md THIRD-PARTY-LICENSES.txt
-          (cd dist && sha256sum * > SHA256SUMS.txt)
 
       - uses: actions/upload-artifact@v7
         with:
@@ -52,10 +51,39 @@ jobs:
           path: dist/
           if-no-files-found: error
 
+  linux:
+    name: Linux AppImage
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install tools
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          sudo apt-get update
+          xargs -a tools/linux/packages.txt sudo apt-get install -y
+          python3 -m pip install --break-system-packages ziglang==0.17.1 cargo-zigbuild==0.25.1
+
+      - name: Build the program
+        run: tools/linux/build.sh
+
+      - name: Test
+        run: cargo test -p openaurga-linux --locked
+
+      - name: Make the AppImage
+        run: tools/linux/appimage.sh
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: OpenAurga-linux
+          path: target/OpenAurga-x86_64.AppImage
+          if-no-files-found: error
+
   # Publishes a version the first time it reaches main. Other changes find their version already released.
   release:
     name: Release
-    needs: windows
+    needs: [windows, linux]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     concurrency: release
@@ -70,8 +98,11 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          name: OpenAurga-windows
           path: dist
+          merge-multiple: true
+
+      - name: List checksums
+        run: cd dist && sha256sum * > SHA256SUMS.txt
 
       - name: Publish if this version is new
         run: |

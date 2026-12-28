@@ -1,7 +1,7 @@
 //! Times how long a mouse movement takes to show up in the picture.
 
-use openaurga_client::bars::{Area, Luma};
-use openaurga_client::input::InputEvent;
+use crate::bars::{Area, Luma};
+use crate::input::InputEvent;
 use std::time::{Duration, Instant};
 
 pub type SendInput = Box<dyn Fn(InputEvent) + Send>;

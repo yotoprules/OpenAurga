@@ -91,7 +91,8 @@ impl BarFinder {
     /// Looks at a picture and returns the area that holds the desktop.
     pub fn look(&mut self, l: &Luma) -> Area {
         let whole = Area { x: 0, y: 0, w: l.width, h: l.height };
-        if l.data.len() < l.stride * l.height || l.stride < l.width {
+        // The last row may end right after its last pixel.
+        if l.stride < l.width || l.height == 0 || l.data.len() < l.stride * (l.height - 1) + l.width {
             return whole;
         }
         let extent = l.extent();
@@ -293,6 +294,20 @@ mod tests {
             // A dark screen doesn't change what is known.
             assert_eq!(settle(&mut f, &picture(a, 16, 16)), a);
         }
+    }
+
+    #[test]
+    fn finds_bars_when_rows_are_padded() {
+        // As FFmpeg hands over 1600 pixels: rows take more room, but the last ends after its last pixel.
+        let (w, h, stride) = (1600, 1200, 1664);
+        let mut d = vec![16; stride * (h - 1) + w];
+        for y in 150..1050 {
+            d[y * stride..][..w].fill(120);
+        }
+        let l = Luma { data: &d, stride, width: w, height: h, black: 24 };
+        let mut f = BarFinder::default();
+        let a = (0..AGREE).map(|_| f.look(&l)).last().unwrap();
+        assert_eq!(a, Area { x: 0, y: 150, w: 1600, h: 900 });
     }
 
     #[test]

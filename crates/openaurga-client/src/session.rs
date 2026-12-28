@@ -148,7 +148,7 @@ impl Worker {
     fn log_in(&mut self) {
         let mut nonce = [0u8; 16];
         if getrandom::getrandom(&mut nonce).is_err() {
-            return self.set_state(State::Failed("Windows did not provide random numbers.".into()));
+            return self.set_state(State::Failed("The system did not provide random numbers.".into()));
         }
         let Some(body) = handshake(&self.target.passcode, nonce) else {
             return self.set_state(State::PasscodeNeeded { wrong: true });

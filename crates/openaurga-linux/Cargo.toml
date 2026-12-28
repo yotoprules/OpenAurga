@@ -1,0 +1,29 @@
+[package]
+name = "openaurga-linux"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Unofficial client for AURGA Viewer on Linux"
+build = "build.rs"
+
+[target.'cfg(target_os = "linux")'.build-dependencies]
+cc = "1"
+png = "0.18"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+openaurga-client = { path = "../openaurga-client" }
+openaurga-ui = { path = "../openaurga-ui" }
+egui = { version = "0.38", default-features = false, features = ["bytemuck"] }
+egui_glow = { version = "0.38", default-features = false }
+aes = "0.8"
+ctr = "0.9"
+getrandom = "0.2"
+libc = "0.2"
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[target.'cfg(target_os = "linux")'.dependencies.sdl3-sys]
+version = "0.7"
+default-features = false
+features = ["build-from-source-static", "no-default-subsystems", "sdl-video", "sdl-audio"]

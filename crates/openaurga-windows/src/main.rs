@@ -7,8 +7,6 @@ mod decoder;
 #[cfg(windows)]
 mod log;
 #[cfg(windows)]
-mod measure;
-#[cfg(windows)]
 mod menu;
 #[cfg(windows)]
 mod net;

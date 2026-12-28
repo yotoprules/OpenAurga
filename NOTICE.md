@@ -16,6 +16,6 @@ Under section 7(b) of the GNU General Public License version 3, you must preserv
 
 ## Other people's work
 
-The program contains open source libraries and fonts. Their licences are in [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).
+The program contains open source libraries and fonts. Their licences are in [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt) for Windows and [THIRD-PARTY-LICENSES-linux.txt](THIRD-PARTY-LICENSES-linux.txt) for Linux.
 
 AURGA and AURGA Viewer are names of their owner. OpenAurga is not made, supported or approved by them, and contains none of their code, artwork or firmware.

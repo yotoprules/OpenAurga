@@ -4,6 +4,7 @@ pub mod bars;
 pub mod discover;
 pub mod input;
 pub mod link;
+pub mod measure;
 pub mod scancode;
 mod session;
 
