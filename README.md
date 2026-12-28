@@ -70,6 +70,8 @@ Run the tests with `cargo test`. `python tests/run.py target/release/openaurga-p
 | `docs/protocol.md` | how the device's network protocol works |
 | `tests` | a simulated device, and tests that use it |
 
+To make a release, raise the version in `Cargo.toml`, describe it in `CHANGELOG.md`, then run the Build action by hand with "Also make a draft release" ticked. Look the draft over on the Releases page and publish it.
+
 ## Licence
 
 [GNU General Public License version 3](LICENSE), with an added term under its section 7(b): anything you build from OpenAurga must credit it. [NOTICE.md](NOTICE.md) has the words to keep.

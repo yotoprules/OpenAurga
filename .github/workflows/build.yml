@@ -3,9 +3,13 @@ name: Build
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      draft_release:
+        description: Also make a draft release of this version
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -17,6 +21,8 @@ jobs:
   windows:
     name: Windows program and installer
     runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.package.outputs.version }}
     steps:
       - uses: actions/checkout@v7
 
@@ -35,12 +41,10 @@ jobs:
         run: cargo build --release --locked --target "$TARGET" -p openaurga-windows
 
       - name: Make the installer and zip
+        id: package
         run: |
           version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "openaurga-windows").version')
-          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
-            echo "::error::The tag is $GITHUB_REF_NAME, but Cargo.toml says $version"
-            exit 1
-          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
           makensis -V2 "-DVERSION=$version" installer/openaurga.nsi
           mkdir dist
           mv target/OpenAurga-setup.exe dist/
@@ -53,22 +57,35 @@ jobs:
           path: dist/
           if-no-files-found: error
 
-  # A tag such as v0.3.0 also makes a draft release, which stays hidden until someone publishes it.
+  # The draft stays hidden until someone publishes it, which also makes the tag, such as v0.3.1.
   release:
     name: Draft release
     needs: windows
-    if: github.ref_type == 'tag'
+    if: inputs.draft_release
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.windows.outputs.version }}
     steps:
+      - uses: actions/checkout@v7
+
       - uses: actions/download-artifact@v8
         with:
           name: OpenAurga-windows
           path: dist
 
       - name: Create the draft
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --draft --prerelease --verify-tag --generate-notes --title "OpenAurga ${GITHUB_REF_NAME#v}"
+        run: |
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            echo "::error::There is already a release of $VERSION. Raise the version in Cargo.toml, or delete the draft."
+            exit 1
+          fi
+          awk -v heading="## $VERSION" '/^## /{on = ($0 == heading); next} on' CHANGELOG.md > notes.md
+          if ! grep -q . notes.md; then
+            echo "::error::CHANGELOG.md says nothing about $VERSION"
+            exit 1
+          fi
+          gh release create "v$VERSION" dist/* --draft --prerelease --target "$GITHUB_SHA" --title "OpenAurga $VERSION" --notes-file notes.md
