@@ -2,37 +2,76 @@
 
 An open source client for [AURGA Viewer](https://www.aurga.com), the small HDMI and USB device that lets you see and control another computer. It works on your local network, without an AURGA account.
 
-**This is an early beta for Windows, Linux and Android.** It has been used with one device, on firmware 5.0.0.0.
+[**Download for Windows, Linux or Android**](https://github.com/yotoprules/OpenAurga/releases/latest)
 
-OpenAurga is not made or supported by AURGA.
+![OpenAurga on Windows showing another computer's desktop, with its menu open](docs/images/session.png)
+
+OpenAurga is not made or supported by AURGA. It has been used with one device, on firmware 5.0.0.0.
 
 ## What it does
 
-- Shows the picture at 60 frames per second, decoded on the graphics card, with sound
+- Shows the picture at up to 60 frames per second, decoded on the graphics card, with sound
 - Finds your AURGA by itself and reconnects if the connection drops
 - Sends keyboard and mouse, including the Windows key and Alt+Tab in full screen
 - Has a relative mouse mode for games
 - Keeps the mouse in line when the computer adds black bars around its desktop
 - Pastes text, sends key combinations, wakes computers over the network and measures the delay
+- Keeps pressing a key such as F2 or Del while a computer starts, to get into its BIOS
 - Sets up a new AURGA over Bluetooth, and changes its settings: Wi-Fi network, name, passcode, hotspot and more
-- Installs new firmware on the AURGA (experimental, read the warning below first)
+- Installs new firmware on the AURGA (experimental, read the [warning](#good-to-know) first)
 - On phones and tablets, controls the computer by touch, with an on-screen keyboard and zooming
 
-## Getting started
+## Screenshots
 
-You need Windows 10 or 11, Linux on a 64-bit Intel or AMD processor, or Android 8 or newer, and an AURGA Viewer.
+| Your devices | The AURGA's settings |
+|---|---|
+| ![The device list, with one AURGA online](docs/images/devices.png) | ![Wi-Fi network, name, passcode and hotspot of an AURGA](docs/images/aurga-settings.png) |
 
-1. Download the newest version from the [Releases page](https://github.com/yotoprules/OpenAurga/releases). For Windows, take the installer, `OpenAurga-setup.exe`, or the zip file, which you can unpack anywhere. For Linux, take `OpenAurga-x86_64.AppImage`. For Android, take `OpenAurga.apk`.
-2. Run it.
-   - Windows may warn about an unknown publisher, because the program isn't signed. Choose **More info**, then **Run anyway**.
-   - On Linux, first allow the file to run, in its properties or with `chmod +x OpenAurga-x86_64.AppImage`. If your system can't open AppImages, start it with `--appimage-extract-and-run`.
-   - On Android, open the downloaded file and allow your browser or file manager to install apps when it asks.
-3. Your AURGA should appear in the list. If it doesn't, choose **Add by address** and type its IP address.
-4. Choose **Connect** and type the passcode.
+| Android: devices | Android: connected, with the keyboard open |
+|---|---|
+| <img src="docs/images/android-devices.png" width="280" alt="The device list on a phone"> | <img src="docs/images/android-connected.png" width="280" alt="The other computer's picture, a trackpad, a row of keys such as Ctrl and Alt, and the phone's keyboard"> |
 
-If your AURGA is new, or isn't on your Wi-Fi, choose **Set up by Bluetooth** first, pick it from the list, and then choose your Wi-Fi network. Without Bluetooth, join the AURGA's own hotspot instead. The rest of its settings are in the menu beside the device, under **AURGA settings**.
+The pictures in this section show version 0.6.1 with a simulated AURGA and a made-up desktop.
 
-| While connected | |
+## Setup guide
+
+You need an AURGA Viewer, and one of these: Windows 10 or 11, Linux on a 64-bit Intel or AMD processor, or Android 8 or newer.
+
+### 1. Plug in the AURGA
+
+Connect it to the computer you want to control, with HDMI for the picture and USB for the keyboard and mouse, and make sure it has power.
+
+### 2. Install OpenAurga
+
+Get the file for your system from the [newest release](https://github.com/yotoprules/OpenAurga/releases/latest).
+
+| System | File | How to start it |
+|---|---|---|
+| Windows | `OpenAurga-setup.exe` | Run it. Windows may warn about an unknown publisher, because the program isn't signed. Choose **More info**, then **Run anyway** |
+| Windows, without installing | `OpenAurga-portable.zip` | Unpack it anywhere and run `openaurga.exe` |
+| Linux | `OpenAurga-x86_64.AppImage` | Allow the file to run, in its properties or with `chmod +x OpenAurga-x86_64.AppImage`, then open it. If your system can't open AppImages, start it with `--appimage-extract-and-run` |
+| Android | `OpenAurga.apk` | Open it, and allow your browser or file manager to install apps when it asks |
+
+### 3. Put the AURGA on your Wi-Fi
+
+Skip this if it already is, for example because you set it up with the official app.
+
+1. Choose **Set up by Bluetooth**. The AURGA has to be in the same room.
+2. Pick your AURGA. If none appears, unplug it, plug it in again and wait a minute. Close the official app, because only one app can be connected at a time.
+3. Choose **Choose a network**, pick your Wi-Fi and type its password.
+
+Without Bluetooth, join the AURGA's own hotspot instead. On Android, **Join its hotspot** helps with that.
+
+### 4. Connect
+
+1. Your device needs to be on the same network as the AURGA, which then appears in the list. If it doesn't, choose **Add by address** and type its IP address. Your router's list of devices shows it.
+2. Choose **Connect**. If the AURGA has a passcode, type it.
+
+To set a passcode, or change the name, hotspot or Wi-Fi network later, open the menu beside the device and choose **AURGA settings**.
+
+## Controls
+
+| While connected, on Windows and Linux | |
 |---|---|
 | Ctrl + right-click | Open the menu, and free the pointer in relative mouse mode |
 | Ctrl + Alt + Enter | Full screen on or off |
