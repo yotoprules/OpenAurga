@@ -18,7 +18,7 @@ use openaurga_client::manage::{FixedAddress, Join, Op, Problem};
 use egui::{vec2, Align, Color32, CornerRadius, Layout, Rect, RichText, Sense, Stroke, StrokeKind, Ui, Vec2};
 use look::{of, Icon};
 use settings::{SavedDevice, Settings, Theme};
-use update::Release;
+use update::{Going, Release};
 use std::time::{Duration, Instant};
 
 /// Names of the picture shapes, in the order `Settings::shape` counts them.
@@ -46,8 +46,11 @@ pub enum Action {
     OpenLog,
     /// Ask GitHub for the newest version of this program, then call [`Screens::update_checked`].
     CheckUpdate,
-    /// Open the download page of this version.
+    /// Open the page of this version, which says what is new.
     OpenUpdate(String),
+    /// Download this version, put it in place of the running one and start it. Report to
+    /// [`Screens::update_step`] and [`Screens::update_failed`].
+    InstallUpdate { version: String, going: Going },
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -91,8 +94,16 @@ enum Dialog {
         error: Option<&'static str>,
     },
     Remove { device: usize },
+    Update { version: String, progress: Progress },
     Reset,
     Message { title: String, text: String },
+}
+
+enum Progress {
+    /// The user hasn't decided yet.
+    Asking,
+    Going(Going, update::Step),
+    Failed(String),
 }
 
 enum Install {
@@ -104,6 +115,8 @@ pub struct Screens {
     pub settings: Settings,
     /// Whether the display can show a picture partway through another. If not, nothing offers it.
     pub can_tear: bool,
+    /// Whether the program can replace itself. If not, updating opens the page with the downloads.
+    pub can_update: bool,
     version: &'static str,
     page: Page,
     dialog: Option<Dialog>,
@@ -122,8 +135,10 @@ pub struct Screens {
     checking_update: bool,
     /// The last answer about newer versions.
     update: Option<Result<Release, String>>,
-    /// The user has put off the update until the next start.
-    later: bool,
+    /// The user asked for the check, so the answer is shown even for a version they skipped.
+    asked: bool,
+    /// Ask about the update as soon as nothing else is in the way.
+    offer: bool,
     host: Host,
     nearby: Option<device::Nearby>,
     opened: Option<device::Opened>,
@@ -134,6 +149,7 @@ impl Screens {
         Self {
             settings,
             can_tear: true,
+            can_update: true,
             version,
             page: Page::Devices,
             dialog: None,
@@ -148,7 +164,8 @@ impl Screens {
             focus: false,
             checking_update: false,
             update: None,
-            later: false,
+            asked: false,
+            offer: false,
             host: Host::default(),
             nearby: None,
             opened: None,
@@ -233,7 +250,37 @@ impl Screens {
 
     pub fn update_checked(&mut self, result: Result<Release, String>) {
         self.checking_update = false;
+        let asked = std::mem::take(&mut self.asked);
+        self.offer = matches!(&result, Ok(Release::Newer(v)) if asked || *v != self.settings.skip_update);
         self.update = Some(result);
+    }
+
+    pub fn update_step(&mut self, which: &Going, s: update::Step) {
+        if let Some(Dialog::Update { progress: Progress::Going(going, step), .. }) = &mut self.dialog {
+            if going == which {
+                *step = s;
+            }
+        }
+    }
+
+    pub fn update_failed(&mut self, which: &Going, why: String) {
+        if let Some(Dialog::Update { progress, .. }) = &mut self.dialog {
+            if matches!(progress, Progress::Going(going, _) if going == which) {
+                *progress = Progress::Failed(why);
+            }
+        }
+    }
+
+    fn offer_update(&mut self) {
+        // Not on top of another question, nor while a device is being set up.
+        if !self.offer || self.dialog.is_some() || matches!(self.page, Page::Device | Page::Nearby) {
+            return;
+        }
+        self.offer = false;
+        if let Some(Ok(Release::Newer(version))) = &self.update {
+            let version = version.clone();
+            self.open(Dialog::Update { version, progress: Progress::Asking });
+        }
     }
 
     pub fn device_info(&self, device: usize) -> Option<&Device> {
@@ -287,6 +334,7 @@ impl Screens {
                 }
             }));
         });
+        self.offer_update();
         self.show_dialog(ui);
         self.show_notice(ui);
         std::mem::take(&mut self.actions)
@@ -354,7 +402,6 @@ impl Screens {
             });
         });
         ui.add_space(12.0);
-        self.update_card(ui);
         if self.settings.devices.is_empty() {
             return self.no_devices(ui);
         }
@@ -362,21 +409,6 @@ impl Screens {
             self.device_card(ui, i);
             ui.add_space(4.0);
         }
-    }
-
-    fn update_card(&mut self, ui: &mut Ui) {
-        let Some(Ok(Release::Newer(version))) = self.update.clone().filter(|_| !self.later) else { return };
-        card(ui, |ui| {
-            row(ui, &format!("OpenAurga {version} is available"), &format!("You have {}.", self.version), |ui| {
-                if ui.button("Download").clicked() {
-                    self.actions.push(Action::OpenUpdate(version.clone()));
-                }
-                if ui.button("Later").clicked() {
-                    self.later = true;
-                }
-            });
-        });
-        ui.add_space(4.0);
     }
 
     fn no_devices(&mut self, ui: &mut Ui) {
@@ -570,12 +602,11 @@ impl Screens {
             };
             row(ui, &format!("OpenAurga {}", self.version), &about, |ui| {
                 if ui.add_enabled(!self.checking_update, egui::Button::new("Check now")).clicked() {
+                    self.asked = true;
                     self.actions.push(Action::CheckUpdate);
                 }
-                if let Some(Ok(Release::Newer(v))) = &self.update {
-                    if ui.button("Download").clicked() {
-                        self.actions.push(Action::OpenUpdate(v.clone()));
-                    }
+                if matches!(self.update, Some(Ok(Release::Newer(_)))) && ui.button("Update").clicked() {
+                    self.offer = true;
                 }
             });
         });
@@ -899,6 +930,7 @@ impl Screens {
                         Choice::None => {}
                     }
                 }
+                Dialog::Update { version, progress } => keep = self.update_dialog(ui, version, progress),
                 Dialog::Reset => {
                     title(ui, "Reset all settings?");
                     ui.add(egui::Label::new("Everything on the Settings page goes back to how it started, including the places to search.").wrap());
@@ -924,7 +956,10 @@ impl Screens {
         let connecting = matches!(dialog, Dialog::Connecting { .. });
         // A click beside the dialog must not throw away a login that is under way.
         let escape = ui.input(|i| i.key_pressed(egui::Key::Escape));
-        let installing = matches!(dialog, Dialog::Firmware { install: Some(Install::Going(_)), .. });
+        let installing = matches!(
+            dialog,
+            Dialog::Firmware { install: Some(Install::Going(_)), .. } | Dialog::Update { progress: Progress::Going(..), .. }
+        );
         if !installing && if connecting { escape } else { modal.should_close() } {
             keep = false;
         }
@@ -937,6 +972,89 @@ impl Screens {
             self.attempt = None;
             self.actions.push(Action::CancelConnect);
         }
+    }
+
+    /// Returns whether the dialog stays open.
+    fn update_dialog(&mut self, ui: &mut Ui, version: &str, progress: &mut Progress) -> bool {
+        let p = of(ui);
+        let mut keep = true;
+        match progress {
+            Progress::Asking => {
+                title(ui, &format!("OpenAurga {version} is available"));
+                let how = if self.can_update {
+                    "It is downloaded from GitHub and installed, and then OpenAurga starts again. Your devices and settings stay."
+                } else {
+                    "This copy can't update itself, so the page with the downloads opens in your browser."
+                };
+                ui.label(RichText::new(format!("You have {}.", self.version)).color(p.quiet));
+                ui.add(egui::Label::new(how).wrap());
+                if ui.link("What's new").clicked() {
+                    self.actions.push(Action::OpenUpdate(version.into()));
+                }
+                ui.add_space(10.0);
+                ui.horizontal(|ui| {
+                    if ui.button("Skip this version").clicked() {
+                        keep = false;
+                        self.settings.skip_update = version.into();
+                        self.actions.push(Action::Changed);
+                    }
+                    // Enter doesn't start this, because the question comes up by itself.
+                    ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+                        if primary(ui, if self.can_update { "Update" } else { "Download" }).clicked() {
+                            self.start_update(version, progress, &mut keep);
+                        }
+                        if ui.button("Later").clicked() {
+                            keep = false;
+                        }
+                    });
+                });
+            }
+            Progress::Going(going, step) => {
+                title(ui, &format!("Updating to {version}"));
+                let (what, percent) = match step {
+                    update::Step::Downloading(n) => ("Downloading it from GitHub", *n),
+                    update::Step::Installing => ("Installing it. OpenAurga then starts again.", 100),
+                };
+                ui.label(what);
+                ui.add(egui::ProgressBar::new(f32::from(percent) / 100.0).fill(p.accent).desired_height(8.0));
+                ui.add_space(10.0);
+                ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+                    let can = *step != update::Step::Installing;
+                    if ui.add_enabled(can, egui::Button::new("Cancel")).clicked() {
+                        keep = !going.cancel();
+                    }
+                });
+            }
+            Progress::Failed(why) => {
+                title(ui, "The update wasn't installed");
+                ui.add(egui::Label::new(RichText::new(format!("It stopped: {why}")).color(p.bad)).wrap());
+                ui.add(egui::Label::new(format!("You still have version {}. You can also download the new one yourself.", self.version)).wrap());
+                ui.add_space(10.0);
+                ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+                    if primary(ui, "Try again").clicked() {
+                        self.start_update(version, progress, &mut keep);
+                    }
+                    if ui.button("Open the download page").clicked() {
+                        keep = false;
+                        self.actions.push(Action::OpenUpdate(version.into()));
+                    }
+                    if ui.button("Close").clicked() {
+                        keep = false;
+                    }
+                });
+            }
+        }
+        keep
+    }
+
+    fn start_update(&mut self, version: &str, progress: &mut Progress, keep: &mut bool) {
+        if !self.can_update {
+            *keep = false;
+            return self.actions.push(Action::OpenUpdate(version.into()));
+        }
+        let going = Going::default();
+        self.actions.push(Action::InstallUpdate { version: version.into(), going: going.clone() });
+        *progress = Progress::Going(going, update::Step::Downloading(0));
     }
 
     fn show_notice(&mut self, ui: &mut Ui) {
@@ -1141,6 +1259,52 @@ mod tests {
     }
 
     #[test]
+    fn a_new_version_is_offered_once_and_not_in_the_way() {
+        let newer = || Ok(Release::Newer("9.0.0".into()));
+        let offered = |s: &Screens| matches!(&s.dialog, Some(Dialog::Update { .. }));
+        let mut s = screens(Vec::new());
+        s.open(Dialog::Reset);
+        s.update_checked(newer());
+        draw(&mut s);
+        assert!(matches!(s.dialog, Some(Dialog::Reset)));
+        s.dialog = None;
+        s.page = Page::Nearby;
+        s.offer_update();
+        assert!(!offered(&s));
+        s.page = Page::Devices;
+        draw(&mut s);
+        assert!(offered(&s));
+        s.dialog = None;
+        draw(&mut s);
+        assert!(!offered(&s));
+        // A skipped version only comes up when the user asks.
+        s.settings.skip_update = "9.0.0".into();
+        s.update_checked(newer());
+        draw(&mut s);
+        assert!(!offered(&s));
+        s.asked = true;
+        s.update_checked(newer());
+        draw(&mut s);
+        assert!(offered(&s));
+    }
+
+    #[test]
+    fn reports_of_a_cancelled_update_are_ignored() {
+        let mut s = screens(Vec::new());
+        let (old, new) = (Going::default(), Going::default());
+        let step = update::Step::Downloading(1);
+        s.open(Dialog::Update { version: "9.0.0".into(), progress: Progress::Going(new.clone(), step) });
+        s.update_failed(&old, "x".into());
+        s.update_step(&old, update::Step::Installing);
+        assert!(matches!(&s.dialog, Some(Dialog::Update { progress: Progress::Going(_, now), .. }) if *now == step));
+        assert!(!s.installing());
+        s.update_step(&new, update::Step::Installing);
+        assert!(s.installing());
+        s.update_failed(&new, "x".into());
+        assert!(!s.installing());
+    }
+
+    #[test]
     fn every_page_and_dialog_draws() {
         let mut s = screens(Vec::new());
         draw(&mut s);
@@ -1181,6 +1345,9 @@ mod tests {
                 error: Some("x"),
             },
             Dialog::Remove { device: 0 },
+            Dialog::Update { version: "9.0.0".into(), progress: Progress::Asking },
+            Dialog::Update { version: "9.0.0".into(), progress: Progress::Going(Going::default(), update::Step::Downloading(5)) },
+            Dialog::Update { version: "9.0.0".into(), progress: Progress::Failed("x".into()) },
             Dialog::Reset,
             Dialog::Message { title: text(), text: text() },
         ] {

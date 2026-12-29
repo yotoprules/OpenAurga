@@ -5,7 +5,7 @@ use crate::log::{self, log};
 use crate::panel::{self, Panel};
 use crate::screen::Screen;
 use crate::video::{self, Shared, Show, VideoMsg};
-use crate::{net, sdl_error, settings, text_of, window_size};
+use crate::{net, sdl_error, settings, text_of, window_size, update};
 use egui_glow::glow::{self, HasContext};
 use openaurga_client::discover::{discover, nearby, parse_place};
 use openaurga_client::input::{InputEvent, Keyboard};
@@ -16,6 +16,7 @@ use openaurga_client::{wake_computer, Client, Event, Options, State, Stats, Targ
 use openaurga_ui::menu::{stroke, Choice, MouseMode, Now, CTRL_ALT_DEL, PRESS_TIME};
 use openaurga_ui::settings::{SavedDevice, Settings};
 use openaurga_ui::shape::{fit, shape};
+use openaurga_ui::update::Going;
 use openaurga_ui::{over, Action, Host, Screens};
 use sdl3_sys::everything::*;
 use std::collections::HashSet;
@@ -216,6 +217,7 @@ pub fn run() -> Result<(), String> {
         let mut screens = Screens::new(settings, VERSION);
         // Wayland desktops never show parts of two pictures.
         screens.can_tear = !wayland;
+        screens.can_update = update::appimage().is_some();
         let mut app = App {
             window,
             wayland,
@@ -576,6 +578,7 @@ impl App {
             Action::InstallFirmware { device, passcode } => self.install_firmware(device, passcode),
             Action::CheckUpdate => self.check_update(),
             Action::OpenUpdate(version) => open_address(&openaurga_ui::update::page(&version)),
+            Action::InstallUpdate { version, going } => self.install_update(version, going),
             Action::OpenLog => {
                 if let Some(p) = log::path() {
                     open_folder_of(&p);
@@ -602,6 +605,32 @@ impl App {
             app.screens.firmware_done(result);
             app.stale = true;
             app.search(true);
+        });
+    }
+
+    fn install_update(&mut self, version: String, going: Going) {
+        log!("updating to {version}");
+        let (poster, which) = (self.poster.clone(), going.clone());
+        let work = move || {
+            update::install(&version, &going, &mut |step| {
+                let which = going.clone();
+                poster.post(move |app| {
+                    app.screens.update_step(&which, step);
+                    app.stale = true;
+                });
+            })
+        };
+        self.in_background(work, move |app, result| {
+            log!("updating: {result:?}");
+            match result.and_then(|new| new.map(update::start).transpose()) {
+                Ok(None) => {}
+                // The new version is starting, so this one makes way for it.
+                Ok(Some(())) => app.closing = true,
+                Err(e) => {
+                    app.screens.update_failed(&which, e);
+                    app.stale = true;
+                }
+            }
         });
     }
 

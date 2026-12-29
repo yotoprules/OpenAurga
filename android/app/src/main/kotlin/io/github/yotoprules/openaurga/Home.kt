@@ -3,6 +3,7 @@ package io.github.yotoprules.openaurga
 import android.annotation.SuppressLint
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
@@ -185,7 +186,9 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
         running = true
         setup?.seen(true)
         search()
-        if (store.checkUpdates && !checked) checkUpdate()
+        // Android may keep the app going for weeks.
+        if (store.checkUpdates && (!checked || SystemClock.elapsedRealtime() - checkedAt > DAY)) checkUpdate(false)
+        offerUpdate()
     }
 
     fun stop() {
@@ -257,7 +260,6 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
                 search()
             })), 14)
         }
-        newer?.let { if (it != later) add(updateCard(it), 14) }
         if (searched && !onNetwork && store.devices.none { it.online }) {
             add(look.card(look.text("This device isn't on Wi-Fi", 16f, bold = true), look.text("OpenAurga works on your local network. Join the Wi-Fi that your AURGA is on.", 14f, look.p.quiet)), 14)
         }
@@ -271,18 +273,6 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
             })
         })), 0)
     }
-
-    private fun updateCard(version: String) = look.card(
-        look.text("OpenAurga $version is available", 16f, bold = true),
-        look.gap(10),
-        Flow(activity, look.dp(8)).apply {
-            addView(look.button("Download", main = true) { activity.browse(page(version)) })
-            addView(look.button("Later") {
-                later = version
-                fill()
-            })
-        },
-    )
 
     private fun noDevices() = look.card().apply {
         setPadding(look.dp(20), look.dp(36), look.dp(20), look.dp(36))
@@ -449,8 +439,11 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
         }
         val update = look.row().apply {
             val n = newer
-            if (n != null) addView(look.button("Download", main = true) { activity.browse(page(n)) })
-            else if (!checking) addView(look.button("Check now") { checkUpdate() })
+            if (n != null) addView(look.button("Update", main = true) {
+                offer = true
+                offerUpdate()
+            })
+            else if (!checking) addView(look.button("Check now") { checkUpdate(true) })
         }
         add(look.section(
             "Updates",
@@ -475,7 +468,19 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
         })))
     }
 
-    private fun checkUpdate() {
+    /** Asks about a new version, once nothing else is in the way. */
+    private fun offerUpdate() {
+        val version = newer ?: return
+        if (!offer || !running || setup != null || activity.busy) return
+        offer = false
+        activity.update.offer(version) {
+            store.skipUpdate = version
+            store.save()
+        }
+    }
+
+    /** `asked` is whether the user wants to know, also about a version they skipped. */
+    private fun checkUpdate(asked: Boolean) {
         if (checking) return
         checking = true
         problem = null
@@ -485,10 +490,13 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
             main.post {
                 checking = false
                 checked = r.isSuccess
+                checkedAt = SystemClock.elapsedRealtime()
                 newer = r.getOrNull()
+                offer = newer != null && (asked || newer != store.skipUpdate)
                 problem = r.exceptionOrNull()?.let { it.message ?: "no answer" }
                 problem?.let { Log.line("update check: $it") }
-                if (page != Page.HELP) fill()
+                if (page == Page.SETTINGS) fill()
+                offerUpdate()
             }
         }
     }
@@ -564,7 +572,9 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
         private var checked = false
         private var checking = false
         private var newer: String? = null
-        private var later: String? = null
+        private var checkedAt = 0L
+        private var offer = false
+        private const val DAY = 24 * 60 * 60_000L
         private var problem: String? = null
 
         /** The page with the downloads of a version. */

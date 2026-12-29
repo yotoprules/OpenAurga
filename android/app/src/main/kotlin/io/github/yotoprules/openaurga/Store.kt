@@ -59,6 +59,8 @@ class Store(context: Context) {
     var floating = true
     var softwareVideo = false
     var checkUpdates = true
+    /** The version that the user doesn't want to be asked about, if any. */
+    var skipUpdate = ""
     var log = true
 
     init {
@@ -80,6 +82,7 @@ class Store(context: Context) {
         floating = saved.getBoolean("floating", floating)
         softwareVideo = saved.getBoolean("software_video", softwareVideo)
         checkUpdates = saved.getBoolean("check_updates", checkUpdates)
+        skipUpdate = saved.getString("skip_update", null).orEmpty()
         log = saved.getBoolean("log", log)
         runCatching {
             val list = JSONArray(saved.getString("places", "[]"))
@@ -106,7 +109,7 @@ class Store(context: Context) {
             .putString("theme", theme.name).putString("touch", touch.name)
             .putBoolean("sound", sound).putBoolean("input", input).putBoolean("relative", relative).putInt("speed", speed)
             .putBoolean("cut_bars", cutBars).putInt("shape", shape).putBoolean("floating", floating)
-            .putBoolean("software_video", softwareVideo).putBoolean("check_updates", checkUpdates).putBoolean("log", log)
+            .putBoolean("software_video", softwareVideo).putBoolean("check_updates", checkUpdates).putString("skip_update", skipUpdate).putBoolean("log", log)
             .putString("places", JSONArray(places).toString()).putString("devices", JSONArray(list).toString())
             .apply()
     }
@@ -127,6 +130,7 @@ class Store(context: Context) {
         floating = true
         softwareVideo = false
         checkUpdates = true
+        skipUpdate = ""
         log = true
         places = mutableListOf()
         devices = fresh

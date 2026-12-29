@@ -130,6 +130,18 @@ class Net(context: Context) {
         }
     }
 
+    /** Downloads a version of this app and compares it with the checksum that was published next to it. */
+    fun fetchUpdate(version: String, progress: (Int) -> Unit): ByteArray {
+        val folder = "https://github.com/yotoprules/OpenAurga/releases/download/v$version"
+        val (status, sums) = fetch("$folder/SHA256SUMS.txt")
+        if (status != 200) throw java.io.IOException("GitHub refused the request (error $status)")
+        val sum = sumOf(sums, APP) ?: throw java.io.IOException("version $version has no checksum for $APP")
+        val file = fetchLarge("$folder/$APP", progress)
+        val got = java.security.MessageDigest.getInstance("SHA-256").digest(file).joinToString("") { "%02x".format(it) }
+        if (got != sum) throw java.io.IOException("the download was damaged. Try again")
+        return file
+    }
+
     /** The build number of the newest firmware. */
     fun newestFirmware(): Long = fetch("https://www.aurga.com/fw/latest.txt").second.substringBefore('|').trim().toLong()
 
@@ -143,6 +155,12 @@ class Net(context: Context) {
     companion object {
         /** Enough for any firmware of the device, and little enough for the memory of older phones. */
         private const val MAX_FILE = 128 shl 20
+
+        private const val APP = "OpenAurga.apk"
+
+        /** Finds a file in the output of sha256sum. */
+        fun sumOf(sums: String, file: String): String? = sums.lines().map { it.trim().split(Regex("\\s+\\*?"), 2) }
+            .firstOrNull { it.size == 2 && it[1] == file && it[0].length == 64 }?.get(0)?.lowercase()
 
         /** The AURGA's hotspot, joined for this app alone. Outlives the window. */
         private var hotspot: Network? = null

@@ -6,7 +6,7 @@ use crate::menu::{self, Choice, MouseMode, Now};
 use crate::panel::{self, Panel};
 use crate::screen::client_size;
 use crate::video::{self, Shared, VideoMsg};
-use crate::{net, settings};
+use crate::{net, settings, update};
 use openaurga_client::firmware;
 use openaurga_client::manage::Problem;
 use openaurga_client::discover::{discover, nearby, parse_place};
@@ -16,6 +16,7 @@ use openaurga_client::scancode::to_hid;
 use openaurga_client::{wake_computer, Client, Event, Options, State, Stats, Target};
 use openaurga_ui::settings::{SavedDevice, Settings};
 use openaurga_ui::shape::{fit, shape};
+use openaurga_ui::update::Going;
 use openaurga_ui::{Action, Host, Screens};
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashSet;
@@ -386,6 +387,7 @@ impl App {
             Action::InstallFirmware { device, passcode } => self.install_firmware(device, passcode),
             Action::CheckUpdate => self.check_update(),
             Action::OpenUpdate(version) => panel::open_page(&openaurga_ui::update::page(&version)),
+            Action::InstallUpdate { version, going } => self.install_update(version, going),
             Action::OpenLog => {
                 if let Some(p) = log::path() {
                     panel::open_folder_of(&p);
@@ -408,6 +410,29 @@ impl App {
             log!("installing firmware: {result:?}");
             app.screens(|s| s.firmware_done(result));
             app.search(true);
+        });
+    }
+
+    fn install_update(&self, version: String, going: Going) {
+        log!("updating to {version}");
+        let (posted, main, which) = (self.posted.clone(), self.main.0 as usize, going.clone());
+        let work = move || {
+            update::install(&version, &going, &mut |step| {
+                let which = going.clone();
+                post(&posted, main, move |app| app.screens(|s| s.update_step(&which, step)));
+            })
+        };
+        self.in_background(work, move |app, result| {
+            log!("updating: {result:?}");
+            match result.and_then(|new| new.map(update::start).transpose()) {
+                Ok(None) => {}
+                Ok(Some(())) => unsafe {
+                    // The new version is starting, so this one makes way for it.
+                    let _ = ShowWindow(app.main, SW_HIDE);
+                    PostQuitMessage(0);
+                },
+                Err(e) => app.screens(|s| s.update_failed(&which, e)),
+            }
         });
     }
 

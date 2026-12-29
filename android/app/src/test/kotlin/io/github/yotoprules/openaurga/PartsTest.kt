@@ -78,4 +78,11 @@ class PartsTest {
         assertNull(Net.newest(list, "0.10.0"))
         assertNull(Net.newest("[]", "0.5.0"))
     }
+
+    @Test fun `finds the checksum of the app`() {
+        val (a, b) = "A".repeat(64) to "b".repeat(64)
+        assertEquals("a".repeat(64), Net.sumOf("$b  OpenAurga.apk.txt\n$a  OpenAurga.apk\n", "OpenAurga.apk"))
+        assertEquals(b, Net.sumOf("$b *OpenAurga.apk\r\n", "OpenAurga.apk"))
+        for (bad in listOf("", "Not Found", "abc  OpenAurga.apk", "$b  other.apk")) assertNull(Net.sumOf(bad, "OpenAurga.apk"))
+    }
 }

@@ -17,6 +17,7 @@ winresource = "0.1"
 [target.'cfg(windows)'.dependencies]
 openaurga-client = { path = "../openaurga-client" }
 openaurga-ui = { path = "../openaurga-ui" }
+miniz_oxide = "0.8"
 egui = { version = "0.38", default-features = false, features = ["bytemuck"] }
 
 [target.'cfg(windows)'.dependencies.windows]

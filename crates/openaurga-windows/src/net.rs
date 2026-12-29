@@ -44,8 +44,17 @@ fn no_answer(who: &str, e: &windows::core::Error) -> String {
 
 /// Gets a file for the firmware update.
 pub fn fetch_large(host: &str, path: &str, progress: &mut dyn FnMut(u8)) -> std::result::Result<Vec<u8>, String> {
-    let (status, data) = get(host, path, openaurga_client::firmware::MAX_IMAGE, progress).map_err(|e| no_answer("AURGA's website", &e))?;
-    if status == 200 { Ok(data) } else { Err(format!("AURGA's website refused the request (error {status})")) }
+    fetch_file("AURGA's website", host, path, openaurga_client::firmware::MAX_IMAGE, progress)
+}
+
+/// Gets a file of a new version of this program.
+pub fn fetch_update(host: &str, path: &str, progress: &mut dyn FnMut(u8)) -> std::result::Result<Vec<u8>, String> {
+    fetch_file("GitHub", host, path, update::MAX_FILE, progress)
+}
+
+fn fetch_file(who: &str, host: &str, path: &str, most: usize, progress: &mut dyn FnMut(u8)) -> std::result::Result<Vec<u8>, String> {
+    let (status, data) = get(host, path, most, progress).map_err(|e| no_answer(who, &e))?;
+    if status == 200 { Ok(data) } else { Err(format!("{who} refused the request (error {status})")) }
 }
 
 /// Gets a small file. Returns the status and the text.

@@ -28,6 +28,8 @@ class MainActivity : Activity() {
         private set
     lateinit var net: Net
         private set
+    lateinit var update: Update
+        private set
     private lateinit var look: Look
     private var home: Home? = null
     private var screen: SessionScreen? = null
@@ -38,6 +40,8 @@ class MainActivity : Activity() {
     private var attempt: Attempt? = null
     /** Connects again once the app comes back to the front. */
     private var interrupted: Attempt? = null
+    /** Whether a connection is starting or going on. */
+    val busy get() = attempt != null || interrupted != null
     private var waiting: AlertDialog? = null
     private var wifi: WifiManager.WifiLock? = null
 
@@ -51,6 +55,7 @@ class MainActivity : Activity() {
         Log.on = store.log
         Log.line("OpenAurga ${BuildConfig.VERSION_NAME}, Android ${Build.VERSION.RELEASE}, ${Build.MANUFACTURER} ${Build.MODEL}")
         net = Net(this)
+        update = Update(this) { look }
         tilt = object : OrientationEventListener(this) {
             override fun onOrientationChanged(degrees: Int) = held(degrees)
         }
@@ -91,6 +96,7 @@ class MainActivity : Activity() {
     override fun onStart() {
         super.onStart()
         started = true
+        update.started()
         home?.start()
         interrupted?.let {
             interrupted = null
@@ -101,6 +107,7 @@ class MainActivity : Activity() {
     override fun onStop() {
         super.onStop()
         started = false
+        update.stopped()
         home?.stop()
         // Android gives no picture or steady network to apps in the background.
         attempt?.let {
@@ -112,6 +119,7 @@ class MainActivity : Activity() {
     override fun onDestroy() {
         end()
         home?.setup?.close()
+        update.close()
         super.onDestroy()
     }
 

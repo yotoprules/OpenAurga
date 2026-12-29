@@ -988,7 +988,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "openaurga-android"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "jni",
  "openaurga-client",
@@ -996,7 +996,7 @@ dependencies = [
 
 [[package]]
 name = "openaurga-bluetooth"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "openaurga-client",
  "serde",
@@ -1007,7 +1007,7 @@ dependencies = [
 
 [[package]]
 name = "openaurga-client"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "getrandom 0.2.17",
  "if-addrs",
@@ -1017,7 +1017,7 @@ dependencies = [
 
 [[package]]
 name = "openaurga-linux"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "aes",
  "cc",
@@ -1036,7 +1036,7 @@ dependencies = [
 
 [[package]]
 name = "openaurga-probe"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "getrandom 0.2.17",
  "openaurga-client",
@@ -1046,7 +1046,7 @@ dependencies = [
 
 [[package]]
 name = "openaurga-proto"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "aes",
  "ctr",
@@ -1055,18 +1055,20 @@ dependencies = [
 
 [[package]]
 name = "openaurga-ui"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "egui",
  "openaurga-bluetooth",
  "openaurga-client",
+ "sha2",
 ]
 
 [[package]]
 name = "openaurga-windows"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "egui",
+ "miniz_oxide 0.8.9",
  "openaurga-client",
  "openaurga-ui",
  "windows",
@@ -1428,6 +1430,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782"
 dependencies = [
  "serde_core",
+]
+
+[[package]]
+name = "sha2"
+version = "0.10.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+dependencies = [
+ "cfg-if",
+ "cpufeatures",
+ "digest",
 ]
 
 [[package]]

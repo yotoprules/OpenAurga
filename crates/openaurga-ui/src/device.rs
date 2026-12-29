@@ -695,9 +695,12 @@ impl Screens {
         }
     }
 
-    /// Whether firmware is being installed, so the program shouldn't close.
+    /// Whether firmware or a new version of this program is being installed, so the program shouldn't close.
     pub fn installing(&self) -> bool {
-        matches!(&self.dialog, Some(Dialog::Firmware { install: Some(Install::Going(_)), .. }))
+        matches!(
+            &self.dialog,
+            Some(Dialog::Firmware { install: Some(Install::Going(_)), .. } | Dialog::Update { progress: Progress::Going(_, update::Step::Installing), .. })
+        )
     }
 }
 

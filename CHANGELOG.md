@@ -1,5 +1,13 @@
 # Changes
 
+## 0.7.0
+
+- **OpenAurga updates itself.** When it starts and finds a newer version, it asks whether to update, then downloads it, installs it and starts again. On Android, the system asks once more before it installs anything. You can put it off, skip a version, or turn the check off in the settings
+- **Automatic**, a new choice under **Network bandwidth**, uses HD and switches to Streaming while a complex scene makes the AURGA drop frames
+- The picture no longer jumps in size when the bandwidth changes
+
+**Download** `OpenAurga-setup.exe` or `OpenAurga-portable.zip` for Windows, `OpenAurga-x86_64.AppImage` for Linux, or `OpenAurga.apk` for Android. Version 0.6.1 and older can't update themselves yet, so install this one by hand.
+
 ## 0.6.1
 
 You no longer need the official app to set up an AURGA.

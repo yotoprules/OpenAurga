@@ -48,6 +48,8 @@ pub struct Settings {
     pub decode_on_processor: bool,
     pub log: bool,
     pub check_updates: bool,
+    /// The version that the user doesn't want to be asked about, if any.
+    pub skip_update: String,
 }
 
 impl Default for Settings {
@@ -67,6 +69,7 @@ impl Default for Settings {
             decode_on_processor: false,
             log: true,
             check_updates: true,
+            skip_update: String::new(),
         }
     }
 }
@@ -120,6 +123,7 @@ impl Settings {
                 "decode_on_processor" => s.decode_on_processor = on,
                 "log" => s.log = on,
                 "check_updates" => s.check_updates = on,
+                "skip_update" => s.skip_update = value.into(),
                 _ => {}
             }
         }
@@ -146,6 +150,9 @@ impl Settings {
             ("check_updates", self.check_updates),
         ] {
             let _ = writeln!(out, "{key}={}", on as u8);
+        }
+        if !self.skip_update.is_empty() {
+            let _ = writeln!(out, "skip_update={}", clean(&self.skip_update));
         }
         for p in &self.places {
             let _ = writeln!(out, "place={}", clean(p));
@@ -206,6 +213,7 @@ mod tests {
             cut_bars: false,
             log: false,
             check_updates: false,
+            skip_update: "1.2.3".into(),
             ..Default::default()
         };
         let text = s.format(flip);
