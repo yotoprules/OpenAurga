@@ -110,6 +110,7 @@ Section "Uninstall"
   ; Named one by one, because the folder may hold other things.
   Delete "$INSTDIR\openaurga.exe"
   Delete "$INSTDIR\openaurga.old.exe"
+  Delete "$INSTDIR\openaurga.broken.exe"
   Delete "$INSTDIR\openaurga-log.txt"
   Delete "$INSTDIR\LICENSE"
   Delete "$INSTDIR\NOTICE.md"

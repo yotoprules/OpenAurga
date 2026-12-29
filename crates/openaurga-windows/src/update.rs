@@ -6,7 +6,7 @@
 use crate::log::log;
 use crate::net;
 use openaurga_ui::update::{download, Going, Step};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::os::windows::io::AsRawHandle;
 use std::process::Command;
 use std::time::Duration;
@@ -15,22 +15,23 @@ use windows::Win32::Foundation::HANDLE;
 use windows::Win32::System::Registry::{RegGetValueW, HKEY_CURRENT_USER, RRF_RT_REG_SZ};
 use windows::Win32::System::Threading::WaitForInputIdle;
 
-/// Where the running program is moved to.
-fn aside(exe: &Path) -> PathBuf {
-    exe.with_extension("old.exe")
-}
+/// What the running program is renamed to, and a new one that doesn't start.
+const OLD: &str = "old.exe";
+const BROKEN: &str = "broken.exe";
 
 /// Removes what the last update left behind. The old version may still be closing.
 pub fn clean_up() {
-    let Some(old) = std::env::current_exe().ok().map(|e| aside(&e)).filter(|o| o.exists()) else { return };
-    std::thread::spawn(move || {
-        for _ in 0..20 {
-            if std::fs::remove_file(&old).is_ok() {
-                return log!("removed the old version");
+    let Ok(exe) = std::env::current_exe() else { return };
+    for file in [OLD, BROKEN].map(|e| exe.with_extension(e)).into_iter().filter(|f| f.exists()) {
+        std::thread::spawn(move || {
+            for _ in 0..60 {
+                if std::fs::remove_file(&file).is_ok() {
+                    return log!("removed what an update left behind");
+                }
+                std::thread::sleep(Duration::from_millis(500));
             }
-            std::thread::sleep(Duration::from_millis(500));
-        }
-    });
+        });
+    }
 }
 
 /// Whether the installer put the program into this folder.
@@ -62,7 +63,7 @@ pub fn install(version: &str, going: &Going, step: &mut dyn FnMut(Step)) -> Resu
         return Ok(None);
     }
     step(Step::Installing);
-    let old = aside(&exe);
+    let old = exe.with_extension(OLD);
     let _ = std::fs::remove_file(&old);
     std::fs::rename(&exe, &old)
         .map_err(|e| format!("the running program couldn't be replaced ({e}). Close other windows of OpenAurga and try again."))?;
@@ -75,24 +76,33 @@ pub fn install(version: &str, going: &Going, step: &mut dyn FnMut(Step)) -> Resu
 }
 
 fn put_back(old: &Path, exe: &Path) {
-    for _ in 0..20 {
-        // Windows may still be looking at the one that didn't start.
-        match std::fs::rename(old, exe) {
-            Ok(()) => return,
-            Err(e) => log!("could not put the old version back: {e}"),
+    // Windows may still have one open that crashed, so it moves aside too. The next start removes it.
+    if std::fs::remove_file(exe).is_err() && exe.exists() {
+        if let Err(e) = std::fs::rename(exe, exe.with_extension(BROKEN)) {
+            log!("could not move the new version away: {e}");
         }
-        std::thread::sleep(Duration::from_millis(500));
+    }
+    if let Err(e) = std::fs::rename(old, exe) {
+        log!("could not put the old version back: {e}");
     }
 }
 
 /// Starts the new version and waits until its window is there, so that one that doesn't run gets noticed.
 fn start(exe: &Path) -> Result<(), String> {
     let mut new = Command::new(exe).spawn().map_err(|e| format!("the new version couldn't be started ({e})."))?;
-    unsafe { WaitForInputIdle(HANDLE(new.as_raw_handle()), 15000) };
+    let doesnt_run = || Err("the new version doesn't run on this computer.".into());
+    // A program that has crashed can stay around for as long as Windows shows a message about it.
+    let ready = unsafe { WaitForInputIdle(HANDLE(new.as_raw_handle()), 20000) };
+    if ready != 0 {
+        log!("the new version didn't get ready: {ready:#x}");
+        let _ = new.kill();
+        let _ = new.wait();
+        return doesnt_run();
+    }
     for _ in 0..10 {
         if let Ok(Some(status)) = new.try_wait() {
             log!("the new version ended at once: {status}");
-            return Err("the new version doesn't run on this computer.".into());
+            return doesnt_run();
         }
         std::thread::sleep(Duration::from_millis(100));
     }
