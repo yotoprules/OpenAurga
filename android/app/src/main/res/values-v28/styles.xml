@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same as for older versions, and the picture may go beside a camera in the screen. -->
+<resources>
+    <style name="Light" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#4249b8</item>
+        <item name="android:windowBackground">@color/page_light</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:alertDialogTheme">@style/LightDialog</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <style name="Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#a9b0ff</item>
+        <item name="android:windowBackground">@color/page_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:alertDialogTheme">@style/DarkDialog</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

@@ -1,0 +1,15 @@
+[package]
+name = "openaurga-android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "What the Android app calls: sessions, searching and typing"
+
+[lib]
+name = "openaurga"
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+openaurga-client = { path = "../openaurga-client" }
+jni = { version = "0.21", default-features = false }

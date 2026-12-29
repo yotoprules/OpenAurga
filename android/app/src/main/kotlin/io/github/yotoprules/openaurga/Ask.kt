@@ -1,0 +1,189 @@
+package io.github.yotoprules.openaurga
+
+import android.app.AlertDialog
+import android.text.Editable
+import android.text.InputFilter
+import android.text.InputType
+import android.text.TextWatcher
+import android.view.View
+import android.view.WindowManager
+import android.view.inputmethod.EditorInfo
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.RadioButton
+import android.widget.RadioGroup
+import android.widget.TextView
+
+/** The dialogs that ask for something. */
+class Ask(private val activity: MainActivity, private val look: Look) {
+    fun message(title: String, text: String): AlertDialog =
+        AlertDialog.Builder(activity).setTitle(title).setMessage(text).setPositiveButton("Close", null).show()
+
+    fun sure(title: String, text: String, yes: String, then: () -> Unit): AlertDialog =
+        AlertDialog.Builder(activity).setTitle(title).setMessage(text).setPositiveButton(yes) { _, _ -> then() }.setNegativeButton("Cancel", null).show()
+
+    private fun field(text: String, hint: String, type: Int, most: Int = 100) = EditText(activity).apply {
+        inputType = type
+        imeOptions = EditorInfo.IME_ACTION_DONE or EditorInfo.IME_FLAG_NO_EXTRACT_UI
+        this.hint = hint
+        filters = arrayOf(InputFilter.LengthFilter(most))
+        setText(text)
+        setSelection(this.text.length)
+        minimumHeight = look.dp(48)
+    }
+
+    /** `done` returns what is wrong with the answer, or null if it is fine and the dialog can close. */
+    private fun form(title: String, yes: String, views: List<View>, fields: List<EditText>, focus: Boolean = true, ready: () -> Boolean, done: () -> String?): AlertDialog {
+        val problem = look.text("", 14f, look.p.bad).apply {
+            visibility = View.GONE
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        }
+        val body = look.column(*views.toTypedArray(), problem)
+        body.setPadding(look.dp(24), look.dp(12), look.dp(24), look.dp(4))
+        val d = AlertDialog.Builder(activity).setTitle(title)
+            .setView(android.widget.ScrollView(activity).apply { addView(body) })
+            .setPositiveButton(yes, null).setNegativeButton("Cancel", null).create()
+        if (focus) d.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+        d.show()
+        val button = d.getButton(AlertDialog.BUTTON_POSITIVE)
+        fun check() {
+            button.isEnabled = ready()
+        }
+        fun finish() {
+            if (!ready()) return
+            val wrong = done()
+            if (wrong == null) return d.dismiss()
+            problem.text = wrong
+            problem.visibility = View.VISIBLE
+        }
+        button.setOnClickListener { finish() }
+        for (f in fields) {
+            f.addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun afterTextChanged(s: Editable?) = check()
+            })
+            f.setOnEditorActionListener { _, _, _ ->
+                finish()
+                true
+            }
+        }
+        if (focus) fields.firstOrNull()?.requestFocus()
+        check()
+        return d
+    }
+
+    fun passcode(device: Device, wrong: Boolean, then: (String, Boolean) -> Unit) {
+        val hidden = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        val shown = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+        val f = field("", "Passcode", hidden, MAX_PASSCODE)
+        val show = CheckBox(activity).apply {
+            text = "Show the passcode"
+            minimumHeight = look.dp(48)
+            setOnCheckedChangeListener { _, on ->
+                f.inputType = if (on) shown else hidden
+                f.setSelection(f.text.length)
+            }
+        }
+        val remember = CheckBox(activity).apply {
+            text = "Remember it on this device"
+            minimumHeight = look.dp(48)
+            isChecked = true
+        }
+        val views = mutableListOf<View>()
+        if (wrong) views += look.text("The AURGA didn't accept that passcode.", 14f, look.p.bad)
+        views += listOf(f, show, remember)
+        form("Passcode for ${device.title}", "Connect", views, listOf(f), ready = { f.text.isNotEmpty() }) {
+            then(f.text.toString(), remember.isChecked)
+            null
+        }
+    }
+
+    fun address(store: Store, then: () -> Unit) {
+        val f = field("", "192.168.1.20", InputType.TYPE_CLASS_PHONE, 15)
+        val about = look.text("Your router's list of devices shows the AURGA's address.", 14f, look.p.quiet)
+        form("Add by address", "Add", listOf(about, f), listOf(f), ready = { f.text.isNotBlank() }) {
+            val ip = f.text.toString().trim()
+            when {
+                '*' in ip || !Native.isPlace(ip) -> "Type the address as four numbers, such as 192.168.1.20."
+                store.devices.any { it.ip == ip } -> "That address is already in the list."
+                else -> {
+                    store.devices.add(Device(ip = ip))
+                    store.save()
+                    then()
+                    null
+                }
+            }
+        }
+    }
+
+    fun place(store: Store, then: () -> Unit) {
+        val f = field("", "192.168.2.*", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS, 15)
+        form("Search another network", "Add", listOf(f), listOf(f), ready = { f.text.isNotBlank() }) {
+            val place = f.text.toString().trim()
+            if (!Native.isPlace(place)) return@form "Type four numbers, or three and a star."
+            if (place !in store.places) store.places.add(place)
+            store.save()
+            then()
+            null
+        }
+    }
+
+    fun rename(device: Device, then: () -> Unit) {
+        val f = field(device.title, "", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES, 40)
+        val about = look.text("The name is only used on this device.", 14f, look.p.quiet)
+        form("Rename", "Rename", listOf(about, f), listOf(f), ready = { true }) {
+            val typed = f.text.toString().trim()
+            device.nickname = if (typed == device.name) "" else typed
+            then()
+            null
+        }
+    }
+
+    /** `then` gets the MAC address, or an empty text for the computer that the AURGA itself knows. */
+    fun wake(device: Device, then: (String) -> Unit) {
+        val f = field(device.mac, "00:11:22:33:44:55", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS or InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS, 17)
+        val about = look.text("The AURGA sends a Wake on LAN signal to a computer on its network. That computer must have Wake on LAN turned on.", 14f, look.p.quiet)
+        val group = RadioGroup(activity)
+        fun option(name: String) = RadioButton(activity).apply {
+            id = View.generateViewId()
+            text = name
+            minimumHeight = look.dp(48)
+            group.addView(this)
+        }
+        val own = option("The computer set up in the AURGA's settings")
+        val other = option("Another computer, by its MAC address")
+        group.check(if (device.mac.isEmpty()) own.id else other.id)
+        fun mac() = f.text.toString().trim()
+        val d = form("Wake a computer", "Wake", listOf(about, group, f), listOf(f), focus = false, ready = { own.isChecked || Native.isMac(mac()) }) {
+            if (other.isChecked) device.mac = mac()
+            then(if (own.isChecked) "" else mac())
+            null
+        }
+        f.visibility = if (other.isChecked) View.VISIBLE else View.GONE
+        group.setOnCheckedChangeListener { _, _ ->
+            f.visibility = if (other.isChecked) View.VISIBLE else View.GONE
+            d.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = own.isChecked || Native.isMac(mac())
+        }
+    }
+
+    /** Shows the firmware of a device. The returned function fills in what the website answered. */
+    fun firmware(device: Device): (Result<Long>) -> Unit {
+        val build = device.answer["build"]?.toLongOrNull() ?: 0
+        val installed = "Installed: ${device.answer["version"] ?: "unknown"} (build $build)"
+        val d = message("Firmware", "$installed\n\nAsking aurga.com for the newest version")
+        return { result ->
+            val n = result.getOrNull()
+            val answer = when {
+                n == null -> "Couldn't check: ${result.exceptionOrNull()?.message}"
+                n > build -> "Newer firmware is available (build $n).\n\nInstall it with the official AURGA Viewer app. This app can't update firmware."
+                else -> "Your AURGA is up to date."
+            }
+            if (d.isShowing) d.findViewById<TextView>(android.R.id.message)?.text = "$installed\n\n$answer"
+        }
+    }
+
+    private companion object {
+        const val MAX_PASSCODE = 16
+    }
+}

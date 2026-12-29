@@ -1,5 +1,20 @@
 # Changes
 
+## 0.5.1
+
+OpenAurga now also runs on Android phones and tablets, from Android 8.
+
+- Turn the device on its side for full screen, and back to leave it. Upright, there is a trackpad below the picture
+- Tap to click, tap with two fingers to right-click, move two fingers to scroll, hold and move to drag, pinch to zoom
+- Tap with three fingers for the menu, and twice with two fingers for the keyboard, which has a row of keys such as Ctrl, Esc and F1 to F12
+- Other touch modes: the pointer goes where you touch, or the AURGA passes your fingers on as a touchscreen
+- Works with a mouse, a pen or a keyboard connected to the device
+- Layouts for phones, tablets and split screen, in a light and a dark theme
+
+On all systems, the app now also reconnects when the AURGA still answers but has stopped sending the picture.
+
+**Download** `OpenAurga-setup.exe` or `OpenAurga-portable.zip` for Windows, `OpenAurga-x86_64.AppImage` for Linux, or `OpenAurga.apk` for Android. On Android, open the file and allow your browser or file manager to install apps when it asks.
+
 ## 0.4.1
 
 OpenAurga now also runs on Linux.

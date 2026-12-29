@@ -1,7 +1,7 @@
 //! Keyboard and mouse state, and the queue that sends it.
 
 use openaurga_proto::packet::{kind, Packet};
-use openaurga_proto::session::{keyboard, mouse, mouse_move};
+use openaurga_proto::session::{keyboard, mouse, mouse_move, record};
 use std::collections::VecDeque;
 use std::time::{Duration, Instant};
 
@@ -20,6 +20,25 @@ pub enum InputEvent {
     Mouse { buttons: u8, x: u16, y: u16, wheel: i8 },
     /// Movement since the last event, for programs that don't follow a position, such as many games.
     MouseMove { buttons: u8, dx: i32, dy: i32, wheel: i8 },
+    /// A report from another kind of input device, such as a touchscreen.
+    Report(Report),
+}
+
+/// The bytes of a USB report, beginning with its number.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Report {
+    data: [u8; Self::MAX],
+    size: usize,
+}
+
+impl Report {
+    pub const MAX: usize = 69;
+
+    pub fn new(report: &[u8]) -> Option<Self> {
+        let mut data = [0; Self::MAX];
+        data.get_mut(..report.len())?.copy_from_slice(report);
+        Some(Self { data, size: report.len() })
+    }
 }
 
 impl InputEvent {
@@ -28,6 +47,7 @@ impl InputEvent {
             Self::Keys { modifiers, keys } => keyboard(modifiers, keys),
             Self::Mouse { buttons, x, y, wheel } => mouse(buttons, x, y, wheel),
             Self::MouseMove { buttons, dx, dy, wheel } => mouse_move(buttons, step(dx), step(dy), wheel),
+            Self::Report(r) => record(&r.data[..r.size]),
         }
     }
 
@@ -41,7 +61,7 @@ impl InputEvent {
     fn buttons(self) -> Option<u8> {
         match self {
             Self::Mouse { buttons, .. } | Self::MouseMove { buttons, .. } => Some(buttons),
-            Self::Keys { .. } => None,
+            Self::Keys { .. } | Self::Report(_) => None,
         }
     }
 

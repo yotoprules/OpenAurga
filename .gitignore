@@ -1,4 +1,9 @@
 target/
+android/.gradle/
+android/build/
+android/app/build/
+android/.kotlin/
+android/local.properties
 *.h264
 *.h265
 *-report.txt
