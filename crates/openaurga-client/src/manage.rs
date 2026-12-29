@@ -1,7 +1,8 @@
 //! Reads and changes the AURGA's own settings, over the network or Bluetooth.
 
+use openaurga_text::{t, tf};
 pub use openaurga_proto::manage::*;
-pub use openaurga_proto::regions::{region, Region, REGIONS};
+pub use openaurga_proto::regions::{region, regions, Region};
 use std::io::{Read, Write};
 use std::net::{IpAddr, SocketAddr, TcpStream};
 use std::sync::mpsc::{channel, Receiver, Sender, TryRecvError};
@@ -30,7 +31,7 @@ pub struct Direct(pub IpAddr);
 
 impl Channel for Direct {
     fn ask(&mut self, command: &str, wait: Duration) -> Result<Option<String>, String> {
-        let silent = |e: std::io::Error| format!("the AURGA didn't answer over the network ({e})");
+        let silent = |e: std::io::Error| tf!("the AURGA didn't answer over the network ({reason})", reason = e);
         let to = SocketAddr::new(self.0, MANAGE_PORT);
         let mut s = TcpStream::connect_timeout(&to, Duration::from_secs(4)).map_err(silent)?;
         s.set_write_timeout(Some(ANSWER_TIME)).map_err(silent)?;
@@ -153,7 +154,7 @@ impl Talk<'_> {
     }
 
     fn ask(&mut self, command: impl FnOnce(&str, &[u8; 16]) -> String) -> Answer<String> {
-        self.send(ANSWER_TIME, command)?.ok_or_else(|| Problem::Other("the AURGA didn't answer in time".into()))
+        self.send(ANSWER_TIME, command)?.ok_or_else(|| Problem::Other(t("the AURGA didn't answer in time").into()))
     }
 
     fn load(&mut self) -> Answer<Info> {
@@ -164,10 +165,10 @@ impl Talk<'_> {
         // The device takes all settings at once, so one that changed elsewhere meanwhile would be undone.
         let now = self.load()?;
         if now.settings != *before {
-            return Err(Problem::Other("the settings were changed from somewhere else meanwhile. Open them again".into()));
+            return Err(Problem::Other(t("the settings were changed from somewhere else meanwhile. Open them again").into()));
         }
         if let Some(p) = problem(after) {
-            return Err(Problem::Other(p.trim_end_matches('.').into()));
+            return Err(Problem::Other(p.trim_end_matches(['.', '。', '।']).into()));
         }
         read_result(&self.ask(|p, n| set_info(p, n, after))?)?;
         let old = std::mem::replace(self.passcode, after.passcode.clone());
@@ -180,7 +181,7 @@ impl Talk<'_> {
             Ok(i) => Ok(Outcome::Info(i)),
             Err(Problem::Passcode) => {
                 *self.passcode = old;
-                Err(Problem::Other("the AURGA didn't take the new passcode. The old one still counts".into()))
+                Err(Problem::Other(t("the AURGA didn't take the new passcode. The old one still counts").into()))
             }
             Err(Problem::Other(_)) => Ok(Outcome::Away),
         }
@@ -188,7 +189,7 @@ impl Talk<'_> {
 
     fn join(&mut self, j: &Join) -> Answer<Outcome> {
         if let Some(p) = join_problem(j) {
-            return Err(Problem::Other(p.trim_end_matches('.').into()));
+            return Err(Problem::Other(p.trim_end_matches(['.', '。', '।']).into()));
         }
         read_result(&self.ask(|p, n| join_network(p, n, j))?)?;
         // Over the network, the device usually disappears from its old address here.

@@ -1,6 +1,7 @@
 //! Replaces the AppImage that this program runs from with a newer one.
 
 use crate::net;
+use openaurga_text::{t, tf};
 use openaurga_ui::update::{download, Going, Step};
 use std::ffi::OsString;
 use std::fs::{self, OpenOptions};
@@ -32,7 +33,7 @@ pub struct New {
 
 /// Returns nothing if the user cancelled it.
 pub fn install(version: &str, going: &Going, step: &mut dyn FnMut(Step)) -> Result<Option<New>, String> {
-    let file = appimage().ok_or("this program isn't running from an AppImage.")?;
+    let file = appimage().ok_or(t("this program isn't running from an AppImage."))?;
     let data = download(version, FILE, &net::fetch_update, &mut |n| step(Step::Downloading(n)))?;
     let folder = file.parent().unwrap_or(Path::new("/"));
     let mut name = OsString::from(".");
@@ -40,7 +41,7 @@ pub fn install(version: &str, going: &Going, step: &mut dyn FnMut(Step)) -> Resu
     name.push(".new");
     let new = folder.join(name);
     let result = write(&new, &file, &data)
-        .map_err(|e| format!("the new version couldn't be saved in {} ({e}).", folder.display()))
+        .map_err(|e| tf!("the new version couldn't be saved in {folder} ({reason}).", folder = folder.display(), reason = e))
         .and_then(|()| works(&new, version))
         .and_then(|unpack| {
             if !going.install() {
@@ -48,7 +49,7 @@ pub fn install(version: &str, going: &Going, step: &mut dyn FnMut(Step)) -> Resu
             }
             step(Step::Installing);
             // The running program keeps the old file until it ends.
-            fs::rename(&new, &file).map_err(|e| format!("{} couldn't be replaced ({e}).", file.display()))?;
+            fs::rename(&new, &file).map_err(|e| tf!("{file} couldn't be replaced ({reason}).", file = file.display(), reason = e))?;
             Ok(Some(New { file, unpack }))
         });
     if !matches!(result, Ok(Some(_))) {
@@ -79,7 +80,7 @@ fn works(new: &Path, version: &str) -> Result<bool, String> {
         }
     }
     crate::log::log!("the new version doesn't run: {seen}");
-    Err("the new version doesn't run on this computer.".into())
+    Err(t("the new version doesn't run on this computer.").into())
 }
 
 fn command(file: &Path, unpack: bool) -> Command {
@@ -107,5 +108,5 @@ pub fn start(new: New) -> Result<(), String> {
     command(&new.file, new.unpack)
         .spawn()
         .map(drop)
-        .map_err(|e| format!("it is installed but couldn't be started ({e}). Close OpenAurga and start it again."))
+        .map_err(|e| tf!("it is installed but couldn't be started ({reason}). Close OpenAurga and start it again.", reason = e))
 }

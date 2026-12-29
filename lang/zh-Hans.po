@@ -1,0 +1,2908 @@
+msgid ""
+msgstr ""
+"Language: zh-Hans\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: lib.rs app.rs ui.rs
+msgid "its address isn't known"
+msgstr "地址未知"
+
+#: lib.rs app.rs ui.rs
+msgid "this AURGA's address isn't valid"
+msgstr "此 AURGA 的地址无效"
+
+#: lib.rs device.rs
+msgid "The port needs to be a number up to 65535."
+msgstr "端口必须是不大于 65535 的数字。"
+
+#: manage.rs linux.rs windows.rs Bluetooth.kt
+msgid "the Bluetooth connection was lost"
+msgstr "蓝牙连接已断开"
+
+#: manage.rs
+msgid "AURGA's website didn't answer"
+msgstr "AURGA 的网站没有响应"
+
+#: manage.rs lib.rs
+msgid "the passcode wasn't accepted"
+msgstr "密码未被接受"
+
+#: linux.rs
+msgid "This computer's Bluetooth service isn't running."
+msgstr "此电脑的蓝牙服务未运行。"
+
+#: linux.rs windows.rs
+msgid "This computer has no Bluetooth adapter."
+msgstr "此电脑没有蓝牙适配器。"
+
+#: linux.rs windows.rs Bluetooth.kt
+msgid "Bluetooth is turned off."
+msgstr "蓝牙已关闭。"
+
+#: linux.rs windows.rs
+msgid "The Bluetooth search didn't start: {reason}."
+msgstr "无法开始蓝牙搜索：{reason}。"
+
+#: linux.rs windows.rs Bluetooth.kt Management.kt
+msgid "the Bluetooth connection failed: {reason}"
+msgstr "蓝牙连接失败：{reason}"
+
+#: linux.rs windows.rs Bluetooth.kt
+msgid "the device doesn't offer its settings over Bluetooth"
+msgstr "该设备未通过蓝牙提供设置"
+
+#: linux.rs
+msgid "the device doesn't send answers over Bluetooth ({reason})"
+msgstr "该设备未通过蓝牙发送回应（{reason}）"
+
+#: linux.rs windows.rs
+msgid "the Bluetooth connection was lost ({reason})"
+msgstr "蓝牙连接已断开（{reason}）"
+
+#: none.rs
+msgid "Bluetooth isn't supported on this system."
+msgstr "此系统不支持蓝牙。"
+
+#: windows.rs
+msgid "This version of Windows doesn't offer Bluetooth to programs."
+msgstr "此版本的 Windows 不向程序提供蓝牙。"
+
+#: windows.rs Bluetooth.kt
+msgid "it took too long"
+msgstr "用时过长"
+
+#: windows.rs
+msgid "This computer's Bluetooth adapter is too old for the AURGA. It needs Bluetooth 4 or newer."
+msgstr "此电脑的蓝牙适配器太旧，不适用于 AURGA。需要蓝牙 4 或更新版本。"
+
+#: windows.rs
+msgid "The Bluetooth search stopped. Check that Bluetooth is turned on."
+msgstr "蓝牙搜索已停止。请检查蓝牙是否已打开。"
+
+#: windows.rs
+msgid "the device's address isn't valid"
+msgstr "该设备的地址无效"
+
+#: windows.rs
+msgid "it can't be reached"
+msgstr "无法访问"
+
+#: windows.rs net.rs
+msgid "error {n}"
+msgstr "错误 {n}"
+
+#: firmware.rs
+msgid "The AURGA is back but doesn't accept its passcode any more. Connect to see whether it was reset."
+msgstr "AURGA 已恢复，但不再接受原来的密码。请连接以查看它是否被重置。"
+
+#: firmware.rs
+msgid "The AURGA is back, but still has build {b}. The update didn't take."
+msgstr "AURGA 已恢复，但仍是版本 {b}。更新没有生效。"
+
+#: firmware.rs
+msgid "The AURGA hasn't come back yet. Leave it plugged in for ten more minutes, then search again. Its address may also have changed."
+msgstr "AURGA 还没有恢复。请让它继续通电十分钟，然后再次搜索。它的地址也可能已改变。"
+
+#: firmware.rs
+msgid "the AURGA sent an unexpected answer"
+msgstr "AURGA 发送了意外的回应"
+
+#: firmware.rs net.rs update.rs
+msgid "{who} sent something unexpected."
+msgstr "{who} 发送了意外的内容。"
+
+#: firmware.rs net.rs
+msgid "AURGA's website"
+msgstr "AURGA 的网站"
+
+#: firmware.rs
+msgid "AURGA's website gave no checksum for the firmware"
+msgstr "AURGA 的网站没有给出固件的校验和"
+
+#: firmware.rs
+msgid "this AURGA already has the newest firmware"
+msgstr "此 AURGA 已是最新固件"
+
+#: firmware.rs update.rs Net.kt
+msgid "the download was damaged. Try again."
+msgstr "下载的文件已损坏。请重试。"
+
+#: firmware.rs
+msgid "the AURGA didn't get ready for the firmware ({reason}). Restart it before you try again"
+msgstr "AURGA 未能为固件做好准备（{reason}）。请先重启它再试"
+
+#: firmware.rs
+msgid "The connection broke while the firmware was being sent ({reason}). Leave the AURGA plugged in for ten minutes before you do anything else, then search for it again."
+msgstr "发送固件时连接中断（{reason}）。请让 AURGA 保持通电十分钟，期间不要做任何操作，然后再次搜索它。"
+
+#: lib.rs
+msgid "the AURGA's id isn't known"
+msgstr "AURGA 的 ID 未知"
+
+#: manage.rs
+msgid "the AURGA didn't answer over the network ({reason})"
+msgstr "AURGA 未通过网络回应（{reason}）"
+
+#: manage.rs
+msgid "the AURGA didn't answer in time"
+msgstr "AURGA 没有及时回应"
+
+#: manage.rs
+msgid "the settings were changed from somewhere else meanwhile. Open them again"
+msgstr "设置在此期间已在别处被更改。请重新打开"
+
+#: manage.rs
+msgid "the AURGA didn't take the new passcode. The old one still counts"
+msgstr "AURGA 没有采用新密码。旧密码仍然有效"
+
+#: measure.rs
+msgid "The middle of the screen is moving."
+msgstr "屏幕中央有内容在移动。"
+
+#: measure.rs
+msgid "I couldn't see the pointer move."
+msgstr "没有看到指针移动。"
+
+#: measure.rs
+msgid "{p}\nShow something still, such as an empty desktop, and try again."
+msgstr "{p}\n请显示静止的内容，例如空白桌面，然后重试。"
+
+#: measure.rs
+msgid "A mouse movement took {ms} ms to show up ({least} to {most} ms, {n} tries).\nThis is the whole round trip, apart from the time your own screen needs."
+msgstr "鼠标移动经过 {ms} 毫秒才显示出来（{least} 到 {most} 毫秒，共 {n} 次）。\n这是完整的往返时间，不包括您自己的屏幕所需的时间。"
+
+#: measure.rs
+msgid "The measurement was interrupted."
+msgstr "测量被中断。"
+
+#: session.rs
+msgid "The system did not provide random numbers."
+msgstr "系统没有提供随机数。"
+
+#: session.rs
+msgid "The AURGA did not answer. Check that it is on and on this network."
+msgstr "AURGA 没有回应。请检查它是否已开机并在此网络中。"
+
+#: session.rs
+msgid "This AURGA only accepts its owner's AURGA account, which isn't supported."
+msgstr "此 AURGA 只接受其所有者的 AURGA 账号，本程序不支持。"
+
+#: session.rs
+msgid "The AURGA refused the login (status {n})."
+msgstr "AURGA 拒绝了登录（状态 {n}）。"
+
+#: app.rs ui.rs Home.kt SessionScreen.kt
+msgid "Asked your AURGA to wake the computer."
+msgstr "已请求 AURGA 唤醒电脑。"
+
+#: app.rs ui.rs Home.kt SessionScreen.kt
+msgid "Couldn't send the wake request: {reason}."
+msgstr "无法发送唤醒请求：{reason}。"
+
+#: app.rs ui.rs
+msgid "This AURGA's firmware is too old for this program. Update it with the official app."
+msgstr "此 AURGA 的固件太旧，不适用于本程序。请用官方应用更新。"
+
+#: app.rs device.rs ui.rs
+msgid "This AURGA's address isn't valid."
+msgstr "此 AURGA 的地址无效。"
+
+#: app.rs ui.rs
+msgid "Could not open a network connection: {reason}"
+msgstr "无法打开网络连接：{reason}"
+
+#: app.rs ui.rs
+msgid "Ctrl + right-click opens the menu"
+msgstr "Ctrl + 右键单击可打开菜单"
+
+#: app.rs ui.rs
+msgid "This AURGA's passcode has changed."
+msgstr "此 AURGA 的密码已更改。"
+
+#: app.rs ui.rs
+msgid "{name}   {w} x {h}, {fps} fps, network {ms} ms   (Ctrl + right-click for the menu)"
+msgstr "{name}   {w} x {h}，{fps} fps，网络 {ms} 毫秒   （Ctrl + 右键单击打开菜单）"
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "Connection lost. Reconnecting..."
+msgstr "连接已断开。正在重新连接..."
+
+#: app.rs ui.rs
+msgid "Pressing {key} over and over. Press any key to stop."
+msgstr "正在反复按 {key}。按任意键停止。"
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "No picture from the connected computer"
+msgstr "所连接的电脑没有画面"
+
+#: app.rs ui.rs
+msgid "Measuring. Please don't touch the mouse."
+msgstr "正在测量。请不要触碰鼠标。"
+
+#: app.rs ui.rs
+msgid "Click the picture to use the mouse in it"
+msgstr "单击画面即可在其中使用鼠标"
+
+#: app.rs ui.rs
+msgid "Ctrl+Alt+Enter leaves full screen. Ctrl + right-click opens the menu."
+msgstr "Ctrl+Alt+Enter 退出全屏。Ctrl + 右键单击可打开菜单。"
+
+#: app.rs menu.rs ui.rs
+msgid "Measure delay"
+msgstr "测量延迟"
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "There's no text on the clipboard."
+msgstr "剪贴板中没有文本。"
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "The AURGA can't type 1 of the characters."
+msgstr "有 1 个字符 AURGA 无法输入。"
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "The AURGA can't type {n} of the characters."
+msgstr "有 {n} 个字符 AURGA 无法输入。"
+
+#: app.rs
+msgid "This desktop doesn't support the relative mouse mode."
+msgstr "此桌面环境不支持相对鼠标模式。"
+
+#: app.rs ui.rs
+msgid "Ctrl + right-click frees the mouse"
+msgstr "Ctrl + 右键单击可释放鼠标"
+
+#: app.rs ui.rs MenuPanel.kt SessionScreen.kt
+msgid "Restart AURGA"
+msgstr "重启 AURGA"
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "Restart your AURGA? The picture stops for a while, then comes back by itself."
+msgstr "要重启您的 AURGA 吗？画面会暂停一会儿，然后自动恢复。"
+
+#: app.rs device.rs SessionScreen.kt Setup.kt
+msgid "Restart"
+msgstr "重启"
+
+#: net.rs Net.kt
+msgid "{who} refused the request (error {status})"
+msgstr "{who} 拒绝了请求（错误 {status}）"
+
+#: net.rs
+msgid "{who} didn't answer ({reason})."
+msgstr "{who} 没有响应（{reason}）。"
+
+#: update.rs
+msgid "this program isn't running from an AppImage."
+msgstr "此程序不是从 AppImage 运行的。"
+
+#: update.rs
+msgid "the new version couldn't be saved in {folder} ({reason})."
+msgstr "无法将新版本保存到 {folder}（{reason}）。"
+
+#: update.rs
+msgid "{file} couldn't be replaced ({reason})."
+msgstr "无法替换 {file}（{reason}）。"
+
+#: update.rs
+msgid "the new version doesn't run on this computer."
+msgstr "新版本无法在此电脑上运行。"
+
+#: update.rs
+msgid "it is installed but couldn't be started ({reason}). Close OpenAurga and start it again."
+msgstr "已安装，但无法启动（{reason}）。请关闭 OpenAurga 后重新打开。"
+
+#: manage.rs
+msgid "the passcode is wrong"
+msgstr "密码错误"
+
+#: manage.rs
+msgid "the AURGA refused (error {n})"
+msgstr "AURGA 拒绝了（错误 {n}）"
+
+#: manage.rs
+msgid "the AURGA sent an answer this program doesn't understand"
+msgstr "AURGA 发送了本程序无法理解的回应"
+
+#: manage.rs
+msgid "The AURGA needs a name."
+msgstr "AURGA 需要一个名称。"
+
+#: manage.rs
+msgid "The name is too long. It can have 32 characters, or fewer with accents or symbols."
+msgstr "名称太长。最多 32 个字符，含有中文或符号时更少。"
+
+#: manage.rs
+msgid "Use only plain English letters, digits and symbols in the passcode and the password."
+msgstr "密码中只能使用普通英文字母、数字和符号。"
+
+#: manage.rs
+msgid "The passcode and the password can't begin or end with a space."
+msgstr "密码的开头和结尾不能是空格。"
+
+#: manage.rs
+msgid "The passcode needs 4 to 16 characters."
+msgstr "密码需要 4 到 16 个字符。"
+
+#: manage.rs
+msgid "The hotspot's password needs 8 to 32 characters."
+msgstr "热点的密码需要 8 到 32 个字符。"
+
+#: manage.rs lib.rs
+msgid "A MAC address has twelve digits, 0 to 9 and A to F."
+msgstr "MAC 地址由十二位组成，使用 0 到 9 和 A 到 F。"
+
+#: manage.rs
+msgid "The network's name needs 1 to 32 characters."
+msgstr "网络名称需要 1 到 32 个字符。"
+
+#: manage.rs Ask.kt
+msgid "Wi-Fi passwords have at least 8 characters."
+msgstr "Wi-Fi 密码至少有 8 个字符。"
+
+#: manage.rs
+msgid "Type the address, mask and gateway as four numbers each, such as 192.168.1.20."
+msgstr "请分别以四个数字输入地址、掩码和网关，例如 192.168.1.20。"
+
+#: manage.rs
+msgid "Type the DNS server as four numbers, or leave it empty."
+msgstr "请以四个数字输入 DNS 服务器，或留空。"
+
+#: manage.rs
+msgid "That isn't a valid mask. Most home networks use 255.255.255.0."
+msgstr "该掩码无效。大多数家庭网络使用 255.255.255.0。"
+
+#: manage.rs
+msgid "The address and the gateway aren't on the same network, so the AURGA couldn't be reached."
+msgstr "地址和网关不在同一网络中，这样将无法访问 AURGA。"
+
+#: regions.rs
+msgid "American Samoa"
+msgstr "美属萨摩亚"
+
+#: regions.rs
+msgid "Antigua and Barbuda"
+msgstr "安提瓜和巴布达"
+
+#: regions.rs
+msgid "Argentina"
+msgstr "阿根廷"
+
+#: regions.rs
+msgid "Aruba"
+msgstr "阿鲁巴"
+
+#: regions.rs
+msgid "Australia"
+msgstr "澳大利亚"
+
+#: regions.rs
+msgid "Austria"
+msgstr "奥地利"
+
+#: regions.rs
+msgid "Azerbaijan"
+msgstr "阿塞拜疆"
+
+#: regions.rs
+msgid "Bahamas"
+msgstr "巴哈马"
+
+#: regions.rs
+msgid "Bahrain"
+msgstr "巴林"
+
+#: regions.rs
+msgid "Bangladesh"
+msgstr "孟加拉国"
+
+#: regions.rs
+msgid "Barbados"
+msgstr "巴巴多斯"
+
+#: regions.rs
+msgid "Belarus"
+msgstr "白俄罗斯"
+
+#: regions.rs
+msgid "Belgium"
+msgstr "比利时"
+
+#: regions.rs
+msgid "Bermuda"
+msgstr "百慕大"
+
+#: regions.rs
+msgid "Bosnia and Herzegovina"
+msgstr "波斯尼亚和黑塞哥维那"
+
+#: regions.rs
+msgid "Brazil"
+msgstr "巴西"
+
+#: regions.rs
+msgid "British Virgin Islands"
+msgstr "英属维尔京群岛"
+
+#: regions.rs
+msgid "Bulgaria"
+msgstr "保加利亚"
+
+#: regions.rs
+msgid "Canada"
+msgstr "加拿大"
+
+#: regions.rs
+msgid "Cayman Islands"
+msgstr "开曼群岛"
+
+#: regions.rs
+msgid "Chile"
+msgstr "智利"
+
+#: regions.rs
+msgid "China"
+msgstr "中国"
+
+#: regions.rs
+msgid "Colombia"
+msgstr "哥伦比亚"
+
+#: regions.rs
+msgid "Costa Rica"
+msgstr "哥斯达黎加"
+
+#: regions.rs
+msgid "Croatia"
+msgstr "克罗地亚"
+
+#: regions.rs
+msgid "Cuba"
+msgstr "古巴"
+
+#: regions.rs
+msgid "Cyprus"
+msgstr "塞浦路斯"
+
+#: regions.rs
+msgid "Czech Republic"
+msgstr "捷克"
+
+#: regions.rs
+msgid "Denmark"
+msgstr "丹麦"
+
+#: regions.rs
+msgid "Dominica"
+msgstr "多米尼克"
+
+#: regions.rs
+msgid "Dominican Republic"
+msgstr "多米尼加共和国"
+
+#: regions.rs
+msgid "Ecuador"
+msgstr "厄瓜多尔"
+
+#: regions.rs
+msgid "Egypt"
+msgstr "埃及"
+
+#: regions.rs
+msgid "El Salvador"
+msgstr "萨尔瓦多"
+
+#: regions.rs
+msgid "Estonia"
+msgstr "爱沙尼亚"
+
+#: regions.rs
+msgid "Falkland Islands"
+msgstr "福克兰群岛"
+
+#: regions.rs
+msgid "Finland"
+msgstr "芬兰"
+
+#: regions.rs
+msgid "France"
+msgstr "法国"
+
+#: regions.rs
+msgid "French Guiana"
+msgstr "法属圭亚那"
+
+#: regions.rs
+msgid "Germany"
+msgstr "德国"
+
+#: regions.rs
+msgid "Gibraltar"
+msgstr "直布罗陀"
+
+#: regions.rs
+msgid "Greece"
+msgstr "希腊"
+
+#: regions.rs
+msgid "Guadeloupe"
+msgstr "瓜德罗普"
+
+#: regions.rs
+msgid "Guam"
+msgstr "关岛"
+
+#: regions.rs
+msgid "Guatemala"
+msgstr "危地马拉"
+
+#: regions.rs
+msgid "Guernsey"
+msgstr "根西岛"
+
+#: regions.rs
+msgid "Haiti"
+msgstr "海地"
+
+#: regions.rs
+msgid "Honduras"
+msgstr "洪都拉斯"
+
+#: regions.rs
+msgid "Hong Kong"
+msgstr "香港"
+
+#: regions.rs
+msgid "Hungary"
+msgstr "匈牙利"
+
+#: regions.rs
+msgid "Iceland"
+msgstr "冰岛"
+
+#: regions.rs
+msgid "India"
+msgstr "印度"
+
+#: regions.rs
+msgid "Iran"
+msgstr "伊朗"
+
+#: regions.rs
+msgid "Ireland"
+msgstr "爱尔兰"
+
+#: regions.rs
+msgid "Isle of Man"
+msgstr "马恩岛"
+
+#: regions.rs
+msgid "Israel"
+msgstr "以色列"
+
+#: regions.rs
+msgid "Italy"
+msgstr "意大利"
+
+#: regions.rs
+msgid "Jamaica"
+msgstr "牙买加"
+
+#: regions.rs
+msgid "Japan"
+msgstr "日本"
+
+#: regions.rs
+msgid "Jersey"
+msgstr "泽西岛"
+
+#: regions.rs
+msgid "Jordan"
+msgstr "约旦"
+
+#: regions.rs
+msgid "Kenya"
+msgstr "肯尼亚"
+
+#: regions.rs
+msgid "Kiribati"
+msgstr "基里巴斯"
+
+#: regions.rs
+msgid "Laos"
+msgstr "老挝"
+
+#: regions.rs
+msgid "Latvia"
+msgstr "拉脱维亚"
+
+#: regions.rs
+msgid "Lebanon"
+msgstr "黎巴嫩"
+
+#: regions.rs
+msgid "Lesotho"
+msgstr "莱索托"
+
+#: regions.rs
+msgid "Liechtenstein"
+msgstr "列支敦士登"
+
+#: regions.rs
+msgid "Lithuania"
+msgstr "立陶宛"
+
+#: regions.rs
+msgid "Luxembourg"
+msgstr "卢森堡"
+
+#: regions.rs
+msgid "Macau"
+msgstr "澳门"
+
+#: regions.rs
+msgid "Malawi"
+msgstr "马拉维"
+
+#: regions.rs
+msgid "Malaysia"
+msgstr "马来西亚"
+
+#: regions.rs
+msgid "Maldives"
+msgstr "马尔代夫"
+
+#: regions.rs
+msgid "Malta"
+msgstr "马耳他"
+
+#: regions.rs
+msgid "Martinique"
+msgstr "马提尼克"
+
+#: regions.rs
+msgid "Mauritania"
+msgstr "毛里塔尼亚"
+
+#: regions.rs
+msgid "Mauritius"
+msgstr "毛里求斯"
+
+#: regions.rs
+msgid "Mayotte"
+msgstr "马约特"
+
+#: regions.rs
+msgid "Mexico"
+msgstr "墨西哥"
+
+#: regions.rs
+msgid "Micronesia"
+msgstr "密克罗尼西亚"
+
+#: regions.rs
+msgid "Monaco"
+msgstr "摩纳哥"
+
+#: regions.rs
+msgid "Morocco"
+msgstr "摩洛哥"
+
+#: regions.rs
+msgid "Netherlands"
+msgstr "荷兰"
+
+#: regions.rs
+msgid "Netherlands Antilles"
+msgstr "荷属安的列斯"
+
+#: regions.rs
+msgid "New Zealand"
+msgstr "新西兰"
+
+#: regions.rs
+msgid "Nicaragua"
+msgstr "尼加拉瓜"
+
+#: regions.rs
+msgid "North Macedonia"
+msgstr "北马其顿"
+
+#: regions.rs
+msgid "Northern Mariana Islands"
+msgstr "北马里亚纳群岛"
+
+#: regions.rs
+msgid "Norway"
+msgstr "挪威"
+
+#: regions.rs
+msgid "Oman"
+msgstr "阿曼"
+
+#: regions.rs
+msgid "Pakistan"
+msgstr "巴基斯坦"
+
+#: regions.rs
+msgid "Panama"
+msgstr "巴拿马"
+
+#: regions.rs
+msgid "Papua New Guinea"
+msgstr "巴布亚新几内亚"
+
+#: regions.rs
+msgid "Peru"
+msgstr "秘鲁"
+
+#: regions.rs
+msgid "Philippines"
+msgstr "菲律宾"
+
+#: regions.rs
+msgid "Poland"
+msgstr "波兰"
+
+#: regions.rs
+msgid "Portugal"
+msgstr "葡萄牙"
+
+#: regions.rs
+msgid "Puerto Rico"
+msgstr "波多黎各"
+
+#: regions.rs
+msgid "Réunion"
+msgstr "留尼汪"
+
+#: regions.rs
+msgid "Romania"
+msgstr "罗马尼亚"
+
+#: regions.rs
+msgid "Saint Pierre and Miquelon"
+msgstr "圣皮埃尔和密克隆群岛"
+
+#: regions.rs
+msgid "Saudi Arabia"
+msgstr "沙特阿拉伯"
+
+#: regions.rs
+msgid "Singapore"
+msgstr "新加坡"
+
+#: regions.rs
+msgid "Slovakia"
+msgstr "斯洛伐克"
+
+#: regions.rs
+msgid "Slovenia"
+msgstr "斯洛文尼亚"
+
+#: regions.rs
+msgid "South Africa"
+msgstr "南非"
+
+#: regions.rs
+msgid "South Korea"
+msgstr "韩国"
+
+#: regions.rs
+msgid "Spain"
+msgstr "西班牙"
+
+#: regions.rs
+msgid "Sri Lanka"
+msgstr "斯里兰卡"
+
+#: regions.rs
+msgid "Sweden"
+msgstr "瑞典"
+
+#: regions.rs
+msgid "Switzerland"
+msgstr "瑞士"
+
+#: regions.rs
+msgid "Syria"
+msgstr "叙利亚"
+
+#: regions.rs
+msgid "Taiwan"
+msgstr "台湾"
+
+#: regions.rs
+msgid "Tanzania"
+msgstr "坦桑尼亚"
+
+#: regions.rs
+msgid "Thailand"
+msgstr "泰国"
+
+#: regions.rs
+msgid "Trinidad and Tobago"
+msgstr "特立尼达和多巴哥"
+
+#: regions.rs
+msgid "Turkey"
+msgstr "土耳其"
+
+#: regions.rs
+msgid "US Minor Outlying Islands"
+msgstr "美国本土外小岛屿"
+
+#: regions.rs
+msgid "US Virgin Islands"
+msgstr "美属维尔京群岛"
+
+#: regions.rs
+msgid "United Kingdom"
+msgstr "英国"
+
+#: regions.rs
+msgid "United States"
+msgstr "美国"
+
+#: regions.rs
+msgid "Uruguay"
+msgstr "乌拉圭"
+
+#: regions.rs
+msgid "Venezuela"
+msgstr "委内瑞拉"
+
+#: regions.rs
+msgid "Vietnam"
+msgstr "越南"
+
+#: regions.rs
+msgid "Zambia"
+msgstr "赞比亚"
+
+#: device.rs Management.kt
+msgid "The passcode is removed. Everyone on the same network can then see and control the connected computer."
+msgstr "密码将被移除。之后同一网络中的任何人都能查看和控制所连接的电脑。"
+
+#: device.rs Management.kt
+msgid "The new passcode counts from now on, for every app and device that connects. Make a note of it, because this app can't recover a forgotten one."
+msgstr "新密码立即对所有连接的应用和设备生效。请记下来，因为本应用无法找回忘记的密码。"
+
+#: device.rs Management.kt
+msgid "The hotspot is open, so anyone nearby can join it."
+msgstr "热点是开放的，附近的任何人都能加入。"
+
+#: device.rs Management.kt
+msgid "Everything that uses the AURGA's hotspot needs its new password."
+msgstr "所有使用 AURGA 热点的设备都需要新密码。"
+
+#: device.rs Management.kt
+msgid "The AURGA's hotspot is then called \"{name}\"."
+msgstr "AURGA 的热点名称将变为“{name}”。"
+
+#: device.rs Management.kt
+msgid "The hotspot turns off while the AURGA is on your Wi-Fi, so only Wi-Fi and Bluetooth are left to reach it."
+msgstr "AURGA 在您的 Wi-Fi 上时热点会关闭，因此只能通过 Wi-Fi 和蓝牙访问它。"
+
+#: device.rs Management.kt Setup.kt
+msgid "The AURGA restarts, which takes about a minute."
+msgstr "AURGA 将重启，大约需要一分钟。"
+
+#: device.rs Home.kt
+msgid "Back"
+msgstr "返回"
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Set up by Bluetooth"
+msgstr "通过蓝牙设置"
+
+#: device.rs Setup.kt
+msgid "Use this for a new AURGA, or for one that isn't on your Wi-Fi. It needs power and has to be in the same room."
+msgstr "用于新的 AURGA，或不在您的 Wi-Fi 上的 AURGA。它需要通电并在同一个房间内。"
+
+#: device.rs Setup.kt
+msgid "Strong signal"
+msgstr "信号强"
+
+#: device.rs Setup.kt
+msgid "Good signal"
+msgstr "信号良好"
+
+#: device.rs Setup.kt
+msgid "Weak signal, move closer"
+msgstr "信号弱，请靠近一些"
+
+#: device.rs Setup.kt
+msgid "In your list as {name}"
+msgstr "在您的列表中名为 {name}"
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Settings"
+msgstr "设置"
+
+#: device.rs lib.rs Setup.kt Update.kt
+msgid "Try again"
+msgstr "重试"
+
+#: device.rs Setup.kt
+msgid "Looking for an AURGA nearby"
+msgstr "正在查找附近的 AURGA"
+
+#: device.rs Setup.kt
+msgid "If none appears, unplug the AURGA, plug it in again and wait a minute. Close the official app, because only one app can be connected at a time."
+msgstr "如果没有出现，请拔下 AURGA，重新插上并等待一分钟。请关闭官方应用，因为一次只能有一个应用连接。"
+
+#: device.rs Setup.kt
+msgid "Saved on your AURGA."
+msgstr "已保存到您的 AURGA。"
+
+#: device.rs
+msgid "WireGuard is off."
+msgstr "WireGuard 已关闭。"
+
+#: device.rs
+msgid "WireGuard is set up."
+msgstr "WireGuard 已设置。"
+
+#: device.rs Setup.kt
+msgid "{title} is on \"{name}\" now, with the address {ip}. If you are on the same network, you can connect."
+msgstr "{title} 现在已加入“{name}”，地址为 {ip}。如果您在同一网络中，就可以连接。"
+
+#: device.rs Setup.kt
+msgid "Connected to your Wi-Fi"
+msgstr "已连接到您的 Wi-Fi"
+
+#: device.rs Setup.kt
+msgid "the AURGA hasn't got onto \"{name}\". The password may be wrong, or the signal too weak"
+msgstr "AURGA 未能加入“{name}”。可能是密码错误或信号太弱"
+
+#: device.rs Setup.kt
+msgid "{title} is switching to \"{name}\" and gets a new address there. It appears in the list again if you are on the same network."
+msgstr "{title} 正在切换到“{name}”，并会在那里获得新地址。如果您在同一网络中，它会重新出现在列表中。"
+
+#: device.rs Setup.kt
+msgid "If it doesn't come back in two minutes, the password may be wrong: use \"Set up by Bluetooth\" or join the AURGA's own hotspot to try again."
+msgstr "如果两分钟内没有恢复，可能是密码错误：请使用“通过蓝牙设置”，或加入 AURGA 自己的热点后重试。"
+
+#: device.rs Setup.kt
+msgid "Switching networks"
+msgstr "正在切换网络"
+
+#: device.rs
+msgid "Reading the settings"
+msgstr "正在读取设置"
+
+#: device.rs Setup.kt
+msgid "{title} leaves \"{name}\". You can still reach it by Bluetooth, or through its own hotspot."
+msgstr "{title} 将离开“{name}”。您仍可通过蓝牙或它自己的热点访问它。"
+
+#: device.rs Setup.kt
+msgid "Network forgotten"
+msgstr "已忘记网络"
+
+#: device.rs Setup.kt
+msgid "{title} restarts with its factory settings. In about two minutes, use \"Set up by Bluetooth\" to connect it to your Wi-Fi again."
+msgstr "{title} 正以出厂设置重启。大约两分钟后，请使用“通过蓝牙设置”将它重新连接到您的 Wi-Fi。"
+
+#: device.rs Setup.kt
+msgid "Resetting your AURGA"
+msgstr "正在重置您的 AURGA"
+
+#: device.rs Setup.kt
+msgid "{title} is restarting. It appears in the list again in about a minute."
+msgstr "{title} 正在重启。大约一分钟后会重新出现在列表中。"
+
+#: device.rs Setup.kt
+msgid "Restarting your AURGA"
+msgstr "正在重启您的 AURGA"
+
+#: device.rs Setup.kt
+msgid "Connected over the network"
+msgstr "已通过网络连接"
+
+#: device.rs Setup.kt
+msgid "Connected by Bluetooth"
+msgstr "已通过蓝牙连接"
+
+#: device.rs Setup.kt
+msgid "Connecting"
+msgstr "正在连接"
+
+#: device.rs Setup.kt
+msgid "Couldn't open the settings: {reason}."
+msgstr "无法打开设置：{reason}。"
+
+#: device.rs lib.rs Ask.kt
+msgid "That passcode wasn't accepted."
+msgstr "该密码未被接受。"
+
+#: device.rs Setup.kt
+msgid "This AURGA asks for its passcode."
+msgstr "此 AURGA 要求输入密码。"
+
+#: device.rs lib.rs Ask.kt
+msgid "Show the passcode"
+msgstr "显示密码"
+
+#: device.rs lib.rs Ask.kt
+msgid "Remember it on this device"
+msgstr "在此设备上记住"
+
+#: device.rs Setup.kt
+msgid "Continue"
+msgstr "继续"
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Firmware {build}"
+msgstr "固件 {build}"
+
+#: device.rs Setup.kt
+msgid "Unsaved changes"
+msgstr "未保存的更改"
+
+#: device.rs Setup.kt
+msgid "Nothing changes until you save."
+msgstr "保存之前不会有任何更改。"
+
+#: device.rs Home.kt Setup.kt
+msgid "Save"
+msgstr "保存"
+
+#: device.rs Setup.kt
+msgid "Undo"
+msgstr "撤销"
+
+#: device.rs Setup.kt
+msgid "Saving"
+msgstr "正在保存"
+
+#: device.rs Setup.kt
+msgid "Save these changes?"
+msgstr "要保存这些更改吗？"
+
+#: device.rs Setup.kt
+msgid "That didn't work: {reason}."
+msgstr "操作未成功：{reason}。"
+
+#: device.rs Setup.kt
+msgid "Wi-Fi network"
+msgstr "Wi-Fi 网络"
+
+#: device.rs Setup.kt
+msgid "Connected, with the address {ip}"
+msgstr "已连接，地址为 {ip}"
+
+#: device.rs Setup.kt
+msgid "Not connected at the moment"
+msgstr "目前未连接"
+
+#: device.rs Setup.kt
+msgid "Not on a Wi-Fi network"
+msgstr "未加入 Wi-Fi 网络"
+
+#: device.rs Setup.kt
+msgid "Choose yours to use the AURGA from every room."
+msgstr "选择您的网络，即可在每个房间使用 AURGA。"
+
+#: device.rs Setup.kt
+msgid "Forget"
+msgstr "忘记"
+
+#: device.rs Setup.kt
+msgid "The AURGA leaves this network. After that, you can only reach it by Bluetooth or through its own hotspot."
+msgstr "AURGA 将离开此网络。之后只能通过蓝牙或它自己的热点访问它。"
+
+#: device.rs Setup.kt
+msgid "Forget this network?"
+msgstr "要忘记此网络吗？"
+
+#: device.rs Setup.kt
+msgid "Forgetting the network"
+msgstr "正在忘记网络"
+
+#: device.rs Setup.kt
+msgid "Look again"
+msgstr "重新查找"
+
+#: device.rs Setup.kt
+msgid "Choose a network"
+msgstr "选择网络"
+
+#: device.rs Setup.kt
+msgid "Looking for Wi-Fi networks, which takes a few seconds"
+msgstr "正在查找 Wi-Fi 网络，需要几秒钟"
+
+#: device.rs Setup.kt
+msgid "Hidden network"
+msgstr "隐藏网络"
+
+#: device.rs Setup.kt
+msgid "The AURGA sees no networks. Try again, or move it closer to the router."
+msgstr "AURGA 没有发现任何网络。请重试，或将它移近路由器。"
+
+#: device.rs Setup.kt
+msgid "Signal {percent}%, {band}"
+msgstr "信号 {percent}%，{band}"
+
+#: device.rs Setup.kt
+msgid "Signal {percent}%, {band}, no password"
+msgstr "信号 {percent}%，{band}，无密码"
+
+#: device.rs Ask.kt Setup.kt
+msgid "Join"
+msgstr "加入"
+
+#: device.rs Setup.kt
+msgid "Name and passcode"
+msgstr "名称和密码"
+
+#: device.rs Setup.kt
+msgid "Name"
+msgstr "名称"
+
+#: device.rs Setup.kt
+msgid "Also the name of its hotspot."
+msgstr "也是它的热点的名称。"
+
+#: device.rs Ask.kt Setup.kt
+msgid "Passcode"
+msgstr "密码"
+
+#: device.rs Setup.kt
+msgid "4 to 16 characters. Leave it empty for no passcode."
+msgstr "4 到 16 个字符。留空表示不使用密码。"
+
+#: device.rs
+msgid "Show"
+msgstr "显示"
+
+#: device.rs Setup.kt
+msgid "The AURGA's own hotspot"
+msgstr "AURGA 自己的热点"
+
+#: device.rs Ask.kt Setup.kt
+msgid "Password"
+msgstr "密码"
+
+#: device.rs Setup.kt
+msgid "8 to 32 characters. Leave it empty for an open hotspot."
+msgstr "8 到 32 个字符。留空表示开放热点。"
+
+#: device.rs Setup.kt
+msgid "Country"
+msgstr "国家或地区"
+
+#: device.rs
+msgid "Decides which channels it may use."
+msgstr "决定它可以使用哪些信道。"
+
+#: device.rs Setup.kt
+msgid "Channel"
+msgstr "信道"
+
+#: device.rs
+msgid "Another one can help if the picture stutters."
+msgstr "如果画面卡顿，换一个可能会有帮助。"
+
+#: device.rs Setup.kt
+msgid "Turn off while on Wi-Fi"
+msgstr "连上 Wi-Fi 时关闭"
+
+#: device.rs Setup.kt
+msgid "Turns the hotspot off while the AURGA is on your network."
+msgstr "AURGA 在您的网络中时关闭热点。"
+
+#: device.rs
+msgid "Wake on LAN"
+msgstr "网络唤醒"
+
+#: device.rs Setup.kt
+msgid "MAC address"
+msgstr "MAC 地址"
+
+#: device.rs
+msgid "The computer that \"Wake a computer\" starts."
+msgstr "“唤醒电脑”所启动的电脑。"
+
+#: device.rs Setup.kt
+msgid "Port"
+msgstr "端口"
+
+#: device.rs Setup.kt
+msgid "Leave it empty for the usual one."
+msgstr "留空则使用常用端口。"
+
+#: device.rs Setup.kt
+msgid "Keyboard and mouse connection"
+msgstr "键盘和鼠标连接"
+
+#: device.rs Setup.kt
+msgid "USB 2.0 is smoother. USB 1.1 helps if the computer or its BIOS doesn't react to the keyboard."
+msgstr "USB 2.0 更流畅。如果电脑或其 BIOS 对键盘没有反应，可使用 USB 1.1。"
+
+#: device.rs Setup.kt
+msgid "USB mode"
+msgstr "USB 模式"
+
+#: device.rs Setup.kt
+msgid "Change the USB mode?"
+msgstr "要更改 USB 模式吗？"
+
+#: device.rs Home.kt Setup.kt
+msgid "Change"
+msgstr "更改"
+
+#: device.rs Setup.kt
+msgid "Changing the USB mode"
+msgstr "正在更改 USB 模式"
+
+#: device.rs
+msgid "WireGuard"
+msgstr "WireGuard"
+
+#: device.rs
+msgid "It is on."
+msgstr "已开启。"
+
+#: device.rs
+msgid "It is off. Paste a configuration to have the AURGA join a WireGuard network of your own."
+msgstr "已关闭。粘贴配置即可让 AURGA 加入您自己的 WireGuard 网络。"
+
+#: device.rs
+msgid "Turn on with this"
+msgstr "用此配置开启"
+
+#: device.rs Setup.kt
+msgid "Setting up WireGuard"
+msgstr "正在设置 WireGuard"
+
+#: device.rs Setup.kt
+msgid "Turn off"
+msgstr "关闭"
+
+#: device.rs Setup.kt
+msgid "Turning WireGuard off"
+msgstr "正在关闭 WireGuard"
+
+#: device.rs Setup.kt
+msgid "Maintenance"
+msgstr "维护"
+
+#: device.rs lib.rs Ask.kt Setup.kt
+msgid "Firmware"
+msgstr "固件"
+
+#: device.rs Setup.kt
+msgid "Build {build}"
+msgstr "版本 {build}"
+
+#: device.rs
+msgid "Check for updates"
+msgstr "检查更新"
+
+#: device.rs Setup.kt
+msgid "Restart the AURGA"
+msgstr "重启 AURGA"
+
+#: device.rs Setup.kt
+msgid "Takes about a minute."
+msgstr "大约需要一分钟。"
+
+#: device.rs Setup.kt
+msgid "Nobody can use it for about a minute. Its settings stay."
+msgstr "大约一分钟内无人能使用它。其设置会保留。"
+
+#: device.rs Setup.kt
+msgid "Restart your AURGA?"
+msgstr "要重启您的 AURGA 吗？"
+
+#: device.rs Setup.kt
+msgid "Restarting"
+msgstr "正在重启"
+
+#: device.rs Setup.kt
+msgid "Factory settings"
+msgstr "出厂设置"
+
+#: device.rs Setup.kt
+msgid "Erases the AURGA's name, passcode and Wi-Fi network."
+msgstr "清除 AURGA 的名称、密码和 Wi-Fi 网络。"
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Reset"
+msgstr "重置"
+
+#: device.rs Setup.kt
+msgid "The AURGA forgets its name, its passcode, your Wi-Fi and everything else on this page. This can't be undone."
+msgstr "AURGA 会忘记它的名称、密码、您的 Wi-Fi 以及此页面上的所有其他内容。此操作无法撤销。"
+
+#: device.rs Setup.kt
+msgid "You then have to set it up again, by Bluetooth or through its hotspot."
+msgstr "之后您必须通过蓝牙或它的热点重新设置它。"
+
+#: device.rs Setup.kt
+msgid "Erase all of the AURGA's settings?"
+msgstr "要清除 AURGA 的所有设置吗？"
+
+#: device.rs Setup.kt
+msgid "Erase"
+msgstr "清除"
+
+#: device.rs Setup.kt
+msgid "Resetting"
+msgstr "正在重置"
+
+#: device.rs Ask.kt
+msgid "Join a hidden network"
+msgstr "加入隐藏网络"
+
+#: device.rs Ask.kt
+msgid "Join {name}"
+msgstr "加入 {name}"
+
+#: device.rs Ask.kt
+msgid "Name of the network"
+msgstr "网络名称"
+
+#: device.rs Ask.kt
+msgid "Password, empty if it has none"
+msgstr "密码，没有则留空"
+
+#: device.rs Ask.kt
+msgid "Show the password"
+msgstr "显示密码"
+
+#: device.rs Ask.kt
+msgid "Give it a fixed address"
+msgstr "为它指定固定地址"
+
+#: device.rs Ask.kt
+msgid "Only for networks that need it. With wrong numbers, the AURGA can't be reached over this network."
+msgstr "仅用于有此需要的网络。数字错误时，将无法通过此网络访问 AURGA。"
+
+#: device.rs Ask.kt
+msgid "Address, such as 192.168.1.20"
+msgstr "地址，例如 192.168.1.20"
+
+#: device.rs Ask.kt
+msgid "Mask, usually 255.255.255.0"
+msgstr "掩码，通常为 255.255.255.0"
+
+#: device.rs Ask.kt
+msgid "Gateway, such as 192.168.1.1"
+msgstr "网关，例如 192.168.1.1"
+
+#: device.rs Ask.kt
+msgid "DNS server, may be empty"
+msgstr "DNS 服务器，可留空"
+
+#: device.rs Ask.kt
+msgid "The AURGA leaves the network it is on now, and gets a new address. If the password is wrong, you can only reach it by Bluetooth or through its own hotspot."
+msgstr "AURGA 将离开当前网络并获得新地址。如果密码错误，您只能通过蓝牙或它自己的热点访问它。"
+
+#: device.rs Ask.kt
+msgid "This can take half a minute."
+msgstr "这可能需要半分钟。"
+
+#: lib.rs Store.kt
+msgid "As sent"
+msgstr "按原样"
+
+#: lib.rs Store.kt
+msgid "Internet (lowest)"
+msgstr "互联网（最低）"
+
+#: lib.rs Store.kt
+msgid "Streaming"
+msgstr "流媒体"
+
+#: lib.rs Store.kt
+msgid "Game (highest)"
+msgstr "游戏（最高）"
+
+#: lib.rs Home.kt
+msgid "Same as the system"
+msgstr "与系统相同"
+
+#: lib.rs Ask.kt
+msgid "If the power, the network or this app fails while it installs, the AURGA may never start again, and this app can't repair it. Installing firmware is experimental here: it copies what the official app does, and AURGA doesn't support it."
+msgstr "如果安装过程中断电、断网或本应用出错，AURGA 可能再也无法启动，而本应用无法修复它。在这里安装固件是实验性功能：它模仿官方应用的做法，AURGA 不提供支持。"
+
+#: lib.rs Ask.kt
+msgid "The official app is the safer way. If you go on, plug the AURGA into a steady power supply, not into a computer that may turn off or sleep."
+msgstr "官方应用是更安全的方式。如果要继续，请将 AURGA 接到稳定的电源上，不要接到可能关机或休眠的电脑上。"
+
+#: lib.rs
+msgid "Couldn't connect"
+msgstr "无法连接"
+
+#: lib.rs
+msgid "Unofficial"
+msgstr "非官方"
+
+#: lib.rs Home.kt
+msgid "Devices"
+msgstr "设备"
+
+#: lib.rs Home.kt
+msgid "Help"
+msgstr "帮助"
+
+#: lib.rs
+msgid "Version {version}"
+msgstr "版本 {version}"
+
+#: lib.rs Home.kt
+msgid "Searching"
+msgstr "正在搜索"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Add by address"
+msgstr "按地址添加"
+
+#: lib.rs
+msgid "Search again"
+msgstr "重新搜索"
+
+#: lib.rs Home.kt
+msgid "Looking for your AURGA"
+msgstr "正在查找您的 AURGA"
+
+#: lib.rs Home.kt
+msgid "No AURGA found"
+msgstr "未找到 AURGA"
+
+#: lib.rs Home.kt
+msgid "Check that it has power and is on your network. If it's new, or not on your Wi-Fi yet, set it up by Bluetooth."
+msgstr "请检查它是否通电并在您的网络中。如果是新的，或尚未加入您的 Wi-Fi，请通过蓝牙设置。"
+
+#: lib.rs Home.kt
+msgid "Online"
+msgstr "在线"
+
+#: lib.rs Home.kt
+msgid "Looking for it"
+msgstr "正在查找"
+
+#: lib.rs Home.kt
+msgid "Not answering"
+msgstr "没有回应"
+
+#: lib.rs
+msgid "More"
+msgstr "更多"
+
+#: lib.rs Home.kt MainActivity.kt
+msgid "Connect"
+msgstr "连接"
+
+#: lib.rs Home.kt
+msgid "AURGA settings"
+msgstr "AURGA 设置"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Rename"
+msgstr "重命名"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Wake a computer"
+msgstr "唤醒电脑"
+
+#: lib.rs Home.kt
+msgid "Check for new firmware"
+msgstr "检查新固件"
+
+#: lib.rs Home.kt
+msgid "Forget passcode"
+msgstr "清除已存密码"
+
+#: lib.rs Home.kt
+msgid "Passcode forgotten."
+msgstr "已清除密码。"
+
+#: lib.rs Home.kt
+msgid "Remove from the list"
+msgstr "从列表中移除"
+
+#: lib.rs
+msgid "Appearance"
+msgstr "外观"
+
+#: lib.rs Home.kt
+msgid "Theme"
+msgstr "主题"
+
+#: lib.rs Home.kt
+msgid "Dark"
+msgstr "深色"
+
+#: lib.rs Home.kt
+msgid "Light"
+msgstr "浅色"
+
+#: lib.rs Home.kt
+msgid "Language"
+msgstr "语言"
+
+#: lib.rs Home.kt
+msgid "When connecting"
+msgstr "连接时"
+
+#: lib.rs Home.kt
+msgid "Play sound"
+msgstr "播放声音"
+
+#: lib.rs Home.kt
+msgid "Turning it off also saves bandwidth."
+msgstr "关闭它还能节省带宽。"
+
+#: lib.rs
+msgid "Send keyboard and mouse"
+msgstr "发送键盘和鼠标"
+
+#: lib.rs Home.kt
+msgid "Turn it off to only watch."
+msgstr "关闭后仅观看。"
+
+#: lib.rs
+msgid "Start in full screen"
+msgstr "以全屏启动"
+
+#: lib.rs
+msgid "Mouse"
+msgstr "鼠标"
+
+#: lib.rs
+msgid "Mode"
+msgstr "模式"
+
+#: lib.rs
+msgid "Games that turn the view with the mouse need relative."
+msgstr "用鼠标转动视角的游戏需要相对模式。"
+
+#: lib.rs
+msgid "Relative"
+msgstr "相对"
+
+#: lib.rs
+msgid "Absolute"
+msgstr "绝对"
+
+#: lib.rs menu.rs
+msgid "Show this PC's pointer"
+msgstr "显示此电脑的指针"
+
+#: lib.rs
+msgid "Next to the connected computer's own pointer."
+msgstr "与所连接电脑自己的指针同时显示。"
+
+#: lib.rs menu.rs Home.kt MenuPanel.kt
+msgid "Picture"
+msgstr "画面"
+
+#: lib.rs MenuPanel.kt
+msgid "Shape"
+msgstr "比例"
+
+#: lib.rs menu.rs Home.kt MenuPanel.kt
+msgid "Cut off black bars"
+msgstr "裁掉黑边"
+
+#: lib.rs Home.kt
+msgid "Keeps the pointer in line when the computer adds bars around its desktop. Turn it off while watching a full-screen film."
+msgstr "当电脑在桌面周围加上黑边时，使指针保持对齐。观看全屏电影时请关闭。"
+
+#: lib.rs menu.rs
+msgid "Lowest delay in full screen"
+msgstr "全屏时延迟最低"
+
+#: lib.rs
+msgid "Shows each picture at once. Fast movement may show a tear."
+msgstr "立即显示每一帧。快速移动时可能出现撕裂。"
+
+#: lib.rs
+msgid "Decode video on"
+msgstr "视频解码方式"
+
+#: lib.rs
+msgid "Use the processor if the picture is broken."
+msgstr "如果画面损坏，请使用处理器。"
+
+#: lib.rs
+msgid "Processor"
+msgstr "处理器"
+
+#: lib.rs
+msgid "Graphics card"
+msgstr "显卡"
+
+#: lib.rs Home.kt
+msgid "Where to search"
+msgstr "搜索范围"
+
+#: lib.rs Home.kt
+msgid "Your own networks are always searched. Add others here, such as 192.168.2.* or 10.0.0.7."
+msgstr "您自己的网络始终会被搜索。可在此添加其他网络，例如 192.168.2.* 或 10.0.0.7。"
+
+#: lib.rs Home.kt
+msgid "Remove"
+msgstr "移除"
+
+#: lib.rs
+msgid "Address or network"
+msgstr "地址或网络"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Add"
+msgstr "添加"
+
+#: lib.rs Ask.kt
+msgid "Type four numbers, or three and a star."
+msgstr "请输入四个数字，或三个数字和一个星号。"
+
+#: lib.rs Home.kt
+msgid "Updates"
+msgstr "更新"
+
+#: lib.rs Home.kt
+msgid "Check when starting"
+msgstr "启动时检查"
+
+#: lib.rs Home.kt
+msgid "Asks GitHub for the newest version of OpenAurga."
+msgstr "向 GitHub 查询 OpenAurga 的最新版本。"
+
+#: lib.rs Home.kt
+msgid "Checking"
+msgstr "正在检查"
+
+#: lib.rs Home.kt
+msgid "Version {version} is available."
+msgstr "版本 {version} 可用。"
+
+#: lib.rs Home.kt
+msgid "This is the newest version."
+msgstr "这是最新版本。"
+
+#: lib.rs
+msgid "No version has been published yet."
+msgstr "尚未发布任何版本。"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Couldn't check: {reason}"
+msgstr "无法检查：{reason}"
+
+#: lib.rs Home.kt
+msgid "Check now"
+msgstr "立即检查"
+
+#: lib.rs Home.kt Update.kt
+msgid "Update"
+msgstr "更新"
+
+#: lib.rs Home.kt
+msgid "Troubleshooting"
+msgstr "故障排除"
+
+#: lib.rs Home.kt
+msgid "Keep a log"
+msgstr "保留日志"
+
+#: lib.rs Home.kt
+msgid "Never holds passcodes, typed text or pictures."
+msgstr "绝不包含密码、输入的文本或画面。"
+
+#: lib.rs Home.kt
+msgid "Log file"
+msgstr "日志文件"
+
+#: lib.rs
+msgid "Show in folder"
+msgstr "在文件夹中显示"
+
+#: lib.rs Home.kt
+msgid "Reset all settings"
+msgstr "重置所有设置"
+
+#: lib.rs Home.kt
+msgid "Your devices and their passcodes stay."
+msgstr "您的设备及其密码会保留。"
+
+#: lib.rs
+msgid "While connected"
+msgstr "连接期间"
+
+#: lib.rs
+msgid "Ctrl + right-click"
+msgstr "Ctrl + 右键单击"
+
+#: lib.rs
+msgid "Open the menu. In relative mouse mode this also frees your pointer."
+msgstr "打开菜单。在相对鼠标模式下还会释放您的指针。"
+
+#: lib.rs
+msgid "Ctrl + Alt + Enter"
+msgstr "Ctrl + Alt + Enter"
+
+#: lib.rs
+msgid "Full screen on or off"
+msgstr "打开或关闭全屏"
+
+#: lib.rs
+msgid "Ctrl + Alt + End"
+msgstr "Ctrl + Alt + End"
+
+#: lib.rs
+msgid "Send Ctrl+Alt+Del"
+msgstr "发送 Ctrl+Alt+Del"
+
+#: lib.rs
+msgid "In full screen, the Windows key and Alt+Tab go to the connected computer."
+msgstr "全屏时，Windows 键和 Alt+Tab 会发送到所连接的电脑。"
+
+#: lib.rs Home.kt
+msgid "If something isn't right"
+msgstr "如果出现问题"
+
+#: lib.rs Home.kt
+msgid "The AURGA isn't found"
+msgstr "找不到 AURGA"
+
+#: lib.rs Home.kt
+msgid "Check that it has power and is on your network, then add it by its address. If it's new, or not on your Wi-Fi yet, choose \"Set up by Bluetooth\"."
+msgstr "请检查它是否通电并在您的网络中，然后按地址添加。如果是新的，或尚未加入您的 Wi-Fi，请选择“通过蓝牙设置”。"
+
+#: lib.rs Home.kt
+msgid "Getting into the BIOS"
+msgstr "进入 BIOS"
+
+#: lib.rs Home.kt
+msgid "Restart the computer, then choose its key under \"Keep pressing\" in the menu."
+msgstr "重启电脑，然后在菜单的“持续按键”下选择相应的键。"
+
+#: lib.rs Home.kt
+msgid "The pointer stops short of the edges"
+msgstr "指针到不了边缘"
+
+#: lib.rs Home.kt
+msgid "Turn on \"Cut off black bars\". If a film is playing, turn it off instead."
+msgstr "打开“裁掉黑边”。如果正在播放电影，则将其关闭。"
+
+#: lib.rs Home.kt
+msgid "The picture is slow or breaks up"
+msgstr "画面缓慢或破碎"
+
+#: lib.rs Home.kt
+msgid "Choose Automatic or a lower network bandwidth in the menu, or move the AURGA closer to the router."
+msgstr "在菜单中选择自动或较低的网络带宽，或将 AURGA 移近路由器。"
+
+#: lib.rs Home.kt
+msgid "Typed text is missing letters"
+msgstr "输入的文本缺少字母"
+
+#: lib.rs Home.kt
+msgid "The AURGA types text on the connected computer and only knows plain English characters."
+msgstr "AURGA 在所连接的电脑上输入文本，只支持普通英文字符。"
+
+#: lib.rs Home.kt
+msgid "About"
+msgstr "关于"
+
+#: lib.rs Home.kt
+msgid "OpenAurga {version}. An independent client for AURGA Viewer, not made or supported by AURGA. It works on your local network and doesn't use an AURGA account."
+msgstr "OpenAurga {version}。AURGA Viewer 的独立客户端，并非由 AURGA 制作或支持。它在您的本地网络中工作，不使用 AURGA 账号。"
+
+#: lib.rs Home.kt
+msgid "Copyright © 2026 the OpenAurga contributors. This is free software under the GNU General Public License version 3, and comes with no warranty. You may share and change it under that licence if you credit OpenAurga."
+msgstr "版权所有 © 2026 OpenAurga 贡献者。这是依据 GNU 通用公共许可证第 3 版发布的自由软件，不提供任何担保。只要注明 OpenAurga，您就可以依据该许可证分享和修改它。"
+
+#: lib.rs
+msgid "The files that come with the program have the details."
+msgstr "详细信息见程序附带的文件。"
+
+#: lib.rs
+msgid "Source code: {address}"
+msgstr "源代码：{address}"
+
+#: lib.rs Ask.kt
+msgid "Passcode for {name}"
+msgstr "{name} 的密码"
+
+#: lib.rs MainActivity.kt
+msgid "Connecting to {name}"
+msgstr "正在连接 {name}"
+
+#: lib.rs MainActivity.kt
+msgid "This usually takes a second."
+msgstr "通常需要一秒钟。"
+
+#: lib.rs Ask.kt MainActivity.kt SessionScreen.kt Update.kt
+msgid "Cancel"
+msgstr "取消"
+
+#: lib.rs Ask.kt
+msgid "Your router's list of devices shows the AURGA's address."
+msgstr "路由器的设备列表中会显示 AURGA 的地址。"
+
+#: lib.rs Ask.kt
+msgid "Type the address as four numbers, such as 192.168.1.20."
+msgstr "请以四个数字输入地址，例如 192.168.1.20。"
+
+#: lib.rs Ask.kt
+msgid "That address is already in the list."
+msgstr "该地址已在列表中。"
+
+#: lib.rs Ask.kt
+msgid "The name is only used in this app."
+msgstr "该名称仅在本应用中使用。"
+
+#: lib.rs Ask.kt
+msgid "The AURGA sends a Wake on LAN signal to a computer on its network. That computer must have Wake on LAN turned on."
+msgstr "AURGA 会向其网络中的电脑发送网络唤醒信号。该电脑必须已开启网络唤醒功能。"
+
+#: lib.rs Ask.kt
+msgid "The computer set up in the AURGA's settings"
+msgstr "在 AURGA 设置中指定的电脑"
+
+#: lib.rs Ask.kt
+msgid "Another computer, by its MAC address"
+msgstr "另一台电脑（按 MAC 地址）"
+
+#: lib.rs Ask.kt
+msgid "Wake"
+msgstr "唤醒"
+
+#: lib.rs Ask.kt
+msgid "Installing firmware"
+msgstr "正在安装固件"
+
+#: lib.rs Ask.kt
+msgid "Downloading it from aurga.com"
+msgstr "正在从 aurga.com 下载"
+
+#: lib.rs Ask.kt
+msgid "Sending it to your AURGA"
+msgstr "正在发送到您的 AURGA"
+
+#: lib.rs Ask.kt
+msgid "Waiting for your AURGA to come back"
+msgstr "正在等待您的 AURGA 恢复"
+
+#: lib.rs Ask.kt
+msgid "Your AURGA is installing it"
+msgstr "您的 AURGA 正在安装"
+
+#: lib.rs Ask.kt
+msgid "Keep the AURGA plugged in, and keep this app open."
+msgstr "请让 AURGA 保持通电，并保持本应用打开。"
+
+#: lib.rs MainActivity.kt
+msgid "Firmware installed"
+msgstr "固件已安装"
+
+#: lib.rs MainActivity.kt
+msgid "The firmware wasn't installed"
+msgstr "固件未安装"
+
+#: lib.rs MainActivity.kt
+msgid "Your AURGA is back and runs build {n}."
+msgstr "您的 AURGA 已恢复，现为版本 {n}。"
+
+#: lib.rs MainActivity.kt
+msgid "It stopped before anything was sent: {reason}. Nothing was changed on your AURGA."
+msgstr "在发送任何内容之前已停止：{reason}。您的 AURGA 没有任何改变。"
+
+#: lib.rs MainActivity.kt
+msgid "It isn't certain what happened"
+msgstr "无法确定发生了什么"
+
+#: lib.rs Ask.kt
+msgid "Installed: build {build}"
+msgstr "已安装：版本 {build}"
+
+#: lib.rs Ask.kt
+msgid "The installed build isn't known."
+msgstr "已安装的版本未知。"
+
+#: lib.rs Ask.kt
+msgid "Asking aurga.com for the newest version"
+msgstr "正在向 aurga.com 查询最新版本"
+
+#: lib.rs
+msgid "Newer firmware is available: build {n}"
+msgstr "有更新的固件：版本 {n}"
+
+#: lib.rs Ask.kt
+msgid "The newest is build {n}."
+msgstr "最新的是版本 {n}。"
+
+#: lib.rs Ask.kt
+msgid "Your AURGA is up to date."
+msgstr "您的 AURGA 已是最新。"
+
+#: lib.rs Ask.kt
+msgid "This can break your AURGA"
+msgstr "这可能会损坏您的 AURGA"
+
+#: lib.rs Ask.kt
+msgid "Passcode, if it has one"
+msgstr "密码（如果有）"
+
+#: lib.rs Ask.kt
+msgid "I understand that my AURGA could stop working for good"
+msgstr "我明白我的 AURGA 可能会永久无法使用"
+
+#: lib.rs Ask.kt
+msgid "Install"
+msgstr "安装"
+
+#: lib.rs Setup.kt
+msgid "Joining {name}, which can take half a minute"
+msgstr "正在加入 {name}，可能需要半分钟"
+
+#: lib.rs Home.kt
+msgid "Remove {name}?"
+msgstr "要移除 {name} 吗？"
+
+#: lib.rs Home.kt
+msgid "Its name and passcode are forgotten. It appears again when a search finds it."
+msgstr "它的名称和密码将被清除。搜索到它时会重新出现。"
+
+#: lib.rs Home.kt
+msgid "Reset all settings?"
+msgstr "要重置所有设置吗？"
+
+#: lib.rs Home.kt
+msgid "All settings of this app go back to how they started, including the places to search."
+msgstr "本应用的所有设置都会恢复到最初状态，包括搜索范围。"
+
+#: lib.rs Home.kt
+msgid "Settings reset."
+msgstr "设置已重置。"
+
+#: lib.rs Update.kt
+msgid "OpenAurga {version} is available"
+msgstr "OpenAurga {version} 可用"
+
+#: lib.rs
+msgid "It is downloaded from GitHub and installed, and then OpenAurga starts again. Your devices and settings stay."
+msgstr "将从 GitHub 下载并安装，然后 OpenAurga 会重新启动。您的设备和设置会保留。"
+
+#: lib.rs
+msgid "This copy can't update itself, so the page with the downloads opens in your browser."
+msgstr "此副本无法自行更新，因此会在浏览器中打开下载页面。"
+
+#: lib.rs Update.kt
+msgid "You have {version}."
+msgstr "您的版本是 {version}。"
+
+#: lib.rs Update.kt
+msgid "What's new"
+msgstr "新内容"
+
+#: lib.rs Update.kt
+msgid "Skip this version"
+msgstr "跳过此版本"
+
+#: lib.rs
+msgid "Download"
+msgstr "下载"
+
+#: lib.rs Update.kt
+msgid "Later"
+msgstr "稍后"
+
+#: lib.rs Update.kt
+msgid "Updating to {version}"
+msgstr "正在更新到 {version}"
+
+#: lib.rs Update.kt
+msgid "Downloading it from GitHub"
+msgstr "正在从 GitHub 下载"
+
+#: lib.rs
+msgid "Installing it. OpenAurga then starts again."
+msgstr "正在安装。完成后 OpenAurga 会重新启动。"
+
+#: lib.rs Update.kt
+msgid "The update wasn't installed"
+msgstr "更新未安装"
+
+#: lib.rs Update.kt
+msgid "It stopped: {reason}"
+msgstr "已停止：{reason}"
+
+#: lib.rs Update.kt
+msgid "You still have version {version}. You can also download the new one yourself."
+msgstr "您仍在使用版本 {version}。您也可以自行下载新版本。"
+
+#: lib.rs Update.kt
+msgid "Open the download page"
+msgstr "打开下载页面"
+
+#: lib.rs Ask.kt Home.kt MenuPanel.kt Update.kt
+msgid "Close"
+msgstr "关闭"
+
+#: menu.rs KeyBar.kt MenuPanel.kt
+msgid "Del"
+msgstr "Del"
+
+#: menu.rs KeyBar.kt MenuPanel.kt
+msgid "Esc"
+msgstr "Esc"
+
+#: menu.rs MenuPanel.kt
+msgid "Enter"
+msgstr "Enter"
+
+#: menu.rs MenuPanel.kt
+msgid "Ctrl+Alt+Esc"
+msgstr "Ctrl+Alt+Esc"
+
+#: menu.rs MenuPanel.kt
+msgid "Option (Mac)"
+msgstr "Option (Mac)"
+
+#: menu.rs MenuPanel.kt
+msgid "Cmd+R (Mac)"
+msgstr "Cmd+R (Mac)"
+
+#: menu.rs
+msgid "Absolute mouse (recommended)"
+msgstr "绝对鼠标（推荐）"
+
+#: menu.rs
+msgid "Relative mouse (for games)"
+msgstr "相对鼠标（用于游戏）"
+
+#: menu.rs
+msgid "Off, only watch"
+msgstr "关闭，仅观看"
+
+#: menu.rs
+msgid "Ctrl+Alt+Del\tCtrl+Alt+End"
+msgstr "Ctrl+Alt+Del\tCtrl+Alt+End"
+
+#: menu.rs MenuPanel.kt
+msgid "Windows key"
+msgstr "Windows 键"
+
+#: menu.rs
+msgid "Automatic (HD or Streaming)"
+msgstr "自动（高清或流媒体）"
+
+#: menu.rs
+msgid "Full screen\tCtrl+Alt+Enter"
+msgstr "全屏\tCtrl+Alt+Enter"
+
+#: menu.rs
+msgid "Sound"
+msgstr "声音"
+
+#: menu.rs
+msgid "Input"
+msgstr "输入"
+
+#: menu.rs MenuPanel.kt
+msgid "Send keys"
+msgstr "发送按键"
+
+#: menu.rs
+msgid "Stop pressing"
+msgstr "停止按键"
+
+#: menu.rs
+msgid "Keep pressing (for the BIOS)"
+msgstr "持续按键（用于 BIOS）"
+
+#: menu.rs KeyBar.kt
+msgid "Paste text"
+msgstr "粘贴文本"
+
+#: menu.rs
+msgid "Shape: {name}"
+msgstr "比例：{name}"
+
+#: menu.rs MenuPanel.kt
+msgid "Wake its computer"
+msgstr "唤醒它的电脑"
+
+#: menu.rs
+msgid "Restart AURGA..."
+msgstr "重启 AURGA..."
+
+#: menu.rs MenuPanel.kt
+msgid "Network bandwidth"
+msgstr "网络带宽"
+
+#: menu.rs
+msgid "Advanced"
+msgstr "高级"
+
+#: menu.rs MenuPanel.kt
+msgid "Disconnect"
+msgstr "断开连接"
+
+#: update.rs Net.kt
+msgid "version {version} has no checksum for {file}."
+msgstr "版本 {version} 没有 {file} 的校验和。"
+
+#: update.rs
+msgid "this program's file wasn't found ({reason})."
+msgstr "找不到本程序的文件（{reason}）。"
+
+#: update.rs
+msgid "this program's folder wasn't found."
+msgstr "找不到本程序的文件夹。"
+
+#: update.rs
+msgid "the downloaded zip file couldn't be read."
+msgstr "无法读取下载的 zip 文件。"
+
+#: update.rs
+msgid "the running program couldn't be replaced ({reason}). Close other windows of OpenAurga and try again."
+msgstr "无法替换正在运行的程序（{reason}）。请关闭 OpenAurga 的其他窗口后重试。"
+
+#: update.rs
+msgid "the new program is missing."
+msgstr "缺少新程序。"
+
+#: update.rs
+msgid "the installer couldn't be saved ({reason})."
+msgstr "无法保存安装程序（{reason}）。"
+
+#: update.rs
+msgid "the installer couldn't be started ({reason})."
+msgstr "无法启动安装程序（{reason}）。"
+
+#: update.rs
+msgid "the installer failed ({reason})."
+msgstr "安装程序失败（{reason}）。"
+
+#: update.rs
+msgid "the download holds no program."
+msgstr "下载的文件中没有程序。"
+
+#: update.rs
+msgid "the new program couldn't be saved ({reason})."
+msgstr "无法保存新程序（{reason}）。"
+
+#: Ask.kt
+msgid "OK"
+msgstr "确定"
+
+#: Ask.kt
+msgid "Name, such as AURGA-1A2B3C"
+msgstr "名称，例如 AURGA-1A2B3C"
+
+#: Ask.kt
+msgid "The hotspot has the same name as the AURGA. Android then asks whether this app may join it."
+msgstr "热点与 AURGA 同名。随后 Android 会询问是否允许本应用加入。"
+
+#: Ask.kt
+msgid "Join the AURGA's hotspot"
+msgstr "加入 AURGA 的热点"
+
+#: Ask.kt
+msgid "Search another network"
+msgstr "搜索其他网络"
+
+#: Ask.kt
+msgid "Newer: build {n}"
+msgstr "更新：版本 {n}"
+
+#: Ask.kt
+msgid "New firmware"
+msgstr "新固件"
+
+#: Ask.kt
+msgid "Stay close to the router, and don't leave this app until it is done."
+msgstr "请靠近路由器，完成之前不要离开本应用。"
+
+#: Bluetooth.kt
+msgid "This device has no Bluetooth that fits the AURGA."
+msgstr "此设备没有适用于 AURGA 的蓝牙。"
+
+#: Bluetooth.kt
+msgid "Allow OpenAurga to find nearby devices. If Android no longer asks, do it in the app's permissions."
+msgstr "请允许 OpenAurga 查找附近的设备。如果 Android 不再询问，请在应用权限中设置。"
+
+#: Bluetooth.kt
+msgid "Allow OpenAurga to use the location. This version of Android demands it for any Bluetooth search. OpenAurga doesn't look at where you are."
+msgstr "请允许 OpenAurga 使用位置信息。此版本的 Android 要求所有蓝牙搜索都具备该权限。OpenAurga 不会查看您的位置。"
+
+#: Bluetooth.kt
+msgid "Turn on the location in Android's settings. This version of Android demands it for any Bluetooth search."
+msgstr "请在 Android 设置中打开位置信息。此版本的 Android 要求所有蓝牙搜索都打开它。"
+
+#: Bluetooth.kt
+msgid "The Bluetooth search didn't start (error {code}). Turn Bluetooth off and on again."
+msgstr "无法开始蓝牙搜索（错误 {code}）。请关闭蓝牙后再打开。"
+
+#: Bluetooth.kt
+msgid "The Bluetooth search didn't start."
+msgstr "无法开始蓝牙搜索。"
+
+#: Bluetooth.kt
+msgid "Bluetooth is turned off"
+msgstr "蓝牙已关闭"
+
+#: Bluetooth.kt
+msgid "the AURGA refused it"
+msgstr "AURGA 拒绝了"
+
+#: Home.kt
+msgid "On the AURGA's hotspot"
+msgstr "已在 AURGA 的热点上"
+
+#: Home.kt
+msgid "This app uses it while the rest of the device stays as it was."
+msgstr "仅本应用使用它，设备的其他部分保持不变。"
+
+#: Home.kt
+msgid "Leave"
+msgstr "离开"
+
+#: Home.kt
+msgid "This device isn't on Wi-Fi"
+msgstr "此设备未连接 Wi-Fi"
+
+#: Home.kt
+msgid "OpenAurga works on your local network. Join the Wi-Fi that your AURGA is on."
+msgstr "OpenAurga 在您的本地网络中工作。请加入 AURGA 所在的 Wi-Fi。"
+
+#: Home.kt
+msgid "New AURGA, or not on this Wi-Fi"
+msgstr "新的 AURGA，或不在此 Wi-Fi 上"
+
+#: Home.kt
+msgid "Join its hotspot"
+msgstr "加入它的热点"
+
+#: Home.kt
+msgid "More for {name}"
+msgstr "{name} 的更多选项"
+
+#: Home.kt
+msgid "Send touch and keyboard"
+msgstr "发送触摸和键盘"
+
+#: Home.kt MenuPanel.kt
+msgid "Touch"
+msgstr "触摸"
+
+#: Home.kt MenuPanel.kt
+msgid "Relative mouse"
+msgstr "相对鼠标"
+
+#: Home.kt MenuPanel.kt
+msgid "For games that turn the view with the mouse."
+msgstr "用于以鼠标转动视角的游戏。"
+
+#: Home.kt MenuPanel.kt
+msgid "Floating buttons"
+msgstr "悬浮按钮"
+
+#: Home.kt
+msgid "In full screen, for the menu and the keyboard."
+msgstr "全屏时用于打开菜单和键盘。"
+
+#: Home.kt
+msgid "Decode video on the processor"
+msgstr "用处理器解码视频"
+
+#: Home.kt
+msgid "Use it if the picture is broken. It is slower."
+msgstr "画面损坏时使用。速度较慢。"
+
+#: Home.kt
+msgid "Remove {name}"
+msgstr "移除 {name}"
+
+#: Home.kt
+msgid "Save it to send it with a problem report."
+msgstr "保存后可随问题报告一起发送。"
+
+#: Home.kt
+msgid "no answer"
+msgstr "没有回应"
+
+#: Home.kt
+msgid "Tap"
+msgstr "轻点"
+
+#: Home.kt
+msgid "Click. Tap twice to double-click."
+msgstr "单击。轻点两次为双击。"
+
+#: Home.kt
+msgid "Tap with two fingers"
+msgstr "双指轻点"
+
+#: Home.kt
+msgid "Right-click"
+msgstr "右键单击"
+
+#: Home.kt
+msgid "Move one finger"
+msgstr "移动一根手指"
+
+#: Home.kt
+msgid "Move the pointer"
+msgstr "移动指针"
+
+#: Home.kt
+msgid "Move two fingers"
+msgstr "移动两根手指"
+
+#: Home.kt
+msgid "Scroll"
+msgstr "滚动"
+
+#: Home.kt
+msgid "Hold, then move"
+msgstr "按住再移动"
+
+#: Home.kt
+msgid "Drag"
+msgstr "拖动"
+
+#: Home.kt
+msgid "Pinch"
+msgstr "双指张合"
+
+#: Home.kt
+msgid "Zoom the picture"
+msgstr "缩放画面"
+
+#: Home.kt
+msgid "Tap twice with two fingers"
+msgstr "双指轻点两次"
+
+#: Home.kt
+msgid "Show or hide the keyboard"
+msgstr "显示或隐藏键盘"
+
+#: Home.kt
+msgid "Tap with three fingers"
+msgstr "三指轻点"
+
+#: Home.kt
+msgid "Open the menu"
+msgstr "打开菜单"
+
+#: Home.kt
+msgid "Typing"
+msgstr "输入文字"
+
+#: Home.kt
+msgid "The keyboard covers something"
+msgstr "键盘挡住了内容"
+
+#: Home.kt
+msgid "In direct and touchscreen mode, one finger moves the picture while the keyboard is open, and two fingers zoom it. A tap still goes to the computer."
+msgstr "在直接模式和触摸屏模式下，键盘打开时单指移动画面，双指缩放画面。轻点仍会发送到电脑。"
+
+#: Home.kt MenuPanel.kt SessionScreen.kt
+msgid "Full screen"
+msgstr "全屏"
+
+#: Home.kt
+msgid "Turn the device on its side"
+msgstr "将设备横过来"
+
+#: Home.kt
+msgid "The picture fills the screen. Turn it back to leave full screen."
+msgstr "画面会填满屏幕。转回来即可退出全屏。"
+
+#: Home.kt
+msgid "Automatic rotation is off"
+msgstr "自动旋转已关闭"
+
+#: Home.kt
+msgid "Use the full screen button above the picture, or the one in the menu."
+msgstr "使用画面上方的全屏按钮，或菜单中的全屏按钮。"
+
+#: Home.kt
+msgid "Mouse, pen and keyboard"
+msgstr "鼠标、手写笔和键盘"
+
+#: Home.kt
+msgid "Connected to this device"
+msgstr "连接到此设备时"
+
+#: Home.kt
+msgid "They work as on a computer. Ctrl + right-click opens the menu."
+msgstr "用法与在电脑上相同。Ctrl + 右键单击可打开菜单。"
+
+#: Home.kt
+msgid "Three fingers take a screenshot"
+msgstr "三根手指会截屏"
+
+#: Home.kt
+msgid "Some phones use three fingers for that. Turn it off in the phone's settings, or use the menu button."
+msgstr "有些手机用三指截屏。请在手机设置中关闭它，或使用菜单按钮。"
+
+#: Home.kt
+msgid "Touchscreen mode does nothing"
+msgstr "触摸屏模式没有反应"
+
+#: Home.kt
+msgid "Some computers need the AURGA set to USB 2.0, which you change in \"AURGA settings\"."
+msgstr "有些电脑需要将 AURGA 设为 USB 2.0，可在“AURGA 设置”中更改。"
+
+#: Home.kt
+msgid "Licences"
+msgstr "许可证"
+
+#: Home.kt
+msgid "Source code"
+msgstr "源代码"
+
+#: Home.kt
+msgid "Credit"
+msgstr "致谢"
+
+#: Home.kt
+msgid "Libraries in this app"
+msgstr "本应用使用的库"
+
+#: Home.kt
+msgid "The text is missing from this app."
+msgstr "本应用中缺少该文本。"
+
+#: KeyBar.kt
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: KeyBar.kt
+msgid "Shift"
+msgstr "Shift"
+
+#: KeyBar.kt
+msgid "Alt"
+msgstr "Alt"
+
+#: KeyBar.kt
+msgid "{name} for the next key"
+msgstr "{name}，用于下一个按键"
+
+#: KeyBar.kt
+msgid "Win"
+msgstr "Win"
+
+#: KeyBar.kt
+msgid "Tab"
+msgstr "Tab"
+
+#: KeyBar.kt
+msgid "Home"
+msgstr "Home"
+
+#: KeyBar.kt
+msgid "End"
+msgstr "End"
+
+#: KeyBar.kt
+msgid "PgUp"
+msgstr "PgUp"
+
+#: KeyBar.kt
+msgid "PgDn"
+msgstr "PgDn"
+
+#: KeyBar.kt
+msgid "Ins"
+msgstr "Ins"
+
+#: KeyBar.kt
+msgid "PrtSc"
+msgstr "PrtSc"
+
+#: KeyBar.kt
+msgid "Pause"
+msgstr "Pause"
+
+#: KeyBar.kt
+msgid "ScrLk"
+msgstr "ScrLk"
+
+#: KeyBar.kt
+msgid "Caps"
+msgstr "Caps"
+
+#: KeyBar.kt
+msgid "NumLk"
+msgstr "NumLk"
+
+#: KeyBar.kt SessionScreen.kt
+msgid "Menu"
+msgstr "菜单"
+
+#: KeyBar.kt
+msgid "Hide the keyboard"
+msgstr "隐藏键盘"
+
+#: KeyBar.kt MenuPanel.kt SessionScreen.kt
+msgid "Keyboard"
+msgstr "键盘"
+
+#: MainActivity.kt
+msgid "This device isn't on Wi-Fi. The AURGA has to be on the same network."
+msgstr "此设备未连接 Wi-Fi。AURGA 必须在同一网络中。"
+
+#: MainActivity.kt
+msgid "Couldn't connect to {name}"
+msgstr "无法连接 {name}"
+
+#: MainActivity.kt
+msgid "The connection ended."
+msgstr "连接已结束。"
+
+#: MainActivity.kt
+msgid "No browser found"
+msgstr "找不到浏览器"
+
+#: MainActivity.kt
+msgid "Couldn't open the settings"
+msgstr "无法打开设置"
+
+#: MainActivity.kt
+msgid "Open them from Android's own settings."
+msgstr "请从 Android 自己的设置中打开。"
+
+#: MainActivity.kt
+msgid "Couldn't save the log"
+msgstr "无法保存日志"
+
+#: MainActivity.kt
+msgid "This device has no app that saves files."
+msgstr "此设备没有可保存文件的应用。"
+
+#: MainActivity.kt
+msgid "Log saved"
+msgstr "日志已保存"
+
+#: MainActivity.kt
+msgid "It holds no passcodes, typed text or pictures."
+msgstr "其中不包含密码、输入的文本或画面。"
+
+#: MenuPanel.kt
+msgid "Close the menu"
+msgstr "关闭菜单"
+
+#: MenuPanel.kt
+msgid "Leave full screen"
+msgstr "退出全屏"
+
+#: MenuPanel.kt
+msgid "Sound on"
+msgstr "声音开"
+
+#: MenuPanel.kt
+msgid "Sound off"
+msgstr "声音关"
+
+#: MenuPanel.kt
+msgid "Only watch"
+msgstr "仅观看"
+
+#: MenuPanel.kt
+msgid "Sends no input. One finger moves the zoomed picture."
+msgstr "不发送任何输入。单指移动放大的画面。"
+
+#: MenuPanel.kt
+msgid "Paste text from this device"
+msgstr "粘贴此设备上的文本"
+
+#: MenuPanel.kt
+msgid "Presses the key over and over until you touch the picture. Restart the computer first, to get into its BIOS or boot menu."
+msgstr "反复按下该键，直到您触摸画面。请先重启电脑，以进入其 BIOS 或启动菜单。"
+
+#: MenuPanel.kt
+msgid "Keep pressing"
+msgstr "持续按键"
+
+#: MenuPanel.kt
+msgid "Turn it off while watching a full-screen film."
+msgstr "观看全屏电影时请关闭。"
+
+#: MenuPanel.kt
+msgid "In full screen. A tap with three fingers always opens this menu."
+msgstr "全屏时显示。三指轻点始终可以打开此菜单。"
+
+#: MenuPanel.kt
+msgid "Back to normal size"
+msgstr "恢复正常大小"
+
+#: MenuPanel.kt
+msgid "Automatic"
+msgstr "自动"
+
+#: MenuPanel.kt
+msgid "HD, and Streaming while HD drops frames."
+msgstr "使用高清，丢帧时改用流媒体。"
+
+#: MenuPanel.kt SessionScreen.kt
+msgid "Trackpad"
+msgstr "触控板"
+
+#: MenuPanel.kt
+msgid "Move the pointer from anywhere. Tap to click."
+msgstr "从任意位置移动指针。轻点即可单击。"
+
+#: MenuPanel.kt
+msgid "Direct"
+msgstr "直接"
+
+#: MenuPanel.kt
+msgid "The pointer goes where you touch."
+msgstr "指针移到您触摸的位置。"
+
+#: MenuPanel.kt
+msgid "Touchscreen for Windows"
+msgstr "适用于 Windows 的触摸屏"
+
+#: MenuPanel.kt
+msgid "For touch gestures. The AURGA may need to be set to USB 2.0."
+msgstr "用于触摸手势。可能需要将 AURGA 设为 USB 2.0。"
+
+#: MenuPanel.kt
+msgid "Touchscreen for Linux and Android"
+msgstr "适用于 Linux 和 Android 的触摸屏"
+
+#: MenuPanel.kt
+msgid "One finger at a time."
+msgstr "一次一根手指。"
+
+#: MenuPanel.kt
+msgid "Ctrl+Alt+Del"
+msgstr "Ctrl+Alt+Del"
+
+#: MenuPanel.kt
+msgid "Ctrl+Shift+Esc"
+msgstr "Ctrl+Shift+Esc"
+
+#: MenuPanel.kt
+msgid "Pointer speed"
+msgstr "指针速度"
+
+#: Net.kt
+msgid "no internet connection"
+msgstr "没有互联网连接"
+
+#: Net.kt
+msgid "the file is too large"
+msgstr "文件太大"
+
+#: SessionScreen.kt
+msgid "Picture of the connected computer"
+msgstr "所连接电脑的画面"
+
+#: SessionScreen.kt
+msgid "Left button"
+msgstr "左键"
+
+#: SessionScreen.kt
+msgid "Right button"
+msgstr "右键"
+
+#: SessionScreen.kt
+msgid "Move the picture with one finger. A tap still goes to the computer."
+msgstr "用一根手指移动画面。轻点仍会发送到电脑。"
+
+#: SessionScreen.kt
+msgid "Pressing {key} over and over. Touch the picture to stop."
+msgstr "正在反复按 {key}。触摸画面即可停止。"
+
+#: SessionScreen.kt
+msgid "{width} x {height}   {fps} fps   network {delay} ms"
+msgstr "{width} x {height}   {fps} fps   网络 {delay} 毫秒"
+
+#: SessionScreen.kt
+msgid "Input is off. Choose a kind of touch in the menu first."
+msgstr "输入已关闭。请先在菜单中选择一种触摸方式。"
+
+#: SessionScreen.kt
+msgid "The AURGA can only type plain English characters."
+msgstr "AURGA 只能输入普通英文字符。"
+
+#: SessionScreen.kt
+msgid "Pasted."
+msgstr "已粘贴。"
+
+#: SessionScreen.kt
+msgid "Sound is on"
+msgstr "声音已打开"
+
+#: SessionScreen.kt
+msgid "Sound is off"
+msgstr "声音已关闭"
+
+#: SessionScreen.kt
+msgid "Touches on the picture go to the computer as they are.\nWhile the keyboard is open, they move the picture.\nTap with 3 fingers for the menu."
+msgstr "在画面上的触摸会原样发送到电脑。\n键盘打开时，触摸会移动画面。\n三指轻点打开菜单。"
+
+#: SessionScreen.kt
+msgid "Tap to click, with 2 fingers to right-click\nMove 2 fingers to scroll, pinch to zoom\nHold, then move to drag\nTap twice with 2 fingers for the keyboard\nTap with 3 fingers for the menu"
+msgstr "轻点为单击，双指轻点为右键单击\n移动两指可滚动，张合可缩放\n按住再移动可拖动\n双指轻点两次打开键盘\n三指轻点打开菜单"
+
+#: Setup.kt
+msgid "App permissions"
+msgstr "应用权限"
+
+#: Setup.kt
+msgid "Bluetooth settings"
+msgstr "蓝牙设置"
+
+#: Setup.kt
+msgid "Location settings"
+msgstr "位置设置"
+
+#: Setup.kt
+msgid "Nothing was changed."
+msgstr "没有任何更改。"
+
+#: Setup.kt
+msgid "None"
+msgstr "无"
+
+#: Setup.kt
+msgid "Set"
+msgstr "已设置"
+
+#: Setup.kt
+msgid "None, so anyone can join"
+msgstr "无，任何人都能加入"
+
+#: Setup.kt
+msgid "Hotspot password"
+msgstr "热点密码"
+
+#: Setup.kt
+msgid "Join it with this device"
+msgstr "用此设备加入"
+
+#: Setup.kt
+msgid "Of the computer that \"Wake a computer\" starts, such as 00:11:22:33:44:55. Leave it empty for none."
+msgstr "“唤醒电脑”所启动的电脑的地址，例如 00:11:22:33:44:55。留空表示无。"
+
+#: Setup.kt
+msgid "The usual one"
+msgstr "常用端口"
+
+#: Setup.kt
+msgid "\"Touchscreen for Windows\" needs USB 2.0."
+msgstr "“适用于 Windows 的触摸屏”需要 USB 2.0。"
+
+#: Setup.kt
+msgid "Use 1.1"
+msgstr "使用 1.1"
+
+#: Setup.kt
+msgid "Use 2.0"
+msgstr "使用 2.0"
+
+#: Setup.kt
+msgid "Replace"
+msgstr "替换"
+
+#: Setup.kt
+msgid "Set up"
+msgstr "设置"
+
+#: Setup.kt
+msgid "Paste the configuration, which begins with [Interface]."
+msgstr "粘贴以 [Interface] 开头的配置。"
+
+#: Setup.kt
+msgid "That isn't a configuration"
+msgstr "这不是有效的配置"
+
+#: Setup.kt
+msgid "It needs a part that begins with [Interface] and one that begins with [Peer]."
+msgstr "其中需要有以 [Interface] 开头的部分和以 [Peer] 开头的部分。"
+
+#: Setup.kt
+msgid "On"
+msgstr "开"
+
+#: Setup.kt
+msgid "Off"
+msgstr "关"
+
+#: Setup.kt
+msgid "Has the AURGA join a WireGuard network of your own."
+msgstr "让 AURGA 加入您自己的 WireGuard 网络。"
+
+#: Setup.kt
+msgid "Check"
+msgstr "检查"
+
+#: Setup.kt
+msgid "Saved"
+msgstr "已保存"
+
+#: Setup.kt
+msgid "{title} appears in the list again in about a minute."
+msgstr "大约一分钟后，{title} 会重新出现在列表中。"
+
+#: Setup.kt
+msgid "Joined the AURGA's hotspot."
+msgstr "已加入 AURGA 的热点。"
+
+#: Setup.kt
+msgid "Couldn't join the hotspot"
+msgstr "无法加入热点"
+
+#: Setup.kt
+msgid "Check that the AURGA has power and is near. The hotspot is off if \"Turn off while on Wi-Fi\" is on in its settings."
+msgstr "请检查 AURGA 是否通电并在附近。如果在其设置中打开了“连上 Wi-Fi 时关闭”，热点会处于关闭状态。"
+
+#: Update.kt
+msgid "It is downloaded from GitHub, and then Android asks whether to install it. The app closes for that, so open it again afterwards. Your devices and settings stay."
+msgstr "将从 GitHub 下载，然后 Android 会询问是否安装。为此本应用会关闭，之后请重新打开。您的设备和设置会保留。"
+
+#: Update.kt
+msgid "Allow OpenAurga to install updates"
+msgstr "允许 OpenAurga 安装更新"
+
+#: Update.kt
+msgid "Android only lets an app install updates if you allow it. Turn on the switch on the next page, then come back."
+msgstr "只有您允许，Android 才会让应用安装更新。请在下一页打开开关，然后返回。"
+
+#: Update.kt
+msgid "Open settings"
+msgstr "打开设置"
+
+#: Update.kt
+msgid "Android's page for that couldn't be opened"
+msgstr "无法打开 Android 的相应页面"
+
+#: Update.kt
+msgid "Waiting for Android to install it"
+msgstr "正在等待 Android 安装"
+
+#: Update.kt
+msgid "the download didn't work"
+msgstr "下载未成功"
+
+#: Update.kt
+msgid "Android didn't ask"
+msgstr "Android 没有询问"
+
+#: Update.kt
+msgid "there isn't enough free space"
+msgstr "可用空间不足"
+
+#: Update.kt
+msgid "Android says that it doesn't fit the installed app"
+msgstr "Android 表示它与已安装的应用不匹配"
+
+#: Update.kt
+msgid "this device doesn't allow it"
+msgstr "此设备不允许"
+
+#: Update.kt
+msgid "Android couldn't install it"
+msgstr "Android 无法安装它"

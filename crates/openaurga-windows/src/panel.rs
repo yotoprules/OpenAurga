@@ -5,9 +5,11 @@ use crate::painter::Painter;
 use crate::screen::client_size;
 use openaurga_ui::{look, Action, Screens};
 use egui::{pos2, vec2, CursorIcon, Event, Key, Modifiers, MouseWheelUnit, OutputCommand, PointerButton, Rect, ViewportId};
+use std::sync::Mutex;
 use std::time::{Duration, Instant};
-use windows::core::{w, PCWSTR};
+use windows::core::{w, PCWSTR, PWSTR};
 use windows::Win32::Foundation::*;
+use windows::Win32::Globalization::{GetUserPreferredUILanguages, MUI_LANGUAGE_NAME};
 use windows::Win32::Graphics::Gdi::{InvalidateRect, ScreenToClient, ValidateRect};
 use windows::Win32::System::DataExchange::*;
 use windows::Win32::System::Memory::{GlobalAlloc, GlobalLock, GlobalSize, GlobalUnlock, GMEM_MOVEABLE};
@@ -36,7 +38,7 @@ pub struct Panel {
 impl Panel {
     pub fn new(window: HWND, screens: Screens) -> Self {
         let context = egui::Context::default();
-        look::install(&context, system_fonts());
+        look::install(&context, Some(FONTS));
         Self {
             screens,
             window,
@@ -128,7 +130,7 @@ impl Panel {
             self.painter = None;
             // The new painter needs the font picture again, which only a new context sends.
             self.context = egui::Context::default();
-            look::install(&self.context, system_fonts());
+            look::install(&self.context, Some(FONTS));
             self.redraw();
         }
     }
@@ -274,10 +276,57 @@ fn modifiers() -> Modifiers {
     Modifiers { alt: down(VK_MENU), ctrl, shift: down(VK_SHIFT), mac_cmd: false, command: ctrl }
 }
 
-fn system_fonts() -> Option<(Vec<u8>, Vec<u8>)> {
-    let folder = std::path::PathBuf::from(std::env::var_os("SystemRoot")?).join("Fonts");
-    let read = |name| std::fs::read(folder.join(name)).ok();
-    Some((read("segoeui.ttf")?, read("seguisb.ttf")?))
+/// The languages the user has chosen in Windows, best first.
+pub fn locales() -> Vec<String> {
+    let (mut count, mut size) = (0, 0);
+    unsafe {
+        let _ = GetUserPreferredUILanguages(MUI_LANGUAGE_NAME, &mut count, None, &mut size);
+        let mut names = vec![0u16; size as usize];
+        let _ = GetUserPreferredUILanguages(MUI_LANGUAGE_NAME, &mut count, Some(PWSTR(names.as_mut_ptr())), &mut size);
+        names.split(|c| *c == 0).filter(|n| !n.is_empty()).map(String::from_utf16_lossy).collect()
+    }
+}
+
+const FONTS: look::SystemFonts = look::SystemFonts { usual: usual_fonts, find: font_for };
+
+/// Reads one of Windows' own fonts, unless that was done before.
+fn font(file: &str) -> Option<egui::FontData> {
+    static READ: Mutex<Vec<(String, egui::FontData)>> = Mutex::new(Vec::new());
+    let mut read = READ.lock().unwrap();
+    if let Some((_, data)) = read.iter().find(|(name, _)| name == file) {
+        return Some(data.clone());
+    }
+    let path = std::path::PathBuf::from(std::env::var_os("SystemRoot")?).join("Fonts").join(file);
+    let data = egui::FontData::from_owned(std::fs::read(path).ok()?);
+    log!("interface: font {file}");
+    read.push((file.into(), data.clone()));
+    Some(data)
+}
+
+fn usual_fonts() -> Option<(egui::FontData, egui::FontData)> {
+    if openaurga_text::right_to_left() {
+        // Segoe UI has Arabic letters, which have to come from another font than these. See `look::use_fonts`.
+        return Some((font("trebuc.ttf")?, font("trebucbd.ttf")?));
+    }
+    Some((font("segoeui.ttf")?, font("seguisb.ttf")?))
+}
+
+/// The fonts that Windows itself uses for characters that its usual one doesn't have.
+fn font_for(c: char, bold: bool) -> Option<(String, egui::FontData)> {
+    const CHINESE: [&str; 2] = ["msyh.ttc", "msyhbd.ttc"];
+    const TAIWANESE: [&str; 2] = ["msjh.ttc", "msjhbd.ttc"];
+    const JAPANESE: [&str; 2] = ["YuGothM.ttc", "YuGothB.ttc"];
+    // The second one is for versions that keep both in one file, and the last one for old versions.
+    const INDIAN: [[&str; 2]; 3] = [["Nirmala.ttf", "NirmalaB.ttf"], ["Nirmala.ttc", "Nirmala.ttc"], ["mangal.ttf", "mangalb.ttf"]];
+    let files: &[[&str; 2]] = match (c, openaurga_text::current().code) {
+        ('\u{1100}'..='\u{11ff}' | '\u{3130}'..='\u{318f}' | '\u{ac00}'..='\u{d7ff}', _) => &[["malgun.ttf", "malgunbd.ttf"]],
+        ('\u{900}'..='\u{97f}' | '\u{200c}'..='\u{200d}', _) => &INDIAN,
+        ('\u{2e80}'.., "ja") => &[JAPANESE, CHINESE, TAIWANESE],
+        ('\u{2e80}'.., "zh-Hant") => &[TAIWANESE, CHINESE, JAPANESE],
+        ('\u{2e80}'.., _) => &[CHINESE, TAIWANESE, JAPANESE],
+        _ => &[["segoeui.ttf", "seguisb.ttf"]],
+    };
+    files.iter().find_map(|f| Some((f[usize::from(bold)].to_string(), font(f[usize::from(bold)])?)))
 }
 
 fn windows_is_dark() -> bool {

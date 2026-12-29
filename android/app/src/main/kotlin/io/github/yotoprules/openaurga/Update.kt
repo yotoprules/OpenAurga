@@ -34,15 +34,15 @@ class Update(private val activity: MainActivity, private val look: () -> Look) {
 
     fun offer(version: String, skip: () -> Unit) {
         val l = look()
-        val about = "It is downloaded from GitHub, and then Android asks whether to install it. The app closes for that, so open it again afterwards. Your devices and settings stay."
-        val news = l.button("What's new") { activity.browse(Home.page(version)) }
-        val body = l.column(l.text("You have ${BuildConfig.VERSION_NAME}.", 14f, l.p.quiet), l.gap(8), l.text(about), l.gap(12), Flow(activity, l.dp(8)).apply { addView(news) })
+        val about = t("It is downloaded from GitHub, and then Android asks whether to install it. The app closes for that, so open it again afterwards. Your devices and settings stay.")
+        val news = l.button(t("What's new")) { activity.browse(Home.page(version)) }
+        val body = l.column(l.text(t("You have {version}.", "version" to BuildConfig.VERSION_NAME), 14f, l.p.quiet), l.gap(8), l.text(about), l.gap(12), Flow(activity, l.dp(8)).apply { addView(news) })
         body.setPadding(l.dp(24), l.dp(12), l.dp(24), l.dp(4))
-        AlertDialog.Builder(activity).setTitle("OpenAurga $version is available")
+        AlertDialog.Builder(activity).setTitle(t("OpenAurga {version} is available", "version" to version))
             .setView(android.widget.ScrollView(activity).apply { addView(body) })
-            .setPositiveButton("Update") { _, _ -> start(version) }
-            .setNegativeButton("Later", null)
-            .setNeutralButton("Skip this version") { _, _ -> skip() }
+            .setPositiveButton(t("Update")) { _, _ -> start(version) }
+            .setNegativeButton(t("Later"), null)
+            .setNeutralButton(t("Skip this version")) { _, _ -> skip() }
             .show()
     }
 
@@ -50,17 +50,17 @@ class Update(private val activity: MainActivity, private val look: () -> Look) {
         if (progress != null) return
         if (app.packageManager.canRequestPackageInstalls()) return download(version)
         // Asked for first, because Android may close the app when the user allows it.
-        AlertDialog.Builder(activity).setTitle("Allow OpenAurga to install updates")
-            .setMessage("Android only lets an app install updates if you allow it. Turn on the switch on the next page, then come back.")
-            .setPositiveButton("Open settings") { _, _ ->
+        AlertDialog.Builder(activity).setTitle(t("Allow OpenAurga to install updates"))
+            .setMessage(t("Android only lets an app install updates if you allow it. Turn on the switch on the next page, then come back."))
+            .setPositiveButton(t("Open settings")) { _, _ ->
                 waiting = version
                 runCatching { activity.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.fromParts("package", app.packageName, null))) }
                     .onFailure {
                         waiting = null
-                        failed(version, "Android's page for that couldn't be opened")
+                        failed(version, t("Android's page for that couldn't be opened"))
                     }
             }
-            .setNegativeButton("Cancel", null).show()
+            .setNegativeButton(t("Cancel"), null).show()
     }
 
     fun started() {
@@ -86,12 +86,12 @@ class Update(private val activity: MainActivity, private val look: () -> Look) {
     private fun download(version: String) {
         val l = look()
         val cancelled = AtomicBoolean()
-        val what = l.text("Downloading it from GitHub")
+        val what = l.text(t("Downloading it from GitHub"))
         val bar = android.widget.ProgressBar(activity, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100 }
         val body = l.column(what, bar)
         body.setPadding(l.dp(24), l.dp(16), l.dp(24), l.dp(8))
-        val dialog = AlertDialog.Builder(activity).setTitle("Updating to $version").setView(body).setCancelable(false)
-            .setNegativeButton("Cancel") { _, _ ->
+        val dialog = AlertDialog.Builder(activity).setTitle(t("Updating to {version}", "version" to version)).setView(body).setCancelable(false)
+            .setNegativeButton(t("Cancel")) { _, _ ->
                 cancelled.set(true)
                 close()
             }.show()
@@ -108,11 +108,11 @@ class Update(private val activity: MainActivity, private val look: () -> Look) {
                     id?.let { runCatching { app.packageManager.packageInstaller.abandonSession(it) } }
                     return@post
                 }
-                what.text = "Waiting for Android to install it"
+                what.text = t("Waiting for Android to install it")
                 val committed = if (id != null) runCatching { commit(id, version) } else Result.failure(r.exceptionOrNull()!!)
                 committed.exceptionOrNull()?.let {
                     Log.line("updating: $it")
-                    failed(version, it.message ?: "the download didn't work")
+                    failed(version, it.message ?: t("the download didn't work"))
                 }
             }
         }
@@ -166,17 +166,17 @@ class Update(private val activity: MainActivity, private val look: () -> Look) {
         when (status) {
             PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                 @Suppress("DEPRECATION")
-                val asks = i.getParcelableExtra<Intent>(Intent.EXTRA_INTENT) ?: return failed(version, "Android didn't ask")
+                val asks = i.getParcelableExtra<Intent>(Intent.EXTRA_INTENT) ?: return failed(version, t("Android didn't ask"))
                 if (visible) ask(asks) else question = asks
             }
             PackageInstaller.STATUS_SUCCESS -> close()
             // The user said no.
             PackageInstaller.STATUS_FAILURE_ABORTED -> close()
             else -> failed(version, when (status) {
-                PackageInstaller.STATUS_FAILURE_STORAGE -> "there isn't enough free space"
-                PackageInstaller.STATUS_FAILURE_CONFLICT, PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "Android says that it doesn't fit the installed app"
-                PackageInstaller.STATUS_FAILURE_BLOCKED -> "this device doesn't allow it"
-                else -> text ?: "Android couldn't install it"
+                PackageInstaller.STATUS_FAILURE_STORAGE -> t("there isn't enough free space")
+                PackageInstaller.STATUS_FAILURE_CONFLICT, PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> t("Android says that it doesn't fit the installed app")
+                PackageInstaller.STATUS_FAILURE_BLOCKED -> t("this device doesn't allow it")
+                else -> text ?: t("Android couldn't install it")
             })
         }
     }
@@ -194,11 +194,11 @@ class Update(private val activity: MainActivity, private val look: () -> Look) {
     private fun failed(version: String, why: String) {
         close()
         if (activity.isDestroyed) return
-        AlertDialog.Builder(activity).setTitle("The update wasn't installed")
-            .setMessage("It stopped: ${why.trimEnd('.')}.\n\nYou still have version ${BuildConfig.VERSION_NAME}. You can also download the new one yourself.")
-            .setPositiveButton("Try again") { _, _ -> start(version) }
-            .setNeutralButton("Download page") { _, _ -> activity.browse(Home.page(version)) }
-            .setNegativeButton("Close", null).show()
+        AlertDialog.Builder(activity).setTitle(t("The update wasn't installed"))
+            .setMessage(t("It stopped: {reason}", "reason" to why.trimEnd('.', '。', '।')) + "\n\n" + t("You still have version {version}. You can also download the new one yourself.", "version" to BuildConfig.VERSION_NAME))
+            .setPositiveButton(t("Try again")) { _, _ -> start(version) }
+            .setNeutralButton(t("Open the download page")) { _, _ -> activity.browse(Home.page(version)) }
+            .setNegativeButton(t("Close"), null).show()
     }
 
     private companion object {

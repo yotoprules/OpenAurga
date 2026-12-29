@@ -2,6 +2,7 @@
 //!
 //! The device never says whether it worked, so this asks for its build number afterwards.
 
+use openaurga_text::{t, tf};
 use crate::manage::{run, Channel, Direct, Info, Op, Outcome, Problem};
 pub use openaurga_proto::manage::checksum as sum;
 use openaurga_proto::manage as wire;
@@ -61,21 +62,21 @@ pub fn update(ip: IpAddr, passcode: &str, fetch: Fetch, step: &mut dyn FnMut(Ste
             Ok(i) if i.build == build => return Ok(build),
             Ok(i) => seen = Some(i.build),
             // New firmware could have reset the passcode, but it is running.
-            Err(Problem::Passcode) => return Err(Failure::Unclear("The AURGA is back but doesn't accept its passcode any more. Connect to see whether it was reset.".into())),
+            Err(Problem::Passcode) => return Err(Failure::Unclear(t("The AURGA is back but doesn't accept its passcode any more. Connect to see whether it was reset.").into())),
             Err(_) => {}
         }
         sleep(Duration::from_secs(5));
     }
     Err(Failure::Unclear(match seen {
-        Some(b) => format!("The AURGA is back, but still has build {b}. The update didn't take."),
-        None => "The AURGA hasn't come back yet. Leave it plugged in for ten more minutes, then search again. Its address may also have changed.".into(),
+        Some(b) => tf!("The AURGA is back, but still has build {b}. The update didn't take.", b),
+        None => t("The AURGA hasn't come back yet. Leave it plugged in for ten more minutes, then search again. Its address may also have changed.").into(),
     }))
 }
 
 fn load(to: &mut dyn Channel, passcode: &str) -> Result<Info, Problem> {
     match run(to, &mut passcode.to_string(), &Op::Load)? {
         Outcome::Info(i) => Ok(i),
-        _ => Err(Problem::Other("the AURGA sent an unexpected answer".into())),
+        _ => Err(Problem::Other(t("the AURGA sent an unexpected answer").into())),
     }
 }
 
@@ -85,15 +86,15 @@ fn prepare(to: &mut dyn Channel, passcode: &str, fetch: Fetch, step: &mut dyn Fn
     step(Step::Downloading(0));
     let (host, path) = wire::FIRMWARE_LATEST;
     let text = fetch(host, path, &mut |_| {}).map_err(before)?;
-    let (build, sum) = wire::read_latest(&String::from_utf8_lossy(&text)).ok_or_else(|| before("AURGA's website sent something unexpected"))?;
-    let sum = sum.ok_or_else(|| before("AURGA's website gave no checksum for the firmware"))?;
+    let (build, sum) = wire::read_latest(&String::from_utf8_lossy(&text)).ok_or_else(|| before(tf!("{who} sent something unexpected.", who = t("AURGA's website"))))?;
+    let sum = sum.ok_or_else(|| before(t("AURGA's website gave no checksum for the firmware")))?;
     if build <= now.build {
-        return Err(before("this AURGA already has the newest firmware"));
+        return Err(before(t("this AURGA already has the newest firmware")));
     }
     let (host, path) = wire::FIRMWARE_IMAGE;
     let image = fetch(host, path, &mut |p| step(Step::Downloading(p))).map_err(before)?;
     if image.len() < MIN_IMAGE || image.len() > MAX_IMAGE || wire::checksum(&image) != sum {
-        return Err(before("the download was damaged, because it doesn't match AURGA's checksum. Try again"));
+        return Err(before(t("the download was damaged. Try again.")));
     }
     Ok((build, image))
 }
@@ -109,9 +110,9 @@ fn send(ip: IpAddr, passcode: &str, image: &[u8], step: &mut dyn FnMut(Step)) ->
     sleep(Duration::from_secs(1));
     let to = SocketAddr::new(ip, wire::FIRMWARE_PORT);
     let mut s = TcpStream::connect_timeout(&to, Duration::from_secs(4))
-        .map_err(|e| before(format!("the AURGA didn't get ready for the firmware ({e}). Restart it before you try again")))?;
+        .map_err(|e| before(tf!("the AURGA didn't get ready for the firmware ({reason}). Restart it before you try again", reason = e)))?;
     let broke = |e: std::io::Error| {
-        Failure::Unclear(format!("The connection broke while the firmware was being sent ({e}). Leave the AURGA plugged in for ten minutes before you do anything else, then search for it again."))
+        Failure::Unclear(tf!("The connection broke while the firmware was being sent ({reason}). Leave the AURGA plugged in for ten minutes before you do anything else, then search for it again.", reason = e))
     };
     s.set_write_timeout(Some(Duration::from_secs(30))).map_err(broke)?;
     s.write_all(&wire::firmware_header(image.len() as u32, &wire::checksum(image))).map_err(broke)?;

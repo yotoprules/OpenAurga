@@ -1,0 +1,2908 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: lib.rs app.rs ui.rs
+msgid "its address isn't known"
+msgstr "alamat tidak diketahui"
+
+#: lib.rs app.rs ui.rs
+msgid "this AURGA's address isn't valid"
+msgstr "alamat AURGA ini tidak valid"
+
+#: lib.rs device.rs
+msgid "The port needs to be a number up to 65535."
+msgstr "Port harus berupa angka hingga 65535."
+
+#: manage.rs linux.rs windows.rs Bluetooth.kt
+msgid "the Bluetooth connection was lost"
+msgstr "koneksi Bluetooth terputus"
+
+#: manage.rs
+msgid "AURGA's website didn't answer"
+msgstr "Situs web AURGA tidak menjawab"
+
+#: manage.rs lib.rs
+msgid "the passcode wasn't accepted"
+msgstr "kode sandi tidak diterima"
+
+#: linux.rs
+msgid "This computer's Bluetooth service isn't running."
+msgstr "Layanan Bluetooth komputer ini tidak berjalan."
+
+#: linux.rs windows.rs
+msgid "This computer has no Bluetooth adapter."
+msgstr "Komputer ini tidak memiliki adaptor Bluetooth."
+
+#: linux.rs windows.rs Bluetooth.kt
+msgid "Bluetooth is turned off."
+msgstr "Bluetooth mati."
+
+#: linux.rs windows.rs
+msgid "The Bluetooth search didn't start: {reason}."
+msgstr "Pencarian Bluetooth tidak dapat dimulai: {reason}."
+
+#: linux.rs windows.rs Bluetooth.kt Management.kt
+msgid "the Bluetooth connection failed: {reason}"
+msgstr "koneksi Bluetooth gagal: {reason}"
+
+#: linux.rs windows.rs Bluetooth.kt
+msgid "the device doesn't offer its settings over Bluetooth"
+msgstr "perangkat tidak menyediakan pengaturannya melalui Bluetooth"
+
+#: linux.rs
+msgid "the device doesn't send answers over Bluetooth ({reason})"
+msgstr "perangkat tidak mengirim jawaban melalui Bluetooth ({reason})"
+
+#: linux.rs windows.rs
+msgid "the Bluetooth connection was lost ({reason})"
+msgstr "koneksi Bluetooth terputus ({reason})"
+
+#: none.rs
+msgid "Bluetooth isn't supported on this system."
+msgstr "Bluetooth tidak didukung di sistem ini."
+
+#: windows.rs
+msgid "This version of Windows doesn't offer Bluetooth to programs."
+msgstr "Versi Windows ini tidak menyediakan Bluetooth untuk program."
+
+#: windows.rs Bluetooth.kt
+msgid "it took too long"
+msgstr "terlalu lama"
+
+#: windows.rs
+msgid "This computer's Bluetooth adapter is too old for the AURGA. It needs Bluetooth 4 or newer."
+msgstr "Adaptor Bluetooth komputer ini terlalu lama untuk AURGA. Dibutuhkan Bluetooth 4 atau yang lebih baru."
+
+#: windows.rs
+msgid "The Bluetooth search stopped. Check that Bluetooth is turned on."
+msgstr "Pencarian Bluetooth berhenti. Periksa apakah Bluetooth aktif."
+
+#: windows.rs
+msgid "the device's address isn't valid"
+msgstr "alamat perangkat tidak valid"
+
+#: windows.rs
+msgid "it can't be reached"
+msgstr "tidak dapat dihubungi"
+
+#: windows.rs net.rs
+msgid "error {n}"
+msgstr "kesalahan {n}"
+
+#: firmware.rs
+msgid "The AURGA is back but doesn't accept its passcode any more. Connect to see whether it was reset."
+msgstr "AURGA sudah kembali tetapi tidak lagi menerima kode sandinya. Sambungkan untuk melihat apakah AURGA telah direset."
+
+#: firmware.rs
+msgid "The AURGA is back, but still has build {b}. The update didn't take."
+msgstr "AURGA sudah kembali tetapi masih memakai build {b}. Pembaruan tidak diterapkan."
+
+#: firmware.rs
+msgid "The AURGA hasn't come back yet. Leave it plugged in for ten more minutes, then search again. Its address may also have changed."
+msgstr "AURGA belum kembali. Biarkan terhubung ke listrik sepuluh menit lagi, lalu cari lagi. Alamatnya mungkin juga berubah."
+
+#: firmware.rs
+msgid "the AURGA sent an unexpected answer"
+msgstr "AURGA mengirim jawaban yang tidak terduga"
+
+#: firmware.rs net.rs update.rs
+msgid "{who} sent something unexpected."
+msgstr "{who} mengirim sesuatu yang tidak terduga."
+
+#: firmware.rs net.rs
+msgid "AURGA's website"
+msgstr "Situs web AURGA"
+
+#: firmware.rs
+msgid "AURGA's website gave no checksum for the firmware"
+msgstr "Situs web AURGA tidak memberikan checksum untuk firmware"
+
+#: firmware.rs
+msgid "this AURGA already has the newest firmware"
+msgstr "AURGA ini sudah memakai firmware terbaru"
+
+#: firmware.rs update.rs Net.kt
+msgid "the download was damaged. Try again."
+msgstr "unduhan rusak. Coba lagi."
+
+#: firmware.rs
+msgid "the AURGA didn't get ready for the firmware ({reason}). Restart it before you try again"
+msgstr "AURGA tidak siap menerima firmware ({reason}). Mulai ulang sebelum mencoba lagi"
+
+#: firmware.rs
+msgid "The connection broke while the firmware was being sent ({reason}). Leave the AURGA plugged in for ten minutes before you do anything else, then search for it again."
+msgstr "Koneksi terputus saat mengirim firmware ({reason}). Biarkan AURGA terhubung ke listrik selama sepuluh menit tanpa melakukan apa pun, lalu cari lagi."
+
+#: lib.rs
+msgid "the AURGA's id isn't known"
+msgstr "ID AURGA tidak diketahui"
+
+#: manage.rs
+msgid "the AURGA didn't answer over the network ({reason})"
+msgstr "AURGA tidak menjawab melalui jaringan ({reason})"
+
+#: manage.rs
+msgid "the AURGA didn't answer in time"
+msgstr "AURGA tidak menjawab tepat waktu"
+
+#: manage.rs
+msgid "the settings were changed from somewhere else meanwhile. Open them again"
+msgstr "pengaturan telah diubah di tempat lain sementara itu. Buka lagi"
+
+#: manage.rs
+msgid "the AURGA didn't take the new passcode. The old one still counts"
+msgstr "AURGA tidak menerima kode sandi baru. Kode lama masih berlaku"
+
+#: measure.rs
+msgid "The middle of the screen is moving."
+msgstr "Bagian tengah layar bergerak."
+
+#: measure.rs
+msgid "I couldn't see the pointer move."
+msgstr "Gerakan penunjuk tidak terlihat."
+
+#: measure.rs
+msgid "{p}\nShow something still, such as an empty desktop, and try again."
+msgstr "{p}\nTampilkan sesuatu yang diam, misalnya desktop kosong, lalu coba lagi."
+
+#: measure.rs
+msgid "A mouse movement took {ms} ms to show up ({least} to {most} ms, {n} tries).\nThis is the whole round trip, apart from the time your own screen needs."
+msgstr "Gerakan mouse terlihat setelah {ms} ms ({least} hingga {most} ms, {n} percobaan).\nItu seluruh perjalanan pulang pergi, tanpa waktu yang dibutuhkan layar Anda sendiri."
+
+#: measure.rs
+msgid "The measurement was interrupted."
+msgstr "Pengukuran terganggu."
+
+#: session.rs
+msgid "The system did not provide random numbers."
+msgstr "Sistem tidak memberikan angka acak."
+
+#: session.rs
+msgid "The AURGA did not answer. Check that it is on and on this network."
+msgstr "AURGA tidak menjawab. Periksa apakah AURGA menyala dan berada di jaringan ini."
+
+#: session.rs
+msgid "This AURGA only accepts its owner's AURGA account, which isn't supported."
+msgstr "AURGA ini hanya menerima akun AURGA pemiliknya, dan itu tidak didukung."
+
+#: session.rs
+msgid "The AURGA refused the login (status {n})."
+msgstr "AURGA menolak login (status {n})."
+
+#: app.rs ui.rs Home.kt SessionScreen.kt
+msgid "Asked your AURGA to wake the computer."
+msgstr "AURGA telah diminta membangunkan komputer."
+
+#: app.rs ui.rs Home.kt SessionScreen.kt
+msgid "Couldn't send the wake request: {reason}."
+msgstr "Permintaan membangunkan tidak dapat dikirim: {reason}."
+
+#: app.rs ui.rs
+msgid "This AURGA's firmware is too old for this program. Update it with the official app."
+msgstr "Firmware AURGA ini terlalu lama untuk program ini. Perbarui dengan aplikasi resmi."
+
+#: app.rs device.rs ui.rs
+msgid "This AURGA's address isn't valid."
+msgstr "Alamat AURGA ini tidak valid."
+
+#: app.rs ui.rs
+msgid "Could not open a network connection: {reason}"
+msgstr "Koneksi jaringan tidak dapat dibuka: {reason}"
+
+#: app.rs ui.rs
+msgid "Ctrl + right-click opens the menu"
+msgstr "Ctrl + klik kanan membuka menu"
+
+#: app.rs ui.rs
+msgid "This AURGA's passcode has changed."
+msgstr "Kode sandi AURGA ini telah diubah."
+
+#: app.rs ui.rs
+msgid "{name}   {w} x {h}, {fps} fps, network {ms} ms   (Ctrl + right-click for the menu)"
+msgstr "{name}   {w} x {h}, {fps} fps, jaringan {ms} ms   (Ctrl + klik kanan untuk menu)"
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "Connection lost. Reconnecting..."
+msgstr "Koneksi terputus. Menyambungkan kembali..."
+
+#: app.rs ui.rs
+msgid "Pressing {key} over and over. Press any key to stop."
+msgstr "Menekan {key} terus-menerus. Tekan tombol apa pun untuk berhenti."
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "No picture from the connected computer"
+msgstr "Tidak ada gambar dari komputer yang terhubung"
+
+#: app.rs ui.rs
+msgid "Measuring. Please don't touch the mouse."
+msgstr "Mengukur. Jangan sentuh mouse."
+
+#: app.rs ui.rs
+msgid "Click the picture to use the mouse in it"
+msgstr "Klik gambar untuk memakai mouse di dalamnya"
+
+#: app.rs ui.rs
+msgid "Ctrl+Alt+Enter leaves full screen. Ctrl + right-click opens the menu."
+msgstr "Ctrl+Alt+Enter keluar dari layar penuh. Ctrl + klik kanan membuka menu."
+
+#: app.rs menu.rs ui.rs
+msgid "Measure delay"
+msgstr "Ukur jeda"
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "There's no text on the clipboard."
+msgstr "Tidak ada teks di papan klip."
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "The AURGA can't type 1 of the characters."
+msgstr "Ada 1 karakter yang tidak dapat diketik AURGA."
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "The AURGA can't type {n} of the characters."
+msgstr "Ada {n} karakter yang tidak dapat diketik AURGA."
+
+#: app.rs
+msgid "This desktop doesn't support the relative mouse mode."
+msgstr "Desktop ini tidak mendukung mode mouse relatif."
+
+#: app.rs ui.rs
+msgid "Ctrl + right-click frees the mouse"
+msgstr "Ctrl + klik kanan melepaskan mouse"
+
+#: app.rs ui.rs MenuPanel.kt SessionScreen.kt
+msgid "Restart AURGA"
+msgstr "Mulai ulang AURGA"
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "Restart your AURGA? The picture stops for a while, then comes back by itself."
+msgstr "Mulai ulang AURGA Anda? Gambar berhenti sebentar, lalu kembali dengan sendirinya."
+
+#: app.rs device.rs SessionScreen.kt Setup.kt
+msgid "Restart"
+msgstr "Mulai ulang"
+
+#: net.rs Net.kt
+msgid "{who} refused the request (error {status})"
+msgstr "{who} menolak permintaan (kesalahan {status})"
+
+#: net.rs
+msgid "{who} didn't answer ({reason})."
+msgstr "{who} tidak menjawab ({reason})."
+
+#: update.rs
+msgid "this program isn't running from an AppImage."
+msgstr "program ini tidak berjalan dari AppImage."
+
+#: update.rs
+msgid "the new version couldn't be saved in {folder} ({reason})."
+msgstr "versi baru tidak dapat disimpan di {folder} ({reason})."
+
+#: update.rs
+msgid "{file} couldn't be replaced ({reason})."
+msgstr "{file} tidak dapat diganti ({reason})."
+
+#: update.rs
+msgid "the new version doesn't run on this computer."
+msgstr "versi baru tidak berjalan di komputer ini."
+
+#: update.rs
+msgid "it is installed but couldn't be started ({reason}). Close OpenAurga and start it again."
+msgstr "terpasang, tetapi tidak dapat dimulai ({reason}). Tutup OpenAurga lalu mulai lagi."
+
+#: manage.rs
+msgid "the passcode is wrong"
+msgstr "kode sandi salah"
+
+#: manage.rs
+msgid "the AURGA refused (error {n})"
+msgstr "AURGA menolak (kesalahan {n})"
+
+#: manage.rs
+msgid "the AURGA sent an answer this program doesn't understand"
+msgstr "AURGA mengirim jawaban yang tidak dipahami program ini"
+
+#: manage.rs
+msgid "The AURGA needs a name."
+msgstr "AURGA memerlukan nama."
+
+#: manage.rs
+msgid "The name is too long. It can have 32 characters, or fewer with accents or symbols."
+msgstr "Nama terlalu panjang. Paling banyak 32 karakter, dan lebih sedikit jika ada huruf beraksen atau simbol."
+
+#: manage.rs
+msgid "Use only plain English letters, digits and symbols in the passcode and the password."
+msgstr "Gunakan hanya huruf Inggris biasa, angka, dan tanda baca dalam kode sandi dan kata sandi."
+
+#: manage.rs
+msgid "The passcode and the password can't begin or end with a space."
+msgstr "Kode sandi dan kata sandi tidak boleh diawali atau diakhiri dengan spasi."
+
+#: manage.rs
+msgid "The passcode needs 4 to 16 characters."
+msgstr "Kode sandi harus 4 hingga 16 karakter."
+
+#: manage.rs
+msgid "The hotspot's password needs 8 to 32 characters."
+msgstr "Kata sandi hotspot harus 8 hingga 32 karakter."
+
+#: manage.rs lib.rs
+msgid "A MAC address has twelve digits, 0 to 9 and A to F."
+msgstr "Alamat MAC terdiri atas dua belas digit, 0 hingga 9 dan A hingga F."
+
+#: manage.rs
+msgid "The network's name needs 1 to 32 characters."
+msgstr "Nama jaringan harus 1 hingga 32 karakter."
+
+#: manage.rs Ask.kt
+msgid "Wi-Fi passwords have at least 8 characters."
+msgstr "Kata sandi Wi-Fi paling sedikit 8 karakter."
+
+#: manage.rs
+msgid "Type the address, mask and gateway as four numbers each, such as 192.168.1.20."
+msgstr "Masukkan alamat, mask, dan gateway masing-masing sebagai empat angka, misalnya 192.168.1.20."
+
+#: manage.rs
+msgid "Type the DNS server as four numbers, or leave it empty."
+msgstr "Masukkan server DNS sebagai empat angka, atau kosongkan."
+
+#: manage.rs
+msgid "That isn't a valid mask. Most home networks use 255.255.255.0."
+msgstr "Mask itu tidak valid. Kebanyakan jaringan rumah memakai 255.255.255.0."
+
+#: manage.rs
+msgid "The address and the gateway aren't on the same network, so the AURGA couldn't be reached."
+msgstr "Alamat dan gateway tidak berada di jaringan yang sama, sehingga AURGA tidak akan dapat dihubungi."
+
+#: regions.rs
+msgid "American Samoa"
+msgstr "Samoa Amerika"
+
+#: regions.rs
+msgid "Antigua and Barbuda"
+msgstr "Antigua dan Barbuda"
+
+#: regions.rs
+msgid "Argentina"
+msgstr "Argentina"
+
+#: regions.rs
+msgid "Aruba"
+msgstr "Aruba"
+
+#: regions.rs
+msgid "Australia"
+msgstr "Australia"
+
+#: regions.rs
+msgid "Austria"
+msgstr "Austria"
+
+#: regions.rs
+msgid "Azerbaijan"
+msgstr "Azerbaijan"
+
+#: regions.rs
+msgid "Bahamas"
+msgstr "Bahama"
+
+#: regions.rs
+msgid "Bahrain"
+msgstr "Bahrain"
+
+#: regions.rs
+msgid "Bangladesh"
+msgstr "Bangladesh"
+
+#: regions.rs
+msgid "Barbados"
+msgstr "Barbados"
+
+#: regions.rs
+msgid "Belarus"
+msgstr "Belarus"
+
+#: regions.rs
+msgid "Belgium"
+msgstr "Belgia"
+
+#: regions.rs
+msgid "Bermuda"
+msgstr "Bermuda"
+
+#: regions.rs
+msgid "Bosnia and Herzegovina"
+msgstr "Bosnia dan Herzegovina"
+
+#: regions.rs
+msgid "Brazil"
+msgstr "Brasil"
+
+#: regions.rs
+msgid "British Virgin Islands"
+msgstr "Kepulauan Virgin Britania Raya"
+
+#: regions.rs
+msgid "Bulgaria"
+msgstr "Bulgaria"
+
+#: regions.rs
+msgid "Canada"
+msgstr "Kanada"
+
+#: regions.rs
+msgid "Cayman Islands"
+msgstr "Kepulauan Cayman"
+
+#: regions.rs
+msgid "Chile"
+msgstr "Cile"
+
+#: regions.rs
+msgid "China"
+msgstr "Tiongkok"
+
+#: regions.rs
+msgid "Colombia"
+msgstr "Kolombia"
+
+#: regions.rs
+msgid "Costa Rica"
+msgstr "Kosta Rika"
+
+#: regions.rs
+msgid "Croatia"
+msgstr "Kroasia"
+
+#: regions.rs
+msgid "Cuba"
+msgstr "Kuba"
+
+#: regions.rs
+msgid "Cyprus"
+msgstr "Siprus"
+
+#: regions.rs
+msgid "Czech Republic"
+msgstr "Ceko"
+
+#: regions.rs
+msgid "Denmark"
+msgstr "Denmark"
+
+#: regions.rs
+msgid "Dominica"
+msgstr "Dominika"
+
+#: regions.rs
+msgid "Dominican Republic"
+msgstr "Republik Dominika"
+
+#: regions.rs
+msgid "Ecuador"
+msgstr "Ekuador"
+
+#: regions.rs
+msgid "Egypt"
+msgstr "Mesir"
+
+#: regions.rs
+msgid "El Salvador"
+msgstr "El Salvador"
+
+#: regions.rs
+msgid "Estonia"
+msgstr "Estonia"
+
+#: regions.rs
+msgid "Falkland Islands"
+msgstr "Kepulauan Falkland"
+
+#: regions.rs
+msgid "Finland"
+msgstr "Finlandia"
+
+#: regions.rs
+msgid "France"
+msgstr "Prancis"
+
+#: regions.rs
+msgid "French Guiana"
+msgstr "Guyana Prancis"
+
+#: regions.rs
+msgid "Germany"
+msgstr "Jerman"
+
+#: regions.rs
+msgid "Gibraltar"
+msgstr "Gibraltar"
+
+#: regions.rs
+msgid "Greece"
+msgstr "Yunani"
+
+#: regions.rs
+msgid "Guadeloupe"
+msgstr "Guadeloupe"
+
+#: regions.rs
+msgid "Guam"
+msgstr "Guam"
+
+#: regions.rs
+msgid "Guatemala"
+msgstr "Guatemala"
+
+#: regions.rs
+msgid "Guernsey"
+msgstr "Guernsey"
+
+#: regions.rs
+msgid "Haiti"
+msgstr "Haiti"
+
+#: regions.rs
+msgid "Honduras"
+msgstr "Honduras"
+
+#: regions.rs
+msgid "Hong Kong"
+msgstr "Hong Kong"
+
+#: regions.rs
+msgid "Hungary"
+msgstr "Hungaria"
+
+#: regions.rs
+msgid "Iceland"
+msgstr "Islandia"
+
+#: regions.rs
+msgid "India"
+msgstr "India"
+
+#: regions.rs
+msgid "Iran"
+msgstr "Iran"
+
+#: regions.rs
+msgid "Ireland"
+msgstr "Irlandia"
+
+#: regions.rs
+msgid "Isle of Man"
+msgstr "Pulau Man"
+
+#: regions.rs
+msgid "Israel"
+msgstr "Israel"
+
+#: regions.rs
+msgid "Italy"
+msgstr "Italia"
+
+#: regions.rs
+msgid "Jamaica"
+msgstr "Jamaika"
+
+#: regions.rs
+msgid "Japan"
+msgstr "Jepang"
+
+#: regions.rs
+msgid "Jersey"
+msgstr "Jersey"
+
+#: regions.rs
+msgid "Jordan"
+msgstr "Yordania"
+
+#: regions.rs
+msgid "Kenya"
+msgstr "Kenya"
+
+#: regions.rs
+msgid "Kiribati"
+msgstr "Kiribati"
+
+#: regions.rs
+msgid "Laos"
+msgstr "Laos"
+
+#: regions.rs
+msgid "Latvia"
+msgstr "Latvia"
+
+#: regions.rs
+msgid "Lebanon"
+msgstr "Lebanon"
+
+#: regions.rs
+msgid "Lesotho"
+msgstr "Lesotho"
+
+#: regions.rs
+msgid "Liechtenstein"
+msgstr "Liechtenstein"
+
+#: regions.rs
+msgid "Lithuania"
+msgstr "Lituania"
+
+#: regions.rs
+msgid "Luxembourg"
+msgstr "Luksemburg"
+
+#: regions.rs
+msgid "Macau"
+msgstr "Makau"
+
+#: regions.rs
+msgid "Malawi"
+msgstr "Malawi"
+
+#: regions.rs
+msgid "Malaysia"
+msgstr "Malaysia"
+
+#: regions.rs
+msgid "Maldives"
+msgstr "Maladewa"
+
+#: regions.rs
+msgid "Malta"
+msgstr "Malta"
+
+#: regions.rs
+msgid "Martinique"
+msgstr "Martinik"
+
+#: regions.rs
+msgid "Mauritania"
+msgstr "Mauritania"
+
+#: regions.rs
+msgid "Mauritius"
+msgstr "Mauritius"
+
+#: regions.rs
+msgid "Mayotte"
+msgstr "Mayotte"
+
+#: regions.rs
+msgid "Mexico"
+msgstr "Meksiko"
+
+#: regions.rs
+msgid "Micronesia"
+msgstr "Mikronesia"
+
+#: regions.rs
+msgid "Monaco"
+msgstr "Monako"
+
+#: regions.rs
+msgid "Morocco"
+msgstr "Maroko"
+
+#: regions.rs
+msgid "Netherlands"
+msgstr "Belanda"
+
+#: regions.rs
+msgid "Netherlands Antilles"
+msgstr "Antillen Belanda"
+
+#: regions.rs
+msgid "New Zealand"
+msgstr "Selandia Baru"
+
+#: regions.rs
+msgid "Nicaragua"
+msgstr "Nikaragua"
+
+#: regions.rs
+msgid "North Macedonia"
+msgstr "Makedonia Utara"
+
+#: regions.rs
+msgid "Northern Mariana Islands"
+msgstr "Kepulauan Mariana Utara"
+
+#: regions.rs
+msgid "Norway"
+msgstr "Norwegia"
+
+#: regions.rs
+msgid "Oman"
+msgstr "Oman"
+
+#: regions.rs
+msgid "Pakistan"
+msgstr "Pakistan"
+
+#: regions.rs
+msgid "Panama"
+msgstr "Panama"
+
+#: regions.rs
+msgid "Papua New Guinea"
+msgstr "Papua Nugini"
+
+#: regions.rs
+msgid "Peru"
+msgstr "Peru"
+
+#: regions.rs
+msgid "Philippines"
+msgstr "Filipina"
+
+#: regions.rs
+msgid "Poland"
+msgstr "Polandia"
+
+#: regions.rs
+msgid "Portugal"
+msgstr "Portugal"
+
+#: regions.rs
+msgid "Puerto Rico"
+msgstr "Puerto Riko"
+
+#: regions.rs
+msgid "Réunion"
+msgstr "Réunion"
+
+#: regions.rs
+msgid "Romania"
+msgstr "Rumania"
+
+#: regions.rs
+msgid "Saint Pierre and Miquelon"
+msgstr "Saint Pierre dan Miquelon"
+
+#: regions.rs
+msgid "Saudi Arabia"
+msgstr "Arab Saudi"
+
+#: regions.rs
+msgid "Singapore"
+msgstr "Singapura"
+
+#: regions.rs
+msgid "Slovakia"
+msgstr "Slovakia"
+
+#: regions.rs
+msgid "Slovenia"
+msgstr "Slovenia"
+
+#: regions.rs
+msgid "South Africa"
+msgstr "Afrika Selatan"
+
+#: regions.rs
+msgid "South Korea"
+msgstr "Korea Selatan"
+
+#: regions.rs
+msgid "Spain"
+msgstr "Spanyol"
+
+#: regions.rs
+msgid "Sri Lanka"
+msgstr "Sri Lanka"
+
+#: regions.rs
+msgid "Sweden"
+msgstr "Swedia"
+
+#: regions.rs
+msgid "Switzerland"
+msgstr "Swiss"
+
+#: regions.rs
+msgid "Syria"
+msgstr "Suriah"
+
+#: regions.rs
+msgid "Taiwan"
+msgstr "Taiwan"
+
+#: regions.rs
+msgid "Tanzania"
+msgstr "Tanzania"
+
+#: regions.rs
+msgid "Thailand"
+msgstr "Thailand"
+
+#: regions.rs
+msgid "Trinidad and Tobago"
+msgstr "Trinidad dan Tobago"
+
+#: regions.rs
+msgid "Turkey"
+msgstr "Turki"
+
+#: regions.rs
+msgid "US Minor Outlying Islands"
+msgstr "Kepulauan Terluar AS"
+
+#: regions.rs
+msgid "US Virgin Islands"
+msgstr "Kepulauan Virgin Amerika Serikat"
+
+#: regions.rs
+msgid "United Kingdom"
+msgstr "Inggris Raya"
+
+#: regions.rs
+msgid "United States"
+msgstr "Amerika Serikat"
+
+#: regions.rs
+msgid "Uruguay"
+msgstr "Uruguay"
+
+#: regions.rs
+msgid "Venezuela"
+msgstr "Venezuela"
+
+#: regions.rs
+msgid "Vietnam"
+msgstr "Vietnam"
+
+#: regions.rs
+msgid "Zambia"
+msgstr "Zambia"
+
+#: device.rs Management.kt
+msgid "The passcode is removed. Everyone on the same network can then see and control the connected computer."
+msgstr "Kode sandi akan dihapus. Siapa pun di jaringan yang sama kemudian dapat melihat dan mengendalikan komputer yang terhubung."
+
+#: device.rs Management.kt
+msgid "The new passcode counts from now on, for every app and device that connects. Make a note of it, because this app can't recover a forgotten one."
+msgstr "Kode sandi baru langsung berlaku untuk setiap aplikasi dan perangkat yang tersambung. Catatlah, karena aplikasi ini tidak dapat memulihkan kode yang terlupa."
+
+#: device.rs Management.kt
+msgid "The hotspot is open, so anyone nearby can join it."
+msgstr "Hotspot terbuka, jadi siapa pun di dekatnya dapat bergabung."
+
+#: device.rs Management.kt
+msgid "Everything that uses the AURGA's hotspot needs its new password."
+msgstr "Setiap perangkat yang memakai hotspot AURGA akan memerlukan kata sandi baru."
+
+#: device.rs Management.kt
+msgid "The AURGA's hotspot is then called \"{name}\"."
+msgstr "Hotspot AURGA akan bernama “{name}”."
+
+#: device.rs Management.kt
+msgid "The hotspot turns off while the AURGA is on your Wi-Fi, so only Wi-Fi and Bluetooth are left to reach it."
+msgstr "Hotspot mati selama AURGA berada di Wi-Fi Anda, jadi Anda hanya dapat menghubunginya melalui Wi-Fi dan Bluetooth."
+
+#: device.rs Management.kt Setup.kt
+msgid "The AURGA restarts, which takes about a minute."
+msgstr "AURGA akan dimulai ulang, yang memakan waktu sekitar satu menit."
+
+#: device.rs Home.kt
+msgid "Back"
+msgstr "Kembali"
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Set up by Bluetooth"
+msgstr "Siapkan dengan Bluetooth"
+
+#: device.rs Setup.kt
+msgid "Use this for a new AURGA, or for one that isn't on your Wi-Fi. It needs power and has to be in the same room."
+msgstr "Untuk AURGA baru, atau yang tidak berada di Wi-Fi Anda. AURGA harus terhubung ke listrik dan berada di ruangan yang sama."
+
+#: device.rs Setup.kt
+msgid "Strong signal"
+msgstr "Sinyal kuat"
+
+#: device.rs Setup.kt
+msgid "Good signal"
+msgstr "Sinyal baik"
+
+#: device.rs Setup.kt
+msgid "Weak signal, move closer"
+msgstr "Sinyal lemah, mendekatlah"
+
+#: device.rs Setup.kt
+msgid "In your list as {name}"
+msgstr "{name} di daftar Anda"
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Settings"
+msgstr "Pengaturan"
+
+#: device.rs lib.rs Setup.kt Update.kt
+msgid "Try again"
+msgstr "Coba lagi"
+
+#: device.rs Setup.kt
+msgid "Looking for an AURGA nearby"
+msgstr "Mencari AURGA di sekitar"
+
+#: device.rs Setup.kt
+msgid "If none appears, unplug the AURGA, plug it in again and wait a minute. Close the official app, because only one app can be connected at a time."
+msgstr "Jika tidak muncul, cabut AURGA dari listrik, pasang lagi, dan tunggu satu menit. Tutup aplikasi resmi, karena hanya satu aplikasi yang dapat tersambung pada satu waktu."
+
+#: device.rs Setup.kt
+msgid "Saved on your AURGA."
+msgstr "Tersimpan di AURGA Anda."
+
+#: device.rs
+msgid "WireGuard is off."
+msgstr "WireGuard nonaktif."
+
+#: device.rs
+msgid "WireGuard is set up."
+msgstr "WireGuard sudah disiapkan."
+
+#: device.rs Setup.kt
+msgid "{title} is on \"{name}\" now, with the address {ip}. If you are on the same network, you can connect."
+msgstr "{title} kini berada di “{name}”, dengan alamat {ip}. Anda dapat menyambungkannya jika berada di jaringan yang sama."
+
+#: device.rs Setup.kt
+msgid "Connected to your Wi-Fi"
+msgstr "Terhubung ke Wi-Fi Anda"
+
+#: device.rs Setup.kt
+msgid "the AURGA hasn't got onto \"{name}\". The password may be wrong, or the signal too weak"
+msgstr "AURGA tidak bergabung ke “{name}”. Kata sandinya mungkin salah atau sinyalnya terlalu lemah"
+
+#: device.rs Setup.kt
+msgid "{title} is switching to \"{name}\" and gets a new address there. It appears in the list again if you are on the same network."
+msgstr "{title} berpindah ke “{name}” dan akan mendapat alamat baru di sana. Akan muncul lagi di daftar jika Anda berada di jaringan yang sama."
+
+#: device.rs Setup.kt
+msgid "If it doesn't come back in two minutes, the password may be wrong: use \"Set up by Bluetooth\" or join the AURGA's own hotspot to try again."
+msgstr "Jika tidak kembali dalam dua menit, kata sandinya mungkin salah: gunakan “Siapkan dengan Bluetooth”, atau bergabung ke hotspot milik AURGA, lalu coba lagi."
+
+#: device.rs Setup.kt
+msgid "Switching networks"
+msgstr "Berpindah jaringan"
+
+#: device.rs
+msgid "Reading the settings"
+msgstr "Membaca pengaturan"
+
+#: device.rs Setup.kt
+msgid "{title} leaves \"{name}\". You can still reach it by Bluetooth, or through its own hotspot."
+msgstr "{title} meninggalkan “{name}”. Anda masih dapat menghubunginya dengan Bluetooth atau hotspot miliknya."
+
+#: device.rs Setup.kt
+msgid "Network forgotten"
+msgstr "Jaringan dilupakan"
+
+#: device.rs Setup.kt
+msgid "{title} restarts with its factory settings. In about two minutes, use \"Set up by Bluetooth\" to connect it to your Wi-Fi again."
+msgstr "{title} dimulai ulang dengan pengaturan pabrik. Dalam sekitar dua menit, gunakan “Siapkan dengan Bluetooth” untuk menyambungkannya lagi ke Wi-Fi Anda."
+
+#: device.rs Setup.kt
+msgid "Resetting your AURGA"
+msgstr "Mereset AURGA Anda"
+
+#: device.rs Setup.kt
+msgid "{title} is restarting. It appears in the list again in about a minute."
+msgstr "{title} sedang dimulai ulang. Akan muncul lagi di daftar dalam sekitar satu menit."
+
+#: device.rs Setup.kt
+msgid "Restarting your AURGA"
+msgstr "Memulai ulang AURGA Anda"
+
+#: device.rs Setup.kt
+msgid "Connected over the network"
+msgstr "Terhubung melalui jaringan"
+
+#: device.rs Setup.kt
+msgid "Connected by Bluetooth"
+msgstr "Terhubung melalui Bluetooth"
+
+#: device.rs Setup.kt
+msgid "Connecting"
+msgstr "Menyambungkan"
+
+#: device.rs Setup.kt
+msgid "Couldn't open the settings: {reason}."
+msgstr "Pengaturan tidak dapat dibuka: {reason}."
+
+#: device.rs lib.rs Ask.kt
+msgid "That passcode wasn't accepted."
+msgstr "Kode sandi itu tidak diterima."
+
+#: device.rs Setup.kt
+msgid "This AURGA asks for its passcode."
+msgstr "AURGA ini meminta kode sandi."
+
+#: device.rs lib.rs Ask.kt
+msgid "Show the passcode"
+msgstr "Tampilkan kode sandi"
+
+#: device.rs lib.rs Ask.kt
+msgid "Remember it on this device"
+msgstr "Ingat di perangkat ini"
+
+#: device.rs Setup.kt
+msgid "Continue"
+msgstr "Lanjutkan"
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Firmware {build}"
+msgstr "Firmware {build}"
+
+#: device.rs Setup.kt
+msgid "Unsaved changes"
+msgstr "Perubahan belum disimpan"
+
+#: device.rs Setup.kt
+msgid "Nothing changes until you save."
+msgstr "Tidak ada yang berubah sampai Anda menyimpan."
+
+#: device.rs Home.kt Setup.kt
+msgid "Save"
+msgstr "Simpan"
+
+#: device.rs Setup.kt
+msgid "Undo"
+msgstr "Urungkan"
+
+#: device.rs Setup.kt
+msgid "Saving"
+msgstr "Menyimpan"
+
+#: device.rs Setup.kt
+msgid "Save these changes?"
+msgstr "Simpan perubahan ini?"
+
+#: device.rs Setup.kt
+msgid "That didn't work: {reason}."
+msgstr "Tidak berhasil: {reason}."
+
+#: device.rs Setup.kt
+msgid "Wi-Fi network"
+msgstr "Jaringan Wi-Fi"
+
+#: device.rs Setup.kt
+msgid "Connected, with the address {ip}"
+msgstr "Terhubung, di {ip}"
+
+#: device.rs Setup.kt
+msgid "Not connected at the moment"
+msgstr "Saat ini tidak terhubung"
+
+#: device.rs Setup.kt
+msgid "Not on a Wi-Fi network"
+msgstr "Tidak berada di jaringan Wi-Fi"
+
+#: device.rs Setup.kt
+msgid "Choose yours to use the AURGA from every room."
+msgstr "Pilih jaringan Anda untuk memakai AURGA di setiap ruangan."
+
+#: device.rs Setup.kt
+msgid "Forget"
+msgstr "Lupakan"
+
+#: device.rs Setup.kt
+msgid "The AURGA leaves this network. After that, you can only reach it by Bluetooth or through its own hotspot."
+msgstr "AURGA akan meninggalkan jaringan ini. Setelah itu Anda hanya dapat menghubunginya dengan Bluetooth atau hotspot miliknya."
+
+#: device.rs Setup.kt
+msgid "Forget this network?"
+msgstr "Lupakan jaringan ini?"
+
+#: device.rs Setup.kt
+msgid "Forgetting the network"
+msgstr "Melupakan jaringan"
+
+#: device.rs Setup.kt
+msgid "Look again"
+msgstr "Cari lagi"
+
+#: device.rs Setup.kt
+msgid "Choose a network"
+msgstr "Pilih jaringan"
+
+#: device.rs Setup.kt
+msgid "Looking for Wi-Fi networks, which takes a few seconds"
+msgstr "Mencari jaringan Wi-Fi, perlu beberapa detik"
+
+#: device.rs Setup.kt
+msgid "Hidden network"
+msgstr "Jaringan tersembunyi"
+
+#: device.rs Setup.kt
+msgid "The AURGA sees no networks. Try again, or move it closer to the router."
+msgstr "AURGA tidak melihat jaringan apa pun. Coba lagi, atau dekatkan ke router Anda."
+
+#: device.rs Setup.kt
+msgid "Signal {percent}%, {band}"
+msgstr "Sinyal {percent}%, {band}"
+
+#: device.rs Setup.kt
+msgid "Signal {percent}%, {band}, no password"
+msgstr "Sinyal {percent}%, {band}, tanpa kata sandi"
+
+#: device.rs Ask.kt Setup.kt
+msgid "Join"
+msgstr "Gabung"
+
+#: device.rs Setup.kt
+msgid "Name and passcode"
+msgstr "Nama dan kode sandi"
+
+#: device.rs Setup.kt
+msgid "Name"
+msgstr "Nama"
+
+#: device.rs Setup.kt
+msgid "Also the name of its hotspot."
+msgstr "Juga nama hotspot miliknya."
+
+#: device.rs Ask.kt Setup.kt
+msgid "Passcode"
+msgstr "Kode sandi"
+
+#: device.rs Setup.kt
+msgid "4 to 16 characters. Leave it empty for no passcode."
+msgstr "4 hingga 16 karakter. Kosongkan jika tanpa kode sandi."
+
+#: device.rs
+msgid "Show"
+msgstr "Tampilkan"
+
+#: device.rs Setup.kt
+msgid "The AURGA's own hotspot"
+msgstr "Hotspot milik AURGA"
+
+#: device.rs Ask.kt Setup.kt
+msgid "Password"
+msgstr "Kata sandi"
+
+#: device.rs Setup.kt
+msgid "8 to 32 characters. Leave it empty for an open hotspot."
+msgstr "8 hingga 32 karakter. Kosongkan untuk hotspot terbuka."
+
+#: device.rs Setup.kt
+msgid "Country"
+msgstr "Negara atau wilayah"
+
+#: device.rs
+msgid "Decides which channels it may use."
+msgstr "Menentukan kanal yang boleh dipakai."
+
+#: device.rs Setup.kt
+msgid "Channel"
+msgstr "Kanal"
+
+#: device.rs
+msgid "Another one can help if the picture stutters."
+msgstr "Kanal lain dapat membantu jika gambar tersendat."
+
+#: device.rs Setup.kt
+msgid "Turn off while on Wi-Fi"
+msgstr "Mati saat terhubung ke Wi-Fi"
+
+#: device.rs Setup.kt
+msgid "Turns the hotspot off while the AURGA is on your network."
+msgstr "Mematikan hotspot selama AURGA berada di jaringan Anda."
+
+#: device.rs
+msgid "Wake on LAN"
+msgstr "Wake on LAN"
+
+#: device.rs Setup.kt
+msgid "MAC address"
+msgstr "Alamat MAC"
+
+#: device.rs
+msgid "The computer that \"Wake a computer\" starts."
+msgstr "Komputer yang dinyalakan oleh “Bangunkan komputer”."
+
+#: device.rs Setup.kt
+msgid "Port"
+msgstr "Port"
+
+#: device.rs Setup.kt
+msgid "Leave it empty for the usual one."
+msgstr "Kosong berarti port yang biasa."
+
+#: device.rs Setup.kt
+msgid "Keyboard and mouse connection"
+msgstr "Koneksi keyboard dan mouse"
+
+#: device.rs Setup.kt
+msgid "USB 2.0 is smoother. USB 1.1 helps if the computer or its BIOS doesn't react to the keyboard."
+msgstr "USB 2.0 lebih lancar. USB 1.1 membantu jika komputer atau BIOS-nya tidak merespons keyboard."
+
+#: device.rs Setup.kt
+msgid "USB mode"
+msgstr "Mode USB"
+
+#: device.rs Setup.kt
+msgid "Change the USB mode?"
+msgstr "Ubah mode USB?"
+
+#: device.rs Home.kt Setup.kt
+msgid "Change"
+msgstr "Ubah"
+
+#: device.rs Setup.kt
+msgid "Changing the USB mode"
+msgstr "Mengubah mode USB"
+
+#: device.rs
+msgid "WireGuard"
+msgstr "WireGuard"
+
+#: device.rs
+msgid "It is on."
+msgstr "Aktif."
+
+#: device.rs
+msgid "It is off. Paste a configuration to have the AURGA join a WireGuard network of your own."
+msgstr "Nonaktif. Tempelkan konfigurasi agar AURGA bergabung ke jaringan WireGuard Anda sendiri."
+
+#: device.rs
+msgid "Turn on with this"
+msgstr "Aktifkan dengan konfigurasi ini"
+
+#: device.rs Setup.kt
+msgid "Setting up WireGuard"
+msgstr "Menyiapkan WireGuard"
+
+#: device.rs Setup.kt
+msgid "Turn off"
+msgstr "Nonaktifkan"
+
+#: device.rs Setup.kt
+msgid "Turning WireGuard off"
+msgstr "Menonaktifkan WireGuard"
+
+#: device.rs Setup.kt
+msgid "Maintenance"
+msgstr "Pemeliharaan"
+
+#: device.rs lib.rs Ask.kt Setup.kt
+msgid "Firmware"
+msgstr "Firmware"
+
+#: device.rs Setup.kt
+msgid "Build {build}"
+msgstr "Build {build}"
+
+#: device.rs
+msgid "Check for updates"
+msgstr "Periksa pembaruan"
+
+#: device.rs Setup.kt
+msgid "Restart the AURGA"
+msgstr "Mulai ulang AURGA"
+
+#: device.rs Setup.kt
+msgid "Takes about a minute."
+msgstr "Perlu sekitar satu menit."
+
+#: device.rs Setup.kt
+msgid "Nobody can use it for about a minute. Its settings stay."
+msgstr "Tidak ada yang dapat memakainya selama sekitar satu menit. Pengaturannya tetap ada."
+
+#: device.rs Setup.kt
+msgid "Restart your AURGA?"
+msgstr "Mulai ulang AURGA Anda?"
+
+#: device.rs Setup.kt
+msgid "Restarting"
+msgstr "Memulai ulang"
+
+#: device.rs Setup.kt
+msgid "Factory settings"
+msgstr "Pengaturan pabrik"
+
+#: device.rs Setup.kt
+msgid "Erases the AURGA's name, passcode and Wi-Fi network."
+msgstr "Menghapus nama, kode sandi, dan jaringan Wi-Fi AURGA."
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Reset"
+msgstr "Reset"
+
+#: device.rs Setup.kt
+msgid "The AURGA forgets its name, its passcode, your Wi-Fi and everything else on this page. This can't be undone."
+msgstr "AURGA akan melupakan nama, kode sandi, Wi-Fi Anda, dan semua hal lain di halaman ini. Ini tidak dapat diurungkan."
+
+#: device.rs Setup.kt
+msgid "You then have to set it up again, by Bluetooth or through its hotspot."
+msgstr "Setelah itu Anda harus menyiapkannya lagi dengan Bluetooth atau hotspot-nya."
+
+#: device.rs Setup.kt
+msgid "Erase all of the AURGA's settings?"
+msgstr "Hapus semua pengaturan AURGA?"
+
+#: device.rs Setup.kt
+msgid "Erase"
+msgstr "Hapus"
+
+#: device.rs Setup.kt
+msgid "Resetting"
+msgstr "Mereset"
+
+#: device.rs Ask.kt
+msgid "Join a hidden network"
+msgstr "Gabung ke jaringan tersembunyi"
+
+#: device.rs Ask.kt
+msgid "Join {name}"
+msgstr "Gabung ke {name}"
+
+#: device.rs Ask.kt
+msgid "Name of the network"
+msgstr "Nama jaringan"
+
+#: device.rs Ask.kt
+msgid "Password, empty if it has none"
+msgstr "Kata sandi, kosong jika tidak ada"
+
+#: device.rs Ask.kt
+msgid "Show the password"
+msgstr "Tampilkan kata sandi"
+
+#: device.rs Ask.kt
+msgid "Give it a fixed address"
+msgstr "Beri alamat tetap"
+
+#: device.rs Ask.kt
+msgid "Only for networks that need it. With wrong numbers, the AURGA can't be reached over this network."
+msgstr "Hanya untuk jaringan yang membutuhkannya. Dengan angka yang salah, AURGA tidak dapat dihubungi melalui jaringan ini."
+
+#: device.rs Ask.kt
+msgid "Address, such as 192.168.1.20"
+msgstr "Alamat, misalnya 192.168.1.20"
+
+#: device.rs Ask.kt
+msgid "Mask, usually 255.255.255.0"
+msgstr "Mask, biasanya 255.255.255.0"
+
+#: device.rs Ask.kt
+msgid "Gateway, such as 192.168.1.1"
+msgstr "Gateway, misalnya 192.168.1.1"
+
+#: device.rs Ask.kt
+msgid "DNS server, may be empty"
+msgstr "Server DNS, boleh kosong"
+
+#: device.rs Ask.kt
+msgid "The AURGA leaves the network it is on now, and gets a new address. If the password is wrong, you can only reach it by Bluetooth or through its own hotspot."
+msgstr "AURGA akan meninggalkan jaringannya saat ini dan mendapat alamat baru. Jika kata sandinya salah, Anda hanya dapat menghubunginya dengan Bluetooth atau hotspot miliknya."
+
+#: device.rs Ask.kt
+msgid "This can take half a minute."
+msgstr "Ini dapat memakan waktu setengah menit."
+
+#: lib.rs Store.kt
+msgid "As sent"
+msgstr "Seperti dikirim"
+
+#: lib.rs Store.kt
+msgid "Internet (lowest)"
+msgstr "Internet (terendah)"
+
+#: lib.rs Store.kt
+msgid "Streaming"
+msgstr "Streaming"
+
+#: lib.rs Store.kt
+msgid "Game (highest)"
+msgstr "Bermain game (tertinggi)"
+
+#: lib.rs Home.kt
+msgid "Same as the system"
+msgstr "Sama seperti sistem"
+
+#: lib.rs Ask.kt
+msgid "If the power, the network or this app fails while it installs, the AURGA may never start again, and this app can't repair it. Installing firmware is experimental here: it copies what the official app does, and AURGA doesn't support it."
+msgstr "Jika listrik, jaringan, atau aplikasi ini gagal saat pemasangan, AURGA mungkin tidak akan pernah menyala lagi, dan aplikasi ini tidak dapat memperbaikinya. Memasang firmware di sini bersifat eksperimental: caranya meniru aplikasi resmi dan tidak didukung oleh AURGA."
+
+#: lib.rs Ask.kt
+msgid "The official app is the safer way. If you go on, plug the AURGA into a steady power supply, not into a computer that may turn off or sleep."
+msgstr "Aplikasi resmi adalah cara yang lebih aman. Jika ingin melanjutkan, sambungkan AURGA ke listrik yang stabil, bukan ke komputer yang dapat mati atau tidur."
+
+#: lib.rs
+msgid "Couldn't connect"
+msgstr "Tidak dapat tersambung"
+
+#: lib.rs
+msgid "Unofficial"
+msgstr "Tidak resmi"
+
+#: lib.rs Home.kt
+msgid "Devices"
+msgstr "Perangkat"
+
+#: lib.rs Home.kt
+msgid "Help"
+msgstr "Bantuan"
+
+#: lib.rs
+msgid "Version {version}"
+msgstr "Versi {version}"
+
+#: lib.rs Home.kt
+msgid "Searching"
+msgstr "Mencari"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Add by address"
+msgstr "Tambah dengan alamat"
+
+#: lib.rs
+msgid "Search again"
+msgstr "Cari lagi"
+
+#: lib.rs Home.kt
+msgid "Looking for your AURGA"
+msgstr "Mencari AURGA Anda"
+
+#: lib.rs Home.kt
+msgid "No AURGA found"
+msgstr "AURGA tidak ditemukan"
+
+#: lib.rs Home.kt
+msgid "Check that it has power and is on your network. If it's new, or not on your Wi-Fi yet, set it up by Bluetooth."
+msgstr "Periksa apakah AURGA terhubung ke listrik dan berada di jaringan Anda. Jika baru, atau belum berada di Wi-Fi Anda, siapkan dengan Bluetooth."
+
+#: lib.rs Home.kt
+msgid "Online"
+msgstr "Daring"
+
+#: lib.rs Home.kt
+msgid "Looking for it"
+msgstr "Mencari"
+
+#: lib.rs Home.kt
+msgid "Not answering"
+msgstr "Tidak ada jawaban"
+
+#: lib.rs
+msgid "More"
+msgstr "Lainnya"
+
+#: lib.rs Home.kt MainActivity.kt
+msgid "Connect"
+msgstr "Sambungkan"
+
+#: lib.rs Home.kt
+msgid "AURGA settings"
+msgstr "Pengaturan AURGA"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Rename"
+msgstr "Ganti nama"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Wake a computer"
+msgstr "Bangunkan komputer"
+
+#: lib.rs Home.kt
+msgid "Check for new firmware"
+msgstr "Periksa firmware baru"
+
+#: lib.rs Home.kt
+msgid "Forget passcode"
+msgstr "Hapus kode sandi tersimpan"
+
+#: lib.rs Home.kt
+msgid "Passcode forgotten."
+msgstr "Kode sandi dihapus."
+
+#: lib.rs Home.kt
+msgid "Remove from the list"
+msgstr "Hapus dari daftar"
+
+#: lib.rs
+msgid "Appearance"
+msgstr "Tampilan"
+
+#: lib.rs Home.kt
+msgid "Theme"
+msgstr "Tema"
+
+#: lib.rs Home.kt
+msgid "Dark"
+msgstr "Gelap"
+
+#: lib.rs Home.kt
+msgid "Light"
+msgstr "Terang"
+
+#: lib.rs Home.kt
+msgid "Language"
+msgstr "Bahasa"
+
+#: lib.rs Home.kt
+msgid "When connecting"
+msgstr "Saat menyambungkan"
+
+#: lib.rs Home.kt
+msgid "Play sound"
+msgstr "Putar suara"
+
+#: lib.rs Home.kt
+msgid "Turning it off also saves bandwidth."
+msgstr "Mematikannya juga menghemat bandwidth."
+
+#: lib.rs
+msgid "Send keyboard and mouse"
+msgstr "Kirim keyboard dan mouse"
+
+#: lib.rs Home.kt
+msgid "Turn it off to only watch."
+msgstr "Matikan untuk hanya menonton."
+
+#: lib.rs
+msgid "Start in full screen"
+msgstr "Mulai dalam layar penuh"
+
+#: lib.rs
+msgid "Mouse"
+msgstr "Mouse"
+
+#: lib.rs
+msgid "Mode"
+msgstr "Mode"
+
+#: lib.rs
+msgid "Games that turn the view with the mouse need relative."
+msgstr "Game yang memutar pandangan dengan mouse memerlukan mode relatif."
+
+#: lib.rs
+msgid "Relative"
+msgstr "Relatif"
+
+#: lib.rs
+msgid "Absolute"
+msgstr "Absolut"
+
+#: lib.rs menu.rs
+msgid "Show this PC's pointer"
+msgstr "Tampilkan penunjuk komputer ini"
+
+#: lib.rs
+msgid "Next to the connected computer's own pointer."
+msgstr "Bersama penunjuk milik komputer yang terhubung."
+
+#: lib.rs menu.rs Home.kt MenuPanel.kt
+msgid "Picture"
+msgstr "Gambar"
+
+#: lib.rs MenuPanel.kt
+msgid "Shape"
+msgstr "Rasio"
+
+#: lib.rs menu.rs Home.kt MenuPanel.kt
+msgid "Cut off black bars"
+msgstr "Potong bilah hitam"
+
+#: lib.rs Home.kt
+msgid "Keeps the pointer in line when the computer adds bars around its desktop. Turn it off while watching a full-screen film."
+msgstr "Menjaga penunjuk tetap sejajar jika komputer menambahkan bilah di sekeliling desktop. Matikan untuk film layar penuh."
+
+#: lib.rs menu.rs
+msgid "Lowest delay in full screen"
+msgstr "Jeda terendah dalam layar penuh"
+
+#: lib.rs
+msgid "Shows each picture at once. Fast movement may show a tear."
+msgstr "Menampilkan setiap gambar seketika. Gerakan cepat dapat tampak terpotong."
+
+#: lib.rs
+msgid "Decode video on"
+msgstr "Dekode video dengan"
+
+#: lib.rs
+msgid "Use the processor if the picture is broken."
+msgstr "Gunakan prosesor jika gambar rusak."
+
+#: lib.rs
+msgid "Processor"
+msgstr "Prosesor"
+
+#: lib.rs
+msgid "Graphics card"
+msgstr "Kartu grafis"
+
+#: lib.rs Home.kt
+msgid "Where to search"
+msgstr "Tempat mencari"
+
+#: lib.rs Home.kt
+msgid "Your own networks are always searched. Add others here, such as 192.168.2.* or 10.0.0.7."
+msgstr "Jaringan Anda sendiri selalu dicari. Tambahkan tempat lain di sini, misalnya 192.168.2.* atau 10.0.0.7."
+
+#: lib.rs Home.kt
+msgid "Remove"
+msgstr "Hapus"
+
+#: lib.rs
+msgid "Address or network"
+msgstr "Alamat atau jaringan"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Add"
+msgstr "Tambah"
+
+#: lib.rs Ask.kt
+msgid "Type four numbers, or three and a star."
+msgstr "Masukkan empat angka, atau tiga angka dan tanda bintang."
+
+#: lib.rs Home.kt
+msgid "Updates"
+msgstr "Pembaruan"
+
+#: lib.rs Home.kt
+msgid "Check when starting"
+msgstr "Periksa saat dimulai"
+
+#: lib.rs Home.kt
+msgid "Asks GitHub for the newest version of OpenAurga."
+msgstr "Menanyakan versi terbaru OpenAurga kepada GitHub."
+
+#: lib.rs Home.kt
+msgid "Checking"
+msgstr "Memeriksa"
+
+#: lib.rs Home.kt
+msgid "Version {version} is available."
+msgstr "Versi {version} tersedia."
+
+#: lib.rs Home.kt
+msgid "This is the newest version."
+msgstr "Ini versi terbaru."
+
+#: lib.rs
+msgid "No version has been published yet."
+msgstr "Belum ada versi yang diterbitkan."
+
+#: lib.rs Ask.kt Home.kt
+msgid "Couldn't check: {reason}"
+msgstr "Tidak dapat memeriksa: {reason}"
+
+#: lib.rs Home.kt
+msgid "Check now"
+msgstr "Periksa sekarang"
+
+#: lib.rs Home.kt Update.kt
+msgid "Update"
+msgstr "Perbarui"
+
+#: lib.rs Home.kt
+msgid "Troubleshooting"
+msgstr "Pemecahan masalah"
+
+#: lib.rs Home.kt
+msgid "Keep a log"
+msgstr "Simpan log"
+
+#: lib.rs Home.kt
+msgid "Never holds passcodes, typed text or pictures."
+msgstr "Tidak pernah berisi kode sandi, teks yang diketik, atau gambar."
+
+#: lib.rs Home.kt
+msgid "Log file"
+msgstr "Berkas log"
+
+#: lib.rs
+msgid "Show in folder"
+msgstr "Tampilkan di folder"
+
+#: lib.rs Home.kt
+msgid "Reset all settings"
+msgstr "Reset semua pengaturan"
+
+#: lib.rs Home.kt
+msgid "Your devices and their passcodes stay."
+msgstr "Perangkat Anda dan kode sandinya tetap ada."
+
+#: lib.rs
+msgid "While connected"
+msgstr "Saat terhubung"
+
+#: lib.rs
+msgid "Ctrl + right-click"
+msgstr "Ctrl + klik kanan"
+
+#: lib.rs
+msgid "Open the menu. In relative mouse mode this also frees your pointer."
+msgstr "Membuka menu. Dalam mode mouse relatif, ini juga melepaskan penunjuk Anda."
+
+#: lib.rs
+msgid "Ctrl + Alt + Enter"
+msgstr "Ctrl + Alt + Enter"
+
+#: lib.rs
+msgid "Full screen on or off"
+msgstr "Mengaktifkan atau menonaktifkan layar penuh"
+
+#: lib.rs
+msgid "Ctrl + Alt + End"
+msgstr "Ctrl + Alt + End"
+
+#: lib.rs
+msgid "Send Ctrl+Alt+Del"
+msgstr "Mengirim Ctrl+Alt+Del"
+
+#: lib.rs
+msgid "In full screen, the Windows key and Alt+Tab go to the connected computer."
+msgstr "Dalam layar penuh, tombol Windows dan Alt+Tab dikirim ke komputer yang terhubung."
+
+#: lib.rs Home.kt
+msgid "If something isn't right"
+msgstr "Jika ada yang tidak berfungsi"
+
+#: lib.rs Home.kt
+msgid "The AURGA isn't found"
+msgstr "AURGA tidak ditemukan"
+
+#: lib.rs Home.kt
+msgid "Check that it has power and is on your network, then add it by its address. If it's new, or not on your Wi-Fi yet, choose \"Set up by Bluetooth\"."
+msgstr "Periksa apakah AURGA terhubung ke listrik dan berada di jaringan Anda, lalu tambahkan dengan alamatnya. Jika baru, atau belum berada di Wi-Fi Anda, pilih “Siapkan dengan Bluetooth”."
+
+#: lib.rs Home.kt
+msgid "Getting into the BIOS"
+msgstr "Untuk masuk ke BIOS"
+
+#: lib.rs Home.kt
+msgid "Restart the computer, then choose its key under \"Keep pressing\" in the menu."
+msgstr "Mulai ulang komputer, lalu pilih tombolnya di menu, di bawah “Tekan terus”."
+
+#: lib.rs Home.kt
+msgid "The pointer stops short of the edges"
+msgstr "Penunjuk tidak mencapai tepi"
+
+#: lib.rs Home.kt
+msgid "Turn on \"Cut off black bars\". If a film is playing, turn it off instead."
+msgstr "Aktifkan “Potong bilah hitam”. Jika film sedang diputar, matikan."
+
+#: lib.rs Home.kt
+msgid "The picture is slow or breaks up"
+msgstr "Gambar lambat atau rusak"
+
+#: lib.rs Home.kt
+msgid "Choose Automatic or a lower network bandwidth in the menu, or move the AURGA closer to the router."
+msgstr "Di menu, pilih otomatis atau bandwidth jaringan yang lebih rendah, atau dekatkan AURGA ke router Anda."
+
+#: lib.rs Home.kt
+msgid "Typed text is missing letters"
+msgstr "Teks yang diketik kehilangan huruf"
+
+#: lib.rs Home.kt
+msgid "The AURGA types text on the connected computer and only knows plain English characters."
+msgstr "AURGA mengetik teks di komputer yang terhubung dan hanya mengenal karakter Inggris biasa."
+
+#: lib.rs Home.kt
+msgid "About"
+msgstr "Tentang"
+
+#: lib.rs Home.kt
+msgid "OpenAurga {version}. An independent client for AURGA Viewer, not made or supported by AURGA. It works on your local network and doesn't use an AURGA account."
+msgstr "OpenAurga {version}. Klien independen untuk AURGA Viewer, tidak dibuat atau didukung oleh AURGA. Bekerja di jaringan lokal Anda, tanpa akun AURGA."
+
+#: lib.rs Home.kt
+msgid "Copyright © 2026 the OpenAurga contributors. This is free software under the GNU General Public License version 3, and comes with no warranty. You may share and change it under that licence if you credit OpenAurga."
+msgstr "Hak cipta © 2026 para kontributor OpenAurga. Ini perangkat lunak bebas di bawah GNU General Public License versi 3, tanpa jaminan apa pun. Anda boleh membagikan dan mengubahnya di bawah lisensi itu, asalkan mencantumkan OpenAurga."
+
+#: lib.rs
+msgid "The files that come with the program have the details."
+msgstr "Rinciannya ada di berkas yang disertakan bersama program."
+
+#: lib.rs
+msgid "Source code: {address}"
+msgstr "Kode sumber: {address}"
+
+#: lib.rs Ask.kt
+msgid "Passcode for {name}"
+msgstr "Kode sandi untuk {name}"
+
+#: lib.rs MainActivity.kt
+msgid "Connecting to {name}"
+msgstr "Menyambungkan ke {name}"
+
+#: lib.rs MainActivity.kt
+msgid "This usually takes a second."
+msgstr "Biasanya perlu satu detik."
+
+#: lib.rs Ask.kt MainActivity.kt SessionScreen.kt Update.kt
+msgid "Cancel"
+msgstr "Batal"
+
+#: lib.rs Ask.kt
+msgid "Your router's list of devices shows the AURGA's address."
+msgstr "Daftar perangkat di router Anda menampilkan alamat AURGA."
+
+#: lib.rs Ask.kt
+msgid "Type the address as four numbers, such as 192.168.1.20."
+msgstr "Masukkan alamat sebagai empat angka, misalnya 192.168.1.20."
+
+#: lib.rs Ask.kt
+msgid "That address is already in the list."
+msgstr "Alamat itu sudah ada di daftar."
+
+#: lib.rs Ask.kt
+msgid "The name is only used in this app."
+msgstr "Nama ini hanya dipakai di aplikasi ini."
+
+#: lib.rs Ask.kt
+msgid "The AURGA sends a Wake on LAN signal to a computer on its network. That computer must have Wake on LAN turned on."
+msgstr "AURGA mengirim sinyal Wake on LAN ke komputer di jaringannya. Wake on LAN harus aktif di komputer itu."
+
+#: lib.rs Ask.kt
+msgid "The computer set up in the AURGA's settings"
+msgstr "Komputer yang diatur di AURGA"
+
+#: lib.rs Ask.kt
+msgid "Another computer, by its MAC address"
+msgstr "Komputer lain, dengan alamat MAC"
+
+#: lib.rs Ask.kt
+msgid "Wake"
+msgstr "Bangunkan"
+
+#: lib.rs Ask.kt
+msgid "Installing firmware"
+msgstr "Memasang firmware"
+
+#: lib.rs Ask.kt
+msgid "Downloading it from aurga.com"
+msgstr "Mengunduh dari aurga.com"
+
+#: lib.rs Ask.kt
+msgid "Sending it to your AURGA"
+msgstr "Mengirim ke AURGA Anda"
+
+#: lib.rs Ask.kt
+msgid "Waiting for your AURGA to come back"
+msgstr "Menunggu AURGA Anda kembali"
+
+#: lib.rs Ask.kt
+msgid "Your AURGA is installing it"
+msgstr "AURGA Anda sedang memasang"
+
+#: lib.rs Ask.kt
+msgid "Keep the AURGA plugged in, and keep this app open."
+msgstr "Biarkan AURGA terhubung ke listrik dan aplikasi ini terbuka."
+
+#: lib.rs MainActivity.kt
+msgid "Firmware installed"
+msgstr "Firmware terpasang"
+
+#: lib.rs MainActivity.kt
+msgid "The firmware wasn't installed"
+msgstr "Firmware tidak terpasang"
+
+#: lib.rs MainActivity.kt
+msgid "Your AURGA is back and runs build {n}."
+msgstr "AURGA Anda sudah kembali, dengan build {n}."
+
+#: lib.rs MainActivity.kt
+msgid "It stopped before anything was sent: {reason}. Nothing was changed on your AURGA."
+msgstr "Berhenti sebelum ada yang dikirim: {reason}. Tidak ada yang berubah pada AURGA Anda."
+
+#: lib.rs MainActivity.kt
+msgid "It isn't certain what happened"
+msgstr "Tidak jelas apa yang terjadi"
+
+#: lib.rs Ask.kt
+msgid "Installed: build {build}"
+msgstr "Terpasang: build {build}"
+
+#: lib.rs Ask.kt
+msgid "The installed build isn't known."
+msgstr "Build yang terpasang tidak diketahui."
+
+#: lib.rs Ask.kt
+msgid "Asking aurga.com for the newest version"
+msgstr "Menanyakan versi terbaru kepada aurga.com"
+
+#: lib.rs
+msgid "Newer firmware is available: build {n}"
+msgstr "Ada firmware yang lebih baru: build {n}"
+
+#: lib.rs Ask.kt
+msgid "The newest is build {n}."
+msgstr "Yang terbaru adalah build {n}."
+
+#: lib.rs Ask.kt
+msgid "Your AURGA is up to date."
+msgstr "AURGA Anda sudah yang terbaru."
+
+#: lib.rs Ask.kt
+msgid "This can break your AURGA"
+msgstr "Ini dapat merusak AURGA Anda"
+
+#: lib.rs Ask.kt
+msgid "Passcode, if it has one"
+msgstr "Kode sandi, jika ada"
+
+#: lib.rs Ask.kt
+msgid "I understand that my AURGA could stop working for good"
+msgstr "Saya mengerti bahwa AURGA saya mungkin berhenti berfungsi selamanya"
+
+#: lib.rs Ask.kt
+msgid "Install"
+msgstr "Pasang"
+
+#: lib.rs Setup.kt
+msgid "Joining {name}, which can take half a minute"
+msgstr "Bergabung ke {name}, ini dapat memakan waktu setengah menit"
+
+#: lib.rs Home.kt
+msgid "Remove {name}?"
+msgstr "Hapus {name}?"
+
+#: lib.rs Home.kt
+msgid "Its name and passcode are forgotten. It appears again when a search finds it."
+msgstr "Nama dan kode sandinya dihapus. Akan muncul lagi saat pencarian menemukannya."
+
+#: lib.rs Home.kt
+msgid "Reset all settings?"
+msgstr "Reset semua pengaturan?"
+
+#: lib.rs Home.kt
+msgid "All settings of this app go back to how they started, including the places to search."
+msgstr "Semua pengaturan aplikasi ini kembali seperti semula, termasuk tempat mencari."
+
+#: lib.rs Home.kt
+msgid "Settings reset."
+msgstr "Pengaturan telah direset."
+
+#: lib.rs Update.kt
+msgid "OpenAurga {version} is available"
+msgstr "OpenAurga {version} tersedia"
+
+#: lib.rs
+msgid "It is downloaded from GitHub and installed, and then OpenAurga starts again. Your devices and settings stay."
+msgstr "Akan diunduh dari GitHub dan dipasang, lalu OpenAurga dimulai lagi. Perangkat dan pengaturan Anda tetap ada."
+
+#: lib.rs
+msgid "This copy can't update itself, so the page with the downloads opens in your browser."
+msgstr "Salinan ini tidak dapat memperbarui dirinya, jadi halaman unduhan terbuka di browser Anda."
+
+#: lib.rs Update.kt
+msgid "You have {version}."
+msgstr "Anda memakai versi {version}."
+
+#: lib.rs Update.kt
+msgid "What's new"
+msgstr "Yang baru"
+
+#: lib.rs Update.kt
+msgid "Skip this version"
+msgstr "Lewati versi ini"
+
+#: lib.rs
+msgid "Download"
+msgstr "Unduh"
+
+#: lib.rs Update.kt
+msgid "Later"
+msgstr "Nanti"
+
+#: lib.rs Update.kt
+msgid "Updating to {version}"
+msgstr "Memperbarui ke {version}"
+
+#: lib.rs Update.kt
+msgid "Downloading it from GitHub"
+msgstr "Mengunduh dari GitHub"
+
+#: lib.rs
+msgid "Installing it. OpenAurga then starts again."
+msgstr "Memasang. Setelah itu OpenAurga dimulai lagi."
+
+#: lib.rs Update.kt
+msgid "The update wasn't installed"
+msgstr "Pembaruan tidak terpasang"
+
+#: lib.rs Update.kt
+msgid "It stopped: {reason}"
+msgstr "Berhenti: {reason}"
+
+#: lib.rs Update.kt
+msgid "You still have version {version}. You can also download the new one yourself."
+msgstr "Anda masih memakai versi {version}. Anda juga dapat mengunduh yang baru sendiri."
+
+#: lib.rs Update.kt
+msgid "Open the download page"
+msgstr "Buka halaman unduhan"
+
+#: lib.rs Ask.kt Home.kt MenuPanel.kt Update.kt
+msgid "Close"
+msgstr "Tutup"
+
+#: menu.rs KeyBar.kt MenuPanel.kt
+msgid "Del"
+msgstr "Del"
+
+#: menu.rs KeyBar.kt MenuPanel.kt
+msgid "Esc"
+msgstr "Esc"
+
+#: menu.rs MenuPanel.kt
+msgid "Enter"
+msgstr "Enter"
+
+#: menu.rs MenuPanel.kt
+msgid "Ctrl+Alt+Esc"
+msgstr "Ctrl+Alt+Esc"
+
+#: menu.rs MenuPanel.kt
+msgid "Option (Mac)"
+msgstr "Option (Mac)"
+
+#: menu.rs MenuPanel.kt
+msgid "Cmd+R (Mac)"
+msgstr "Cmd+R (Mac)"
+
+#: menu.rs
+msgid "Absolute mouse (recommended)"
+msgstr "Mouse absolut (disarankan)"
+
+#: menu.rs
+msgid "Relative mouse (for games)"
+msgstr "Mouse relatif (untuk game)"
+
+#: menu.rs
+msgid "Off, only watch"
+msgstr "Mati, hanya menonton"
+
+#: menu.rs
+msgid "Ctrl+Alt+Del\tCtrl+Alt+End"
+msgstr "Ctrl+Alt+Del\tCtrl+Alt+End"
+
+#: menu.rs MenuPanel.kt
+msgid "Windows key"
+msgstr "Tombol Windows"
+
+#: menu.rs
+msgid "Automatic (HD or Streaming)"
+msgstr "Otomatis (HD atau Streaming)"
+
+#: menu.rs
+msgid "Full screen\tCtrl+Alt+Enter"
+msgstr "Layar penuh\tCtrl+Alt+Enter"
+
+#: menu.rs
+msgid "Sound"
+msgstr "Suara"
+
+#: menu.rs
+msgid "Input"
+msgstr "Masukan"
+
+#: menu.rs MenuPanel.kt
+msgid "Send keys"
+msgstr "Kirim tombol"
+
+#: menu.rs
+msgid "Stop pressing"
+msgstr "Berhenti menekan"
+
+#: menu.rs
+msgid "Keep pressing (for the BIOS)"
+msgstr "Tekan terus (untuk BIOS)"
+
+#: menu.rs KeyBar.kt
+msgid "Paste text"
+msgstr "Tempel teks"
+
+#: menu.rs
+msgid "Shape: {name}"
+msgstr "Rasio: {name}"
+
+#: menu.rs MenuPanel.kt
+msgid "Wake its computer"
+msgstr "Bangunkan komputernya"
+
+#: menu.rs
+msgid "Restart AURGA..."
+msgstr "Mulai ulang AURGA..."
+
+#: menu.rs MenuPanel.kt
+msgid "Network bandwidth"
+msgstr "Bandwidth jaringan"
+
+#: menu.rs
+msgid "Advanced"
+msgstr "Lanjutan"
+
+#: menu.rs MenuPanel.kt
+msgid "Disconnect"
+msgstr "Putuskan"
+
+#: update.rs Net.kt
+msgid "version {version} has no checksum for {file}."
+msgstr "versi {version} tidak memiliki checksum untuk {file}."
+
+#: update.rs
+msgid "this program's file wasn't found ({reason})."
+msgstr "berkas program ini tidak ditemukan ({reason})."
+
+#: update.rs
+msgid "this program's folder wasn't found."
+msgstr "folder program ini tidak ditemukan."
+
+#: update.rs
+msgid "the downloaded zip file couldn't be read."
+msgstr "berkas zip yang diunduh tidak dapat dibaca."
+
+#: update.rs
+msgid "the running program couldn't be replaced ({reason}). Close other windows of OpenAurga and try again."
+msgstr "program yang sedang berjalan tidak dapat diganti ({reason}). Tutup jendela OpenAurga lainnya lalu coba lagi."
+
+#: update.rs
+msgid "the new program is missing."
+msgstr "program baru tidak ada."
+
+#: update.rs
+msgid "the installer couldn't be saved ({reason})."
+msgstr "penginstal tidak dapat disimpan ({reason})."
+
+#: update.rs
+msgid "the installer couldn't be started ({reason})."
+msgstr "penginstal tidak dapat dimulai ({reason})."
+
+#: update.rs
+msgid "the installer failed ({reason})."
+msgstr "penginstal gagal ({reason})."
+
+#: update.rs
+msgid "the download holds no program."
+msgstr "unduhan tidak berisi program."
+
+#: update.rs
+msgid "the new program couldn't be saved ({reason})."
+msgstr "program baru tidak dapat disimpan ({reason})."
+
+#: Ask.kt
+msgid "OK"
+msgstr "OK"
+
+#: Ask.kt
+msgid "Name, such as AURGA-1A2B3C"
+msgstr "Nama, misalnya AURGA-1A2B3C"
+
+#: Ask.kt
+msgid "The hotspot has the same name as the AURGA. Android then asks whether this app may join it."
+msgstr "Hotspot bernama sama dengan AURGA. Android kemudian menanyakan apakah aplikasi ini boleh bergabung."
+
+#: Ask.kt
+msgid "Join the AURGA's hotspot"
+msgstr "Gabung ke hotspot AURGA"
+
+#: Ask.kt
+msgid "Search another network"
+msgstr "Cari di jaringan lain"
+
+#: Ask.kt
+msgid "Newer: build {n}"
+msgstr "Lebih baru: build {n}"
+
+#: Ask.kt
+msgid "New firmware"
+msgstr "Firmware baru"
+
+#: Ask.kt
+msgid "Stay close to the router, and don't leave this app until it is done."
+msgstr "Tetap di dekat router dan jangan tinggalkan aplikasi ini sampai selesai."
+
+#: Bluetooth.kt
+msgid "This device has no Bluetooth that fits the AURGA."
+msgstr "Perangkat ini tidak memiliki Bluetooth yang cocok untuk AURGA."
+
+#: Bluetooth.kt
+msgid "Allow OpenAurga to find nearby devices. If Android no longer asks, do it in the app's permissions."
+msgstr "Izinkan OpenAurga menemukan perangkat di sekitar. Jika Android tidak bertanya lagi, lakukan di izin aplikasi."
+
+#: Bluetooth.kt
+msgid "Allow OpenAurga to use the location. This version of Android demands it for any Bluetooth search. OpenAurga doesn't look at where you are."
+msgstr "Izinkan OpenAurga memakai lokasi. Versi Android ini memintanya untuk setiap pencarian Bluetooth. OpenAurga tidak melihat di mana Anda berada."
+
+#: Bluetooth.kt
+msgid "Turn on the location in Android's settings. This version of Android demands it for any Bluetooth search."
+msgstr "Aktifkan lokasi di pengaturan Android. Versi ini memintanya untuk setiap pencarian Bluetooth."
+
+#: Bluetooth.kt
+msgid "The Bluetooth search didn't start (error {code}). Turn Bluetooth off and on again."
+msgstr "Pencarian Bluetooth tidak dapat dimulai (kesalahan {code}). Matikan Bluetooth lalu nyalakan lagi."
+
+#: Bluetooth.kt
+msgid "The Bluetooth search didn't start."
+msgstr "Pencarian Bluetooth tidak dapat dimulai."
+
+#: Bluetooth.kt
+msgid "Bluetooth is turned off"
+msgstr "Bluetooth mati"
+
+#: Bluetooth.kt
+msgid "the AURGA refused it"
+msgstr "AURGA menolak"
+
+#: Home.kt
+msgid "On the AURGA's hotspot"
+msgstr "Berada di hotspot AURGA"
+
+#: Home.kt
+msgid "This app uses it while the rest of the device stays as it was."
+msgstr "Hanya aplikasi ini yang memakainya, bagian lain perangkat tetap seperti semula."
+
+#: Home.kt
+msgid "Leave"
+msgstr "Tinggalkan"
+
+#: Home.kt
+msgid "This device isn't on Wi-Fi"
+msgstr "Perangkat ini tidak berada di Wi-Fi"
+
+#: Home.kt
+msgid "OpenAurga works on your local network. Join the Wi-Fi that your AURGA is on."
+msgstr "OpenAurga bekerja di jaringan lokal Anda. Bergabunglah ke Wi-Fi tempat AURGA berada."
+
+#: Home.kt
+msgid "New AURGA, or not on this Wi-Fi"
+msgstr "AURGA baru, atau tidak di Wi-Fi ini"
+
+#: Home.kt
+msgid "Join its hotspot"
+msgstr "Gabung ke hotspot-nya"
+
+#: Home.kt
+msgid "More for {name}"
+msgstr "Lainnya untuk {name}"
+
+#: Home.kt
+msgid "Send touch and keyboard"
+msgstr "Kirim sentuhan dan keyboard"
+
+#: Home.kt MenuPanel.kt
+msgid "Touch"
+msgstr "Sentuhan"
+
+#: Home.kt MenuPanel.kt
+msgid "Relative mouse"
+msgstr "Mouse relatif"
+
+#: Home.kt MenuPanel.kt
+msgid "For games that turn the view with the mouse."
+msgstr "Untuk game yang memutar pandangan dengan mouse."
+
+#: Home.kt MenuPanel.kt
+msgid "Floating buttons"
+msgstr "Tombol mengambang"
+
+#: Home.kt
+msgid "In full screen, for the menu and the keyboard."
+msgstr "Untuk menu dan keyboard dalam layar penuh."
+
+#: Home.kt
+msgid "Decode video on the processor"
+msgstr "Dekode video dengan prosesor"
+
+#: Home.kt
+msgid "Use it if the picture is broken. It is slower."
+msgstr "Jika gambar rusak. Lebih lambat."
+
+#: Home.kt
+msgid "Remove {name}"
+msgstr "Hapus {name}"
+
+#: Home.kt
+msgid "Save it to send it with a problem report."
+msgstr "Simpan untuk dikirim bersama laporan masalah."
+
+#: Home.kt
+msgid "no answer"
+msgstr "tidak ada jawaban"
+
+#: Home.kt
+msgid "Tap"
+msgstr "Ketuk"
+
+#: Home.kt
+msgid "Click. Tap twice to double-click."
+msgstr "Mengeklik. Dua ketukan berarti klik ganda."
+
+#: Home.kt
+msgid "Tap with two fingers"
+msgstr "Ketuk dengan dua jari"
+
+#: Home.kt
+msgid "Right-click"
+msgstr "Klik kanan"
+
+#: Home.kt
+msgid "Move one finger"
+msgstr "Gerakkan satu jari"
+
+#: Home.kt
+msgid "Move the pointer"
+msgstr "Menggerakkan penunjuk"
+
+#: Home.kt
+msgid "Move two fingers"
+msgstr "Gerakkan dua jari"
+
+#: Home.kt
+msgid "Scroll"
+msgstr "Menggulir"
+
+#: Home.kt
+msgid "Hold, then move"
+msgstr "Tahan, lalu gerakkan"
+
+#: Home.kt
+msgid "Drag"
+msgstr "Menyeret"
+
+#: Home.kt
+msgid "Pinch"
+msgstr "Cubit"
+
+#: Home.kt
+msgid "Zoom the picture"
+msgstr "Memperbesar gambar"
+
+#: Home.kt
+msgid "Tap twice with two fingers"
+msgstr "Ketuk dua kali dengan dua jari"
+
+#: Home.kt
+msgid "Show or hide the keyboard"
+msgstr "Menampilkan atau menyembunyikan keyboard"
+
+#: Home.kt
+msgid "Tap with three fingers"
+msgstr "Ketuk dengan tiga jari"
+
+#: Home.kt
+msgid "Open the menu"
+msgstr "Membuka menu"
+
+#: Home.kt
+msgid "Typing"
+msgstr "Mengetik"
+
+#: Home.kt
+msgid "The keyboard covers something"
+msgstr "Keyboard menutupi sesuatu"
+
+#: Home.kt
+msgid "In direct and touchscreen mode, one finger moves the picture while the keyboard is open, and two fingers zoom it. A tap still goes to the computer."
+msgstr "Dalam mode langsung dan mode layar sentuh, satu jari menggeser gambar dan dua jari memperbesarnya selama keyboard terbuka. Ketukan tetap dikirim ke komputer."
+
+#: Home.kt MenuPanel.kt SessionScreen.kt
+msgid "Full screen"
+msgstr "Layar penuh"
+
+#: Home.kt
+msgid "Turn the device on its side"
+msgstr "Miringkan perangkat ke samping"
+
+#: Home.kt
+msgid "The picture fills the screen. Turn it back to leave full screen."
+msgstr "Gambar memenuhi layar. Memutarnya kembali akan keluar dari layar penuh."
+
+#: Home.kt
+msgid "Automatic rotation is off"
+msgstr "Putar otomatis mati"
+
+#: Home.kt
+msgid "Use the full screen button above the picture, or the one in the menu."
+msgstr "Gunakan tombol layar penuh di atas gambar, atau yang ada di menu."
+
+#: Home.kt
+msgid "Mouse, pen and keyboard"
+msgstr "Mouse, pena, dan keyboard"
+
+#: Home.kt
+msgid "Connected to this device"
+msgstr "Terhubung ke perangkat ini"
+
+#: Home.kt
+msgid "They work as on a computer. Ctrl + right-click opens the menu."
+msgstr "Bekerja seperti di komputer. Ctrl + klik kanan membuka menu."
+
+#: Home.kt
+msgid "Three fingers take a screenshot"
+msgstr "Tiga jari mengambil tangkapan layar"
+
+#: Home.kt
+msgid "Some phones use three fingers for that. Turn it off in the phone's settings, or use the menu button."
+msgstr "Beberapa ponsel mengambil tangkapan layar dengan tiga jari. Matikan itu di pengaturan ponsel, atau gunakan tombol menu."
+
+#: Home.kt
+msgid "Touchscreen mode does nothing"
+msgstr "Mode layar sentuh tidak berpengaruh"
+
+#: Home.kt
+msgid "Some computers need the AURGA set to USB 2.0, which you change in \"AURGA settings\"."
+msgstr "Beberapa komputer memerlukan AURGA yang diatur ke USB 2.0. Anda dapat mengubahnya di “Pengaturan AURGA”."
+
+#: Home.kt
+msgid "Licences"
+msgstr "Lisensi"
+
+#: Home.kt
+msgid "Source code"
+msgstr "Kode sumber"
+
+#: Home.kt
+msgid "Credit"
+msgstr "Penghargaan"
+
+#: Home.kt
+msgid "Libraries in this app"
+msgstr "Pustaka dalam aplikasi ini"
+
+#: Home.kt
+msgid "The text is missing from this app."
+msgstr "Teks itu tidak ada di aplikasi ini."
+
+#: KeyBar.kt
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: KeyBar.kt
+msgid "Shift"
+msgstr "Shift"
+
+#: KeyBar.kt
+msgid "Alt"
+msgstr "Alt"
+
+#: KeyBar.kt
+msgid "{name} for the next key"
+msgstr "{name}, untuk tombol berikutnya"
+
+#: KeyBar.kt
+msgid "Win"
+msgstr "Win"
+
+#: KeyBar.kt
+msgid "Tab"
+msgstr "Tab"
+
+#: KeyBar.kt
+msgid "Home"
+msgstr "Home"
+
+#: KeyBar.kt
+msgid "End"
+msgstr "End"
+
+#: KeyBar.kt
+msgid "PgUp"
+msgstr "PgUp"
+
+#: KeyBar.kt
+msgid "PgDn"
+msgstr "PgDn"
+
+#: KeyBar.kt
+msgid "Ins"
+msgstr "Ins"
+
+#: KeyBar.kt
+msgid "PrtSc"
+msgstr "PrtSc"
+
+#: KeyBar.kt
+msgid "Pause"
+msgstr "Pause"
+
+#: KeyBar.kt
+msgid "ScrLk"
+msgstr "ScrLk"
+
+#: KeyBar.kt
+msgid "Caps"
+msgstr "Caps"
+
+#: KeyBar.kt
+msgid "NumLk"
+msgstr "NumLk"
+
+#: KeyBar.kt SessionScreen.kt
+msgid "Menu"
+msgstr "Menu"
+
+#: KeyBar.kt
+msgid "Hide the keyboard"
+msgstr "Sembunyikan keyboard"
+
+#: KeyBar.kt MenuPanel.kt SessionScreen.kt
+msgid "Keyboard"
+msgstr "Keyboard"
+
+#: MainActivity.kt
+msgid "This device isn't on Wi-Fi. The AURGA has to be on the same network."
+msgstr "Perangkat ini tidak berada di Wi-Fi. AURGA harus berada di jaringan yang sama."
+
+#: MainActivity.kt
+msgid "Couldn't connect to {name}"
+msgstr "Tidak dapat tersambung ke {name}"
+
+#: MainActivity.kt
+msgid "The connection ended."
+msgstr "Koneksi berakhir."
+
+#: MainActivity.kt
+msgid "No browser found"
+msgstr "Browser tidak ditemukan"
+
+#: MainActivity.kt
+msgid "Couldn't open the settings"
+msgstr "Pengaturan tidak dapat dibuka"
+
+#: MainActivity.kt
+msgid "Open them from Android's own settings."
+msgstr "Buka di pengaturan Android sendiri."
+
+#: MainActivity.kt
+msgid "Couldn't save the log"
+msgstr "Log tidak dapat disimpan"
+
+#: MainActivity.kt
+msgid "This device has no app that saves files."
+msgstr "Perangkat ini tidak memiliki aplikasi untuk menyimpan berkas."
+
+#: MainActivity.kt
+msgid "Log saved"
+msgstr "Log tersimpan"
+
+#: MainActivity.kt
+msgid "It holds no passcodes, typed text or pictures."
+msgstr "Tidak berisi kode sandi, teks yang diketik, atau gambar."
+
+#: MenuPanel.kt
+msgid "Close the menu"
+msgstr "Tutup menu"
+
+#: MenuPanel.kt
+msgid "Leave full screen"
+msgstr "Keluar dari layar penuh"
+
+#: MenuPanel.kt
+msgid "Sound on"
+msgstr "Suara aktif"
+
+#: MenuPanel.kt
+msgid "Sound off"
+msgstr "Suara mati"
+
+#: MenuPanel.kt
+msgid "Only watch"
+msgstr "Hanya menonton"
+
+#: MenuPanel.kt
+msgid "Sends no input. One finger moves the zoomed picture."
+msgstr "Tidak ada yang dikirim. Satu jari menggeser gambar yang diperbesar."
+
+#: MenuPanel.kt
+msgid "Paste text from this device"
+msgstr "Tempel teks dari perangkat ini"
+
+#: MenuPanel.kt
+msgid "Presses the key over and over until you touch the picture. Restart the computer first, to get into its BIOS or boot menu."
+msgstr "Menekan tombol berulang-ulang sampai Anda menyentuh gambar. Mulai ulang komputer terlebih dahulu untuk masuk ke BIOS atau menu boot-nya."
+
+#: MenuPanel.kt
+msgid "Keep pressing"
+msgstr "Tekan terus"
+
+#: MenuPanel.kt
+msgid "Turn it off while watching a full-screen film."
+msgstr "Matikan untuk film layar penuh."
+
+#: MenuPanel.kt
+msgid "In full screen. A tap with three fingers always opens this menu."
+msgstr "Terlihat dalam layar penuh. Ketukan dengan tiga jari selalu membuka menu ini."
+
+#: MenuPanel.kt
+msgid "Back to normal size"
+msgstr "Kembali ke ukuran normal"
+
+#: MenuPanel.kt
+msgid "Automatic"
+msgstr "Otomatis"
+
+#: MenuPanel.kt
+msgid "HD, and Streaming while HD drops frames."
+msgstr "HD, dan Streaming selama ada frame yang hilang."
+
+#: MenuPanel.kt SessionScreen.kt
+msgid "Trackpad"
+msgstr "Trackpad"
+
+#: MenuPanel.kt
+msgid "Move the pointer from anywhere. Tap to click."
+msgstr "Gerakkan penunjuk dari mana saja. Ketuk untuk mengeklik."
+
+#: MenuPanel.kt
+msgid "Direct"
+msgstr "Langsung"
+
+#: MenuPanel.kt
+msgid "The pointer goes where you touch."
+msgstr "Penunjuk menuju tempat yang Anda sentuh."
+
+#: MenuPanel.kt
+msgid "Touchscreen for Windows"
+msgstr "Layar sentuh untuk Windows"
+
+#: MenuPanel.kt
+msgid "For touch gestures. The AURGA may need to be set to USB 2.0."
+msgstr "Untuk gerakan sentuh. Mungkin memerlukan AURGA yang diatur ke USB 2.0."
+
+#: MenuPanel.kt
+msgid "Touchscreen for Linux and Android"
+msgstr "Layar sentuh untuk Linux dan Android"
+
+#: MenuPanel.kt
+msgid "One finger at a time."
+msgstr "Satu jari setiap kali."
+
+#: MenuPanel.kt
+msgid "Ctrl+Alt+Del"
+msgstr "Ctrl+Alt+Del"
+
+#: MenuPanel.kt
+msgid "Ctrl+Shift+Esc"
+msgstr "Ctrl+Shift+Esc"
+
+#: MenuPanel.kt
+msgid "Pointer speed"
+msgstr "Kecepatan penunjuk"
+
+#: Net.kt
+msgid "no internet connection"
+msgstr "tidak ada koneksi internet"
+
+#: Net.kt
+msgid "the file is too large"
+msgstr "berkas terlalu besar"
+
+#: SessionScreen.kt
+msgid "Picture of the connected computer"
+msgstr "Gambar komputer yang terhubung"
+
+#: SessionScreen.kt
+msgid "Left button"
+msgstr "Tombol kiri"
+
+#: SessionScreen.kt
+msgid "Right button"
+msgstr "Tombol kanan"
+
+#: SessionScreen.kt
+msgid "Move the picture with one finger. A tap still goes to the computer."
+msgstr "Geser gambar dengan satu jari. Ketukan tetap dikirim ke komputer."
+
+#: SessionScreen.kt
+msgid "Pressing {key} over and over. Touch the picture to stop."
+msgstr "Menekan {key} terus-menerus. Sentuh gambar untuk berhenti."
+
+#: SessionScreen.kt
+msgid "{width} x {height}   {fps} fps   network {delay} ms"
+msgstr "{width} x {height}   {fps} fps   jaringan {delay} ms"
+
+#: SessionScreen.kt
+msgid "Input is off. Choose a kind of touch in the menu first."
+msgstr "Masukan mati. Pilih jenis sentuhan di menu terlebih dahulu."
+
+#: SessionScreen.kt
+msgid "The AURGA can only type plain English characters."
+msgstr "AURGA hanya dapat mengetik karakter Inggris biasa."
+
+#: SessionScreen.kt
+msgid "Pasted."
+msgstr "Ditempel."
+
+#: SessionScreen.kt
+msgid "Sound is on"
+msgstr "Suara aktif"
+
+#: SessionScreen.kt
+msgid "Sound is off"
+msgstr "Suara mati"
+
+#: SessionScreen.kt
+msgid "Touches on the picture go to the computer as they are.\nWhile the keyboard is open, they move the picture.\nTap with 3 fingers for the menu."
+msgstr "Sentuhan pada gambar dikirim apa adanya ke komputer.\nSelama keyboard terbuka, sentuhan menggeser gambar.\nKetuk dengan tiga jari untuk menu."
+
+#: SessionScreen.kt
+msgid "Tap to click, with 2 fingers to right-click\nMove 2 fingers to scroll, pinch to zoom\nHold, then move to drag\nTap twice with 2 fingers for the keyboard\nTap with 3 fingers for the menu"
+msgstr "Ketuk untuk klik, dengan dua jari untuk klik kanan\nDua jari menggulir, cubit untuk memperbesar\nTahan lalu gerakkan untuk menyeret\nKetuk dua kali dengan dua jari untuk keyboard\nKetuk dengan tiga jari untuk menu"
+
+#: Setup.kt
+msgid "App permissions"
+msgstr "Izin aplikasi"
+
+#: Setup.kt
+msgid "Bluetooth settings"
+msgstr "Pengaturan Bluetooth"
+
+#: Setup.kt
+msgid "Location settings"
+msgstr "Pengaturan lokasi"
+
+#: Setup.kt
+msgid "Nothing was changed."
+msgstr "Tidak ada yang diubah."
+
+#: Setup.kt
+msgid "None"
+msgstr "Tidak ada"
+
+#: Setup.kt
+msgid "Set"
+msgstr "Sudah diatur"
+
+#: Setup.kt
+msgid "None, so anyone can join"
+msgstr "Tidak ada, siapa pun dapat bergabung"
+
+#: Setup.kt
+msgid "Hotspot password"
+msgstr "Kata sandi hotspot"
+
+#: Setup.kt
+msgid "Join it with this device"
+msgstr "Gabung dengan perangkat ini"
+
+#: Setup.kt
+msgid "Of the computer that \"Wake a computer\" starts, such as 00:11:22:33:44:55. Leave it empty for none."
+msgstr "Alamat komputer yang dinyalakan oleh “Bangunkan komputer”, misalnya 00:11:22:33:44:55. Kosongkan jika tidak ada."
+
+#: Setup.kt
+msgid "The usual one"
+msgstr "Yang biasa"
+
+#: Setup.kt
+msgid "\"Touchscreen for Windows\" needs USB 2.0."
+msgstr "“Layar sentuh untuk Windows” memerlukan USB 2.0."
+
+#: Setup.kt
+msgid "Use 1.1"
+msgstr "Pakai 1.1"
+
+#: Setup.kt
+msgid "Use 2.0"
+msgstr "Pakai 2.0"
+
+#: Setup.kt
+msgid "Replace"
+msgstr "Ganti"
+
+#: Setup.kt
+msgid "Set up"
+msgstr "Siapkan"
+
+#: Setup.kt
+msgid "Paste the configuration, which begins with [Interface]."
+msgstr "Tempelkan konfigurasi yang diawali dengan [Interface]."
+
+#: Setup.kt
+msgid "That isn't a configuration"
+msgstr "Itu bukan konfigurasi"
+
+#: Setup.kt
+msgid "It needs a part that begins with [Interface] and one that begins with [Peer]."
+msgstr "Harus ada bagian yang diawali [Interface] dan bagian yang diawali [Peer]."
+
+#: Setup.kt
+msgid "On"
+msgstr "Aktif"
+
+#: Setup.kt
+msgid "Off"
+msgstr "Mati"
+
+#: Setup.kt
+msgid "Has the AURGA join a WireGuard network of your own."
+msgstr "Membuat AURGA bergabung ke jaringan WireGuard Anda sendiri."
+
+#: Setup.kt
+msgid "Check"
+msgstr "Periksa"
+
+#: Setup.kt
+msgid "Saved"
+msgstr "Tersimpan"
+
+#: Setup.kt
+msgid "{title} appears in the list again in about a minute."
+msgstr "{title} akan muncul lagi di daftar dalam sekitar satu menit."
+
+#: Setup.kt
+msgid "Joined the AURGA's hotspot."
+msgstr "Terhubung ke hotspot AURGA."
+
+#: Setup.kt
+msgid "Couldn't join the hotspot"
+msgstr "Tidak dapat bergabung ke hotspot"
+
+#: Setup.kt
+msgid "Check that the AURGA has power and is near. The hotspot is off if \"Turn off while on Wi-Fi\" is on in its settings."
+msgstr "Periksa apakah AURGA terhubung ke listrik dan berada di dekat Anda. Hotspot-nya mati jika “Mati saat terhubung ke Wi-Fi” aktif di pengaturannya."
+
+#: Update.kt
+msgid "It is downloaded from GitHub, and then Android asks whether to install it. The app closes for that, so open it again afterwards. Your devices and settings stay."
+msgstr "Akan diunduh dari GitHub, lalu Android menanyakan apakah akan memasangnya. Aplikasi ditutup untuk itu, jadi buka lagi sesudahnya. Perangkat dan pengaturan Anda tetap ada."
+
+#: Update.kt
+msgid "Allow OpenAurga to install updates"
+msgstr "Izinkan OpenAurga memasang pembaruan"
+
+#: Update.kt
+msgid "Android only lets an app install updates if you allow it. Turn on the switch on the next page, then come back."
+msgstr "Android hanya membolehkan aplikasi memasang pembaruan jika Anda mengizinkannya. Aktifkan sakelar di halaman berikutnya lalu kembali."
+
+#: Update.kt
+msgid "Open settings"
+msgstr "Buka pengaturan"
+
+#: Update.kt
+msgid "Android's page for that couldn't be opened"
+msgstr "Halaman Android untuk ini tidak dapat dibuka"
+
+#: Update.kt
+msgid "Waiting for Android to install it"
+msgstr "Menunggu Android memasangnya"
+
+#: Update.kt
+msgid "the download didn't work"
+msgstr "unduhan tidak berhasil"
+
+#: Update.kt
+msgid "Android didn't ask"
+msgstr "Android tidak bertanya"
+
+#: Update.kt
+msgid "there isn't enough free space"
+msgstr "ruang kosong tidak cukup"
+
+#: Update.kt
+msgid "Android says that it doesn't fit the installed app"
+msgstr "Android menyatakan ini tidak cocok dengan aplikasi yang terpasang"
+
+#: Update.kt
+msgid "this device doesn't allow it"
+msgstr "perangkat ini tidak mengizinkannya"
+
+#: Update.kt
+msgid "Android couldn't install it"
+msgstr "Android tidak dapat memasangnya"

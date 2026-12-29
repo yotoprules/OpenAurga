@@ -5,6 +5,7 @@
 - **OpenAurga updates itself.** When it starts and finds a newer version, it asks whether to update, then downloads it, installs it and starts again. On Android, the system asks once more before it installs anything. You can put it off, skip a version, or turn the check off in the settings
 - **Automatic**, a new choice under **Network bandwidth**, uses HD and switches to Streaming while a complex scene makes the AURGA drop frames
 - The picture no longer jumps in size when the bandwidth changes
+- **19 languages.** The programs and the installer now also come in Arabic, Chinese (simplified and traditional), Dutch, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Turkish, Ukrainian and Vietnamese. They follow your system's language, or the one you choose under **Language** in the settings. Claude made the translations and no native speaker has checked them yet, so corrections are welcome
 
 **Download** `OpenAurga-setup.exe` or `OpenAurga-portable.zip` for Windows, `OpenAurga-x86_64.AppImage` for Linux, or `OpenAurga.apk` for Android. Version 0.6.1 and older can't update themselves yet, so install this one by hand.
 

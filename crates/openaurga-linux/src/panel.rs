@@ -2,12 +2,12 @@
 
 use crate::log::log;
 use crate::{text_of, window_size};
-use egui::{pos2, vec2, CursorIcon, Event, Key, Modifiers, MouseWheelUnit, OutputCommand, PointerButton, Rect, Ui, ViewportId};
+use egui::{pos2, vec2, CursorIcon, Event, FontData, Key, Modifiers, MouseWheelUnit, OutputCommand, PointerButton, Rect, Ui, ViewportId};
 use egui_glow::glow;
 use openaurga_ui::look;
 use sdl3_sys::everything::*;
 use std::ffi::CString;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 pub struct Panel {
@@ -25,7 +25,7 @@ pub struct Panel {
 impl Panel {
     pub fn new(window: *mut SDL_Window, gl: Arc<glow::Context>) -> Result<Self, String> {
         let context = egui::Context::default();
-        look::install(&context, system_fonts());
+        look::install(&context, Some(FONTS));
         let painter = egui_glow::Painter::new(gl, "", None, false).map_err(|e| e.to_string())?;
         Ok(Self {
             window,
@@ -190,21 +190,67 @@ pub fn clipboard() -> Option<String> {
     }
 }
 
-/// The desktop's usual font, regular and semibold. The interface brings a font of its own otherwise.
-fn system_fonts() -> Option<(Vec<u8>, Vec<u8>)> {
-    let find = |weight: &str| {
-        let out = std::process::Command::new("fc-match")
-            .args(["-f", "%{variable}\n%{index}\n%{file}", &format!("sans-serif:weight={weight}")])
-            .output()
-            .ok()?;
-        let text = String::from_utf8(out.stdout).ok()?;
-        let mut lines = text.splitn(3, '\n');
-        // Fonts that hold several weights in one file would only show their first one.
-        let single = lines.next()? != "True" && lines.next()? == "0";
-        let file = lines.next()?.to_string();
-        (single && [".ttf", ".otf"].iter().any(|e| file.to_lowercase().ends_with(e))).then_some(file)
+/// The languages the user has chosen, best first.
+pub fn locales() -> Vec<String> {
+    let set = |name: &str| std::env::var(name).ok().filter(|v| !v.is_empty());
+    let one = set("LC_ALL").or_else(|| set("LC_MESSAGES")).or_else(|| set("LANG")).unwrap_or_default();
+    // The list doesn't count for programs that are told to use no language at all.
+    let list = set("LANGUAGE").filter(|_| !one.is_empty() && !one.starts_with("C.") && one != "C" && one != "POSIX");
+    list.iter().flat_map(|l| l.split(':')).map(String::from).chain([one.clone()]).filter(|l| !l.is_empty()).collect()
+}
+
+const FONTS: look::SystemFonts = look::SystemFonts { usual: usual_fonts, find: font_for };
+
+/// The font that the desktop uses for this, and its name.
+fn font(pattern: &str, bold: bool) -> Option<(String, FontData)> {
+    static READ: Mutex<Vec<(String, FontData)>> = Mutex::new(Vec::new());
+    let weight = if bold { 180 } else { 80 };
+    let out = std::process::Command::new("fc-match")
+        .args(["-f", "%{index}\n%{file}", &format!("sans-serif:weight={weight}{pattern}")])
+        .output()
+        .ok()?;
+    let text = String::from_utf8(out.stdout).ok()?;
+    let (index, file) = text.split_once('\n')?;
+    // The upper half names a ready-made variation of the font, such as its bold one.
+    let index = index.parse::<u32>().ok()? & 0xffff;
+    if ![".ttf", ".otf", ".ttc", ".otc"].iter().any(|e| file.to_lowercase().ends_with(e)) {
+        return None;
+    }
+    let name = format!("{file} {index} {weight}");
+    let mut read = READ.lock().unwrap();
+    if let Some((_, data)) = read.iter().find(|(n, _)| *n == name) {
+        return Some((name, data.clone()));
+    }
+    let same_file = read.iter().find(|(n, _)| n.starts_with(&format!("{file} "))).map(|(_, d)| d.font.clone());
+    let blob = match same_file {
+        Some(b) => b,
+        None => Arc::new(std::fs::read(file).ok()?),
     };
-    let (regular, bold) = (find("80")?, find("180")?);
-    log!("interface: fonts {regular} and {bold}");
-    Some((std::fs::read(regular).ok()?, std::fs::read(bold).ok()?))
+    let mut data = FontData::from_blob(blob, index);
+    // Fonts that hold several weights in one would otherwise show their first one.
+    if data.variation_axes().iter().any(|a| a.tag == egui::epaint::text::Tag::new(b"wght")) {
+        data.tweak.coords.push(b"wght", if bold { 600.0 } else { 400.0 });
+    }
+    log!("interface: font {name}");
+    read.push((name.clone(), data.clone()));
+    Some((name, data))
+}
+
+/// The desktop's usual font, regular and semibold. The interface brings a font of its own otherwise.
+fn usual_fonts() -> Option<(FontData, FontData)> {
+    // Latin letters, because the fonts for Chinese and Japanese bring wide ones of their own.
+    Some((font(":lang=en", false)?.1, font(":lang=en", true)?.1))
+}
+
+fn font_for(c: char, bold: bool) -> Option<(String, FontData)> {
+    let language = match openaurga_text::current().code {
+        "zh-Hans" => "zh-cn",
+        "zh-Hant" => "zh-tw",
+        "en" | "ar" => "",
+        other => other,
+    };
+    let character = c as u32;
+    // Without a wish for a language, so that the character counts.
+    let any = || font(&format!(":charset={character:x}"), bold);
+    if !language.is_empty() && ('\u{2e80}'..'\u{ac00}').contains(&c) { font(&format!(":lang={language}:charset={character:x}"), bold).or_else(any) } else { any() }
 }

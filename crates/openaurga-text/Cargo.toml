@@ -1,0 +1,9 @@
+[package]
+name = "openaurga-text"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Shows the texts of OpenAurga in the user's language"
+
+[dependencies]

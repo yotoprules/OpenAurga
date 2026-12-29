@@ -1,5 +1,6 @@
 //! The window: the interface, the picture, keyboard, mouse and full screen.
 
+use openaurga_text::{t, tf};
 use crate::audio::{self, AudioMsg};
 use crate::log::{self, log};
 use crate::panel::{self, Panel};
@@ -218,6 +219,9 @@ pub fn run() -> Result<(), String> {
         let mut screens = Screens::new(settings, VERSION);
         // Wayland desktops never show parts of two pictures.
         screens.can_tear = !wayland;
+        screens.locales = panel::locales();
+        screens.use_language();
+        log!("language: {} of {:?}", openaurga_text::current().code, screens.locales);
         screens.can_update = update::appimage().is_some();
         let mut app = App {
             window,
@@ -592,7 +596,7 @@ impl App {
         let ip = self.screens.settings.devices.get(device).and_then(|d| d.ip.parse::<IpAddr>().ok());
         let poster = self.poster.clone();
         let work = move || {
-            let ip = ip.ok_or(firmware::Failure::Before(Problem::Other("this AURGA's address isn't valid".into())))?;
+            let ip = ip.ok_or(firmware::Failure::Before(Problem::Other(t("this AURGA's address isn't valid").into())))?;
             firmware::update(ip, &passcode, &net::fetch_large, &mut |step| {
                 poster.post(|app| {
                     app.screens.firmware_step(step);
@@ -650,14 +654,14 @@ impl App {
     /// Asks the AURGA to wake a computer, and tells the user where they are looking.
     fn wake(&self, d: SavedDevice, mac: Option<[u8; 6]>) {
         let work = move || {
-            let ip: IpAddr = d.ip.parse().map_err(|_| "its address isn't known".to_string())?;
+            let ip: IpAddr = d.ip.parse().map_err(|_| t("its address isn't known").to_string())?;
             wake_computer(ip, &d.id, mac).map_err(|e| e.to_string())
         };
         self.in_background(work, |app, result: Result<(), String>| {
             log!("wake on LAN: {result:?}");
             let text = match result {
-                Ok(()) => "Asked your AURGA to wake the computer.".into(),
-                Err(e) => format!("Couldn't send the wake request: {e}."),
+                Ok(()) => t("Asked your AURGA to wake the computer.").into(),
+                Err(e) => tf!("Couldn't send the wake request: {reason}.", reason = e),
             };
             if app.connected {
                 app.say(&text);
@@ -729,9 +733,9 @@ impl App {
         let Some(d) = self.screens.settings.devices.get(device).cloned() else { return };
         let version = self.screens.device_info(device).and_then(|i| i.reply.major_version());
         if version.is_some_and(|v| v < 2) {
-            return self.screens.failed("This AURGA's firmware is too old for this program. Update it with the official app.");
+            return self.screens.failed(t("This AURGA's firmware is too old for this program. Update it with the official app."));
         }
-        let Ok(ip) = d.ip.parse() else { return self.screens.failed("This AURGA's address isn't valid.") };
+        let Ok(ip) = d.ip.parse() else { return self.screens.failed(t("This AURGA's address isn't valid.")) };
         self.end_session();
         let settings = &self.screens.settings;
         self.options = Options { sound: settings.sound, input: settings.input, quality: d.quality };
@@ -760,7 +764,7 @@ impl App {
                 self.status.seconds = 0;
                 self.status.shown_before = self.status.shown;
             }
-            Err(e) => self.screens.failed(&format!("Could not open a network connection: {e}")),
+            Err(e) => self.screens.failed(&tf!("Could not open a network connection: {reason}", reason = e)),
         }
     }
 
@@ -797,7 +801,7 @@ impl App {
             State::Connected => {
                 self.screens.connected();
                 self.show_video(true);
-                self.say("Ctrl + right-click opens the menu");
+                self.say(t("Ctrl + right-click opens the menu"));
                 // The interface isn't drawn from here on, so keep what it had to pass on.
                 self.save();
                 if self.screens.settings.start_full {
@@ -807,7 +811,7 @@ impl App {
             State::PasscodeNeeded { wrong } => {
                 self.disconnect();
                 match before {
-                    true => self.screens.failed("This AURGA's passcode has changed."),
+                    true => self.screens.failed(t("This AURGA's passcode has changed.")),
                     false => self.screens.passcode_needed(wrong),
                 }
             }
@@ -916,7 +920,7 @@ impl App {
             let (w, h) = self.sent;
             let name = self.saved_device().title().to_string();
             let network = s.network_us as f64 / 1000.0;
-            self.set_title(&format!("{name}   {w} x {h}, {fps} fps, network {network:.0} ms   (Ctrl + right-click for the menu)"));
+            self.set_title(&tf!("{name}   {w} x {h}, {fps} fps, network {ms} ms   (Ctrl + right-click for the menu)", name, w, h, fps, ms = network.round()));
         }
     }
 
@@ -932,17 +936,17 @@ impl App {
         let text = if !self.connected {
             return None;
         } else if self.state == State::Reconnecting {
-            "Connection lost. Reconnecting..."
+            t("Connection lost. Reconnecting...")
         } else if let Some(p) = &self.pressing {
-            return Some(format!("Pressing {} over and over. Press any key to stop.", p.name));
+            return Some(tf!("Pressing {key} over and over. Press any key to stop.", key = t(p.name)));
         } else if !self.signal {
-            "No picture from the connected computer"
+            t("No picture from the connected computer")
         } else if self.measuring {
-            "Measuring. Please don't touch the mouse."
+            t("Measuring. Please don't touch the mouse.")
         } else if let Some((note, _)) = &self.note {
             note
         } else if self.relative && self.options.input && !self.captured {
-            "Click the picture to use the mouse in it"
+            t("Click the picture to use the mouse in it")
         } else {
             return None;
         };
@@ -967,7 +971,7 @@ impl App {
             return;
         }
         if on {
-            self.say("Ctrl+Alt+Enter leaves full screen. Ctrl + right-click opens the menu.");
+            self.say(t("Ctrl+Alt+Enter leaves full screen. Ctrl + right-click opens the menu."));
         } else {
             self.note = None;
         }
@@ -1135,7 +1139,7 @@ impl App {
     fn measure_done(&mut self, text: String) {
         log!("delay: {}", text.replace('\n', " "));
         if std::mem::take(&mut self.measuring) {
-            self.ask(Question { heading: "Measure delay", text, yes: None });
+            self.ask(Question { heading: t("Measure delay"), text, yes: None });
         }
     }
 
@@ -1180,15 +1184,15 @@ impl App {
     }
 
     fn paste(&mut self) {
-        let Some(text) = panel::clipboard() else { return self.say("There's no text on the clipboard.") };
+        let Some(text) = panel::clipboard() else { return self.say(t("There's no text on the clipboard.")) };
         self.stop_pressing();
         self.release_keys();
         let left_out = self.client.as_ref().map_or(0, |c| c.paste(&text));
         log!("pasted text, {left_out} characters left out");
         match left_out {
             0 => {}
-            1 => self.say("The AURGA can't type 1 of the characters."),
-            n => self.say(&format!("The AURGA can't type {n} of the characters.")),
+            1 => self.say(t("The AURGA can't type 1 of the characters.")),
+            n => self.say(&tf!("The AURGA can't type {n} of the characters.", n)),
         }
     }
 
@@ -1223,7 +1227,7 @@ impl App {
     fn hold_pointer(&mut self) {
         if !unsafe { SDL_SetWindowRelativeMouseMode(self.window, true) } {
             log!("relative mouse mode doesn't work: {}", sdl_error());
-            return self.say("This desktop doesn't support the relative mouse mode.");
+            return self.say(t("This desktop doesn't support the relative mouse mode."));
         }
         self.rest = (0.0, 0.0);
         self.captured = true;
@@ -1315,7 +1319,7 @@ impl App {
                 if self.relative {
                     self.hold_pointer();
                     if self.captured {
-                        self.say("Ctrl + right-click frees the mouse");
+                        self.say(t("Ctrl + right-click frees the mouse"));
                     }
                 }
             }
@@ -1342,9 +1346,9 @@ impl App {
             Choice::Measure => self.measure(),
             Choice::Wake => self.wake(self.saved_device(), None),
             Choice::Restart => self.ask(Question {
-                heading: "Restart AURGA",
-                text: "Restart your AURGA? The picture stops for a while, then comes back by itself.".into(),
-                yes: Some(("Restart", |app| {
+                heading: t("Restart AURGA"),
+                text: t("Restart your AURGA? The picture stops for a while, then comes back by itself.").into(),
+                yes: Some((t("Restart"), |app| {
                     log!("restarting the AURGA");
                     if let Some(c) = &app.client {
                         c.restart_device();

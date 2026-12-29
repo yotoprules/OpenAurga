@@ -34,7 +34,8 @@
         android:enableOnBackInvokedCallback="false"
         android:icon="@mipmap/ic_launcher"
         android:label="OpenAurga"
-        android:supportsRtl="false"
+        android:localeConfig="@xml/locales"
+        android:supportsRtl="true"
         android:theme="@style/Light">
         <activity
             android:name=".MainActivity"

@@ -48,6 +48,25 @@ class MainActivity : Activity() {
     /** Follows how the device is held after the full screen button has turned the picture. */
     private lateinit var tilt: OrientationEventListener
 
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        Words.use(Store.language(base), locales(base))
+        // The direction of the pages and the shapes of Chinese characters depend on it.
+        applyOverrideConfiguration(Configuration().apply { setLocale(java.util.Locale.forLanguageTag(Words.code)) })
+    }
+
+    /** The user's languages, as the system has them. */
+    private fun locales(c: Context) = c.resources.configuration.locales.let { l -> List(l.size()) { l[it].toLanguageTag() } }
+
+    /** Changes to the language that fits the settings, which takes a new window. */
+    fun useLanguage() {
+        val before = Words.code
+        Words.use(store.language, locales(applicationContext))
+        if (Words.code == before) return redraw()
+        first = home?.page ?: Home.Page.DEVICES
+        recreate()
+    }
+
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         Log.open(this)
@@ -61,7 +80,8 @@ class MainActivity : Activity() {
         }
         if (Build.VERSION.SDK_INT >= 30) window.setDecorFitsSystemWindows(false)
         useLook()
-        showHome(Home.Page.DEVICES)
+        showHome(first)
+        first = Home.Page.DEVICES
     }
 
     /** Takes the colours that fit the settings. Views made before keep theirs. */
@@ -136,9 +156,9 @@ class MainActivity : Activity() {
         val a = Attempt(device, passcode, remember, session, SoundPlayer(session))
         attempt = a
         waiting = AlertDialog.Builder(this)
-            .setTitle("Connecting to ${device.title}")
-            .setMessage(if (local) "This usually takes a second." else "This device isn't on Wi-Fi. The AURGA has to be on the same network.")
-            .setNegativeButton("Cancel") { _, _ -> giveUp(a) }
+            .setTitle(t("Connecting to {name}", "name" to device.title))
+            .setMessage(if (local) t("This usually takes a second.") else t("This device isn't on Wi-Fi. The AURGA has to be on the same network."))
+            .setNegativeButton(t("Cancel")) { _, _ -> giveUp(a) }
             .setOnCancelListener { giveUp(a) }
             .create().apply {
                 // A touch beside it must not throw away a login that is under way.
@@ -174,11 +194,11 @@ class MainActivity : Activity() {
                     a.device.passcode = null
                     store.save()
                 }
-                Ask(this, look).passcode(a.device.title, wrong, "Connect") { text, remember -> connect(a.device, text, remember) }
+                Ask(this, look).passcode(a.device.title, wrong, t("Connect")) { text, remember -> connect(a.device, text, remember) }
             }
             "failed" -> {
                 end()
-                Ask(this, look).message("Couldn't connect to ${a.device.title}", line.getOrElse(1) { "The connection ended." })
+                Ask(this, look).message(t("Couldn't connect to {name}", "name" to a.device.title), line.getOrElse(1) { t("The connection ended.") })
             }
         }
     }
@@ -261,9 +281,9 @@ class MainActivity : Activity() {
                 if (isDestroyed) return@post
                 dialog.dismiss()
                 when (word) {
-                    "done" -> Ask(this, look).message("Firmware installed", "Your AURGA is back and runs build $text.")
-                    "before" -> Ask(this, look).message("The firmware wasn't installed", "It stopped before anything was sent: $text. Nothing was changed on your AURGA.")
-                    else -> Ask(this, look).message("It isn't certain what happened", text)
+                    "done" -> Ask(this, look).message(t("Firmware installed"), t("Your AURGA is back and runs build {n}.", "n" to text))
+                    "before" -> Ask(this, look).message(t("The firmware wasn't installed"), t("It stopped before anything was sent: {reason}. Nothing was changed on your AURGA.", "reason" to text))
+                    else -> Ask(this, look).message(t("It isn't certain what happened"), text)
                 }
             }
         }
@@ -308,7 +328,8 @@ class MainActivity : Activity() {
     override fun onConfigurationChanged(c: Configuration) {
         super.onConfigurationChanged(c)
         val s = screen
-        if (s != null) s.turned(c) else redraw()
+        // While connected, the words stay as they are until the next start.
+        if (s != null) s.turned(c) else useLanguage()
     }
 
     /** Shows or hides the bars of the system. */
@@ -349,11 +370,11 @@ class MainActivity : Activity() {
 
     fun browse(address: String) {
         runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address))) }
-            .onFailure { Ask(this, look).message("No browser found", address) }
+            .onFailure { Ask(this, look).message(t("No browser found"), address) }
     }
 
     fun systemSettings(page: String) {
-        runCatching { startActivity(Intent(page)) }.onFailure { Ask(this, look).message("Couldn't open the settings", "Open them from Android's own settings.") }
+        runCatching { startActivity(Intent(page)) }.onFailure { Ask(this, look).message(t("Couldn't open the settings"), t("Open them from Android's own settings.")) }
     }
 
     fun appSettings() {
@@ -364,7 +385,7 @@ class MainActivity : Activity() {
         val i = Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("text/plain")
             .putExtra(Intent.EXTRA_TITLE, "openaurga-log.txt")
         runCatching { startActivityForResult(i, SAVE_LOG) }
-            .onFailure { Ask(this, look).message("Couldn't save the log", "This device has no app that saves files.") }
+            .onFailure { Ask(this, look).message(t("Couldn't save the log"), t("This device has no app that saves files.")) }
     }
 
     @Deprecated("Newer ways need a library")
@@ -372,10 +393,12 @@ class MainActivity : Activity() {
         val to = data?.data
         if (request != SAVE_LOG || result != RESULT_OK || to == null) return
         val saved = runCatching { contentResolver.openOutputStream(to)!!.use { it.write(Log.read()) } }
-        Ask(this, look).message(if (saved.isSuccess) "Log saved" else "Couldn't save the log", saved.exceptionOrNull()?.message ?: "It holds no passcodes, typed text or pictures.")
+        Ask(this, look).message(if (saved.isSuccess) t("Log saved") else t("Couldn't save the log"), saved.exceptionOrNull()?.message ?: t("It holds no passcodes, typed text or pictures."))
     }
 
     private companion object {
+        /** The page to begin with. */
+        var first = Home.Page.DEVICES
         const val SAVE_LOG = 1
         const val PERMISSIONS = 2
     }

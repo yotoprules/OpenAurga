@@ -5,6 +5,7 @@
 
 use crate::log::log;
 use crate::net;
+use openaurga_text::{t, tf};
 use openaurga_ui::update::{download, Going, Step};
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -48,13 +49,13 @@ fn installed_in(folder: &Path) -> bool {
 
 /// Returns the program to start, or nothing if the user cancelled it.
 pub fn install(version: &str, going: &Going, step: &mut dyn FnMut(Step)) -> Result<Option<PathBuf>, String> {
-    let exe = std::env::current_exe().map_err(|e| format!("this program's file wasn't found ({e})."))?;
-    let folder = exe.parent().ok_or("this program's folder wasn't found.")?;
+    let exe = std::env::current_exe().map_err(|e| tf!("this program's file wasn't found ({reason}).", reason = e))?;
+    let folder = exe.parent().ok_or(t("this program's folder wasn't found."))?;
     let installed = installed_in(folder);
     log!("this copy is {}", if installed { "installed" } else { "portable" });
     let file = if installed { "OpenAurga-setup.exe" } else { "OpenAurga-portable.zip" };
     let data = download(version, file, &net::fetch_update, &mut |n| step(Step::Downloading(n)))?;
-    let files = if installed { Vec::new() } else { unzip(&data).ok_or("the downloaded zip file couldn't be read.")? };
+    let files = if installed { Vec::new() } else { unzip(&data).ok_or(t("the downloaded zip file couldn't be read."))? };
     if !going.install() {
         return Ok(None);
     }
@@ -62,9 +63,9 @@ pub fn install(version: &str, going: &Going, step: &mut dyn FnMut(Step)) -> Resu
     let old = aside(&exe);
     let _ = std::fs::remove_file(&old);
     std::fs::rename(&exe, &old)
-        .map_err(|e| format!("the running program couldn't be replaced ({e}). Close other windows of OpenAurga and try again."))?;
+        .map_err(|e| tf!("the running program couldn't be replaced ({reason}). Close other windows of OpenAurga and try again.", reason = e))?;
     let done = if installed { run_setup(&data) } else { unpack(&files, &exe) };
-    if let Err(e) = done.and_then(|()| if exe.exists() { Ok(()) } else { Err("the new program is missing.".into()) }) {
+    if let Err(e) = done.and_then(|()| if exe.exists() { Ok(()) } else { Err(t("the new program is missing.").into()) }) {
         let _ = std::fs::remove_file(&exe);
         if let Err(e) = std::fs::rename(&old, &exe) {
             log!("could not put the old version back: {e}");
@@ -81,11 +82,11 @@ fn run_setup(data: &[u8]) -> Result<(), String> {
     let setup = folder.join("OpenAurga-setup.exe");
     let saved = std::fs::create_dir(&folder).and_then(|()| std::fs::write(&setup, data));
     let result = match saved {
-        Err(e) => Err(format!("the installer couldn't be saved ({e}).")),
+        Err(e) => Err(tf!("the installer couldn't be saved ({reason}).", reason = e)),
         Ok(()) => match Command::new(&setup).arg("/S").status() {
-            Err(e) => Err(format!("the installer couldn't be started ({e}).")),
+            Err(e) => Err(tf!("the installer couldn't be started ({reason}).", reason = e)),
             Ok(s) if s.success() => Ok(()),
-            Ok(s) => Err(format!("the installer failed ({s}).")),
+            Ok(s) => Err(tf!("the installer failed ({reason}).", reason = s)),
         },
     };
     let _ = std::fs::remove_dir_all(&folder);
@@ -94,8 +95,8 @@ fn run_setup(data: &[u8]) -> Result<(), String> {
 
 /// Writes the new program, and replaces those of the other files that the user has kept beside it.
 fn unpack(files: &[(String, Vec<u8>)], exe: &Path) -> Result<(), String> {
-    let program = files.iter().find(|f| f.0 == "openaurga.exe").ok_or("the download holds no program.")?;
-    std::fs::write(exe, &program.1).map_err(|e| format!("the new program couldn't be saved ({e})."))?;
+    let program = files.iter().find(|f| f.0 == "openaurga.exe").ok_or(t("the download holds no program."))?;
+    std::fs::write(exe, &program.1).map_err(|e| tf!("the new program couldn't be saved ({reason}).", reason = e))?;
     for (name, data) in files {
         let to = exe.with_file_name(name);
         if ["LICENSE", "NOTICE.md", "THIRD-PARTY-LICENSES.txt"].contains(&name.as_str()) && to.exists() {
@@ -141,5 +142,5 @@ pub fn start(exe: PathBuf) -> Result<(), String> {
     Command::new(exe)
         .spawn()
         .map(drop)
-        .map_err(|e| format!("it is installed but couldn't be started ({e}). Close OpenAurga and start it again."))
+        .map_err(|e| tf!("it is installed but couldn't be started ({reason}). Close OpenAurga and start it again.", reason = e))
 }

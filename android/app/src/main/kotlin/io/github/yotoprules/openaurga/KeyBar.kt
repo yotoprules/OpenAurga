@@ -29,14 +29,14 @@ class KeyBar(private val look: Look, private val keys: Keys, close: () -> Unit, 
         gravity = Gravity.CENTER_VERTICAL
         val row = look.row()
         row.setPadding(look.dp(6), 0, look.dp(6), 0)
-        for ((name, bit) in listOf("Ctrl" to Hid.CTRL, "Shift" to Hid.SHIFT, "Alt" to Hid.ALT)) {
+        for ((name, bit) in listOf(t("Ctrl") to Hid.CTRL, t("Shift") to Hid.SHIFT, t("Alt") to Hid.ALT)) {
             val v = key(name)
-            v.contentDescription = "$name for the next key"
+            v.contentDescription = t("{name} for the next key", "name" to name)
             v.setOnClickListener { hold(bit) }
             holders[bit] = v
             row.addView(v)
         }
-        val win = key("Win")
+        val win = key(t("Win"))
         win.setOnClickListener {
             it.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
             if (held and Hid.WIN != 0) hold(Hid.WIN) else tap(0, Hid.WIN)
@@ -48,10 +48,10 @@ class KeyBar(private val look: Look, private val keys: Keys, close: () -> Unit, 
         holders[Hid.WIN] = win
         row.addView(win)
         val plain = listOf(
-            "Esc" to Hid.ESC, "Tab" to Hid.TAB, "←" to 0x50, "↑" to 0x52, "↓" to 0x51, "→" to 0x4f, "Del" to Hid.DELETE,
-            "Home" to 0x4a, "End" to 0x4d, "PgUp" to 0x4b, "PgDn" to 0x4e,
+            t("Esc") to Hid.ESC, t("Tab") to Hid.TAB, "←" to 0x50, "↑" to 0x52, "↓" to 0x51, "→" to 0x4f, t("Del") to Hid.DELETE,
+            t("Home") to 0x4a, t("End") to 0x4d, t("PgUp") to 0x4b, t("PgDn") to 0x4e,
         ) + (0..11).map { "F${it + 1}" to Hid.F1 + it } +
-            listOf("Ins" to 0x49, "PrtSc" to 0x46, "Pause" to 0x48, "ScrLk" to 0x47, "Caps" to 0x39, "NumLk" to 0x53, "Menu" to 0x65)
+            listOf(t("Ins") to 0x49, t("PrtSc") to 0x46, t("Pause") to 0x48, t("ScrLk") to 0x47, t("Caps") to 0x39, t("NumLk") to 0x53, t("Menu") to 0x65)
         for ((name, code) in plain) row.addView(key(name).also { repeating(it, code) })
         val scroll = HorizontalScrollView(context).apply {
             isHorizontalScrollBarEnabled = false
@@ -59,9 +59,9 @@ class KeyBar(private val look: Look, private val keys: Keys, close: () -> Unit, 
             setFadingEdgeLength(look.dp(24))
             addView(row)
         }
-        addView(look.icon(R.drawable.ic_paste, "Paste text", tap = paste), LayoutParams(look.dp(44), look.dp(48)))
+        addView(look.icon(R.drawable.ic_paste, t("Paste text"), tap = paste), LayoutParams(look.dp(44), look.dp(48)))
         addView(scroll, LayoutParams(0, WRAP_CONTENT, 1f))
-        addView(look.icon(R.drawable.ic_keyboard_hide, "Hide the keyboard", tap = close), LayoutParams(look.dp(48), look.dp(48)))
+        addView(look.icon(R.drawable.ic_keyboard_hide, t("Hide the keyboard"), tap = close), LayoutParams(look.dp(48), look.dp(48)))
     }
 
     private fun key(name: String) = look.text(name, 14f, bold = true).apply {
@@ -146,8 +146,8 @@ class FloatingButton(look: Look, keyboard: () -> Unit, menu: () -> Unit) : Linea
         val round = look.shape(0xcc20202a.toInt(), 26, 0x66ffffff)
         background = round
         for (v in listOf(
-            look.icon(R.drawable.ic_menu, "Menu", Color.WHITE) { wake(); menu() },
-            look.icon(R.drawable.ic_keyboard, "Keyboard", Color.WHITE) { wake(); keyboard() },
+            look.icon(R.drawable.ic_menu, t("Menu"), Color.WHITE) { wake(); menu() },
+            look.icon(R.drawable.ic_keyboard, t("Keyboard"), Color.WHITE) { wake(); keyboard() },
         )) addView(v, LayoutParams(look.dp(48), look.dp(48)))
         alpha = FAINT
         wake()

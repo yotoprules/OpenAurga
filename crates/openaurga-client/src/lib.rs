@@ -11,6 +11,7 @@ pub mod measure;
 pub mod scancode;
 mod session;
 
+use openaurga_text::t;
 use openaurga_proto::packet::Packet;
 use openaurga_proto::session::{paste, Command};
 pub use openaurga_proto::wake::parse_mac;
@@ -206,7 +207,7 @@ pub fn wake_computer(ip: IpAddr, id: &str, mac: Option<[u8; 6]>) -> io::Result<(
         let mut nonce = [0u8; 16];
         getrandom::getrandom(&mut nonce).map_err(|e| io::Error::other(e.to_string()))?;
         let wire = wake_on_lan(id, mac, nonce)
-            .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "the AURGA's id isn't known"))?;
+            .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, t("the AURGA's id isn't known")))?;
         link.send(&wire, (ip, SESSION_PORT).into());
         thread::sleep(std::time::Duration::from_millis(100));
     }

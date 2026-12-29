@@ -1,5 +1,6 @@
 //! Bluetooth through what Windows brings for it since version 10.
 
+use openaurga_text::{mark, t, tf};
 use super::{End, Found};
 use openaurga_client::manage::{is_command_characteristic, Advert, Pieces, BLUETOOTH_COMPANY};
 use std::collections::HashMap;
@@ -17,7 +18,7 @@ use windows::Win32::System::WinRT::{RoInitialize, RO_INIT_MULTITHREADED};
 use windows_future::{AsyncStatus, IAsyncOperation};
 
 const STEP: Duration = Duration::from_secs(10);
-const OLD: &str = "This version of Windows doesn't offer Bluetooth to programs.";
+const OLD: &str = mark("This version of Windows doesn't offer Bluetooth to programs.");
 
 /// Lets this thread use these parts of Windows. Harmless if it was done before.
 fn begin() {
@@ -32,7 +33,7 @@ fn wait<T: RuntimeType + 'static>(op: WinResult<IAsyncOperation<T>>, time: Durat
     while op.Status().map_err(text)? == AsyncStatus::Started {
         if Instant::now() > end {
             let _ = op.Cancel();
-            return Err("it took too long".into());
+            return Err(t("it took too long").into());
         }
         std::thread::sleep(Duration::from_millis(5));
     }
@@ -77,14 +78,14 @@ pub fn search(end: &End, report: &mut dyn FnMut(Vec<Found>)) -> Result<(), Strin
     begin();
     let adapter = BluetoothAdapter::GetDefaultAsync();
     if adapter.is_err() {
-        return Err(OLD.into());
+        return Err(t(OLD).into());
     }
-    let adapter = wait(adapter, STEP).map_err(|_| "This computer has no Bluetooth adapter.")?;
+    let adapter = wait(adapter, STEP).map_err(|_| t("This computer has no Bluetooth adapter."))?;
     if adapter.IsLowEnergySupported() == Ok(false) {
-        return Err("This computer's Bluetooth adapter is too old for the AURGA. It needs Bluetooth 4 or newer.".into());
+        return Err(t("This computer's Bluetooth adapter is too old for the AURGA. It needs Bluetooth 4 or newer.").into());
     }
     if wait(adapter.GetRadioAsync(), STEP).is_ok_and(|r| r.State().is_ok_and(|s| s != RadioState::On)) {
-        return Err("Bluetooth is turned off on this computer.".into());
+        return Err(t("Bluetooth is turned off.").into());
     }
     let heard = Arc::new(Mutex::new(Heard::default()));
     let started = || -> WinResult<_> {
@@ -97,11 +98,11 @@ pub fn search(end: &End, report: &mut dyn FnMut(Vec<Found>)) -> Result<(), Strin
         watcher.Start()?;
         Ok((watcher, token))
     };
-    let (watcher, token) = started().map_err(|e| format!("The Bluetooth search didn't start: {}", e.message()))?;
+    let (watcher, token) = started().map_err(|e| tf!("The Bluetooth search didn't start: {reason}.", reason = e.message().trim_end_matches('.')))?;
     let mut over = Ok(());
     while !end.within(Duration::from_millis(500)) {
         if watcher.Status() == Ok(BluetoothLEAdvertisementWatcherStatus::Aborted) {
-            over = Err("The Bluetooth search stopped. Check that Bluetooth is turned on.".into());
+            over = Err(t("The Bluetooth search stopped. Check that Bluetooth is turned on.").into());
             break;
         }
         let heard = heard.lock().unwrap();
@@ -125,9 +126,9 @@ pub struct Connection {
 impl Connection {
     pub fn open(address: &str) -> Result<Self, String> {
         begin();
-        let failed = |e: String| format!("the Bluetooth connection failed ({})", e.trim_end_matches('.'));
+        let failed = |e: String| tf!("the Bluetooth connection failed: {reason}", reason = e.trim_end_matches('.'));
         let (number, kind) = address.split_once('/').unwrap_or((address, ""));
-        let number = u64::from_str_radix(number, 16).map_err(|_| "the device's address isn't valid")?;
+        let number = u64::from_str_radix(number, 16).map_err(|_| t("the device's address isn't valid"))?;
         let device = match kind.parse() {
             Ok(k) => BluetoothLEDevice::FromBluetoothAddressWithBluetoothAddressTypeAsync(number, BluetoothAddressType(k)),
             Err(_) => BluetoothLEDevice::FromBluetoothAddressAsync(number),
@@ -141,7 +142,7 @@ impl Connection {
         for _ in 0..3 {
             match c.find() {
                 Ok(true) => break,
-                Ok(false) => return Err("the device doesn't offer its settings over Bluetooth".into()),
+                Ok(false) => return Err(t("the device doesn't offer its settings over Bluetooth").into()),
                 Err(e) => problem = e,
             }
             std::thread::sleep(Duration::from_millis(500));
@@ -165,8 +166,8 @@ impl Connection {
         let text = |e: windows::core::Error| e.message().to_string();
         let status = |s: WinResult<GattCommunicationStatus>| match s {
             Ok(GattCommunicationStatus::Success) => Ok(()),
-            Ok(GattCommunicationStatus::Unreachable) => Err("it can't be reached".to_string()),
-            Ok(s) => Err(format!("error {}", s.0)),
+            Ok(GattCommunicationStatus::Unreachable) => Err(t("it can't be reached").to_string()),
+            Ok(s) => Err(tf!("error {n}", n = s.0)),
             Err(e) => Err(text(e)),
         };
         let fresh = BluetoothCacheMode::Uncached;
@@ -194,8 +195,8 @@ impl Connection {
 
 impl Pieces for Connection {
     fn write(&mut self, piece: &[u8]) -> Result<(), String> {
-        let lost = |e: String| format!("the Bluetooth connection was lost ({})", e.trim_end_matches('.'));
-        let c = self.characteristic.as_ref().ok_or("the Bluetooth connection was lost")?;
+        let lost = |e: String| tf!("the Bluetooth connection was lost ({reason})", reason = e.trim_end_matches('.'));
+        let c = self.characteristic.as_ref().ok_or(t("the Bluetooth connection was lost"))?;
         let buffer = || -> WinResult<IBuffer> {
             let w = DataWriter::new()?;
             w.WriteBytes(piece)?;
@@ -204,7 +205,7 @@ impl Pieces for Connection {
         let buffer = buffer().map_err(|e| e.message().to_string())?;
         match wait(c.WriteValueWithOptionAsync(&buffer, GattWriteOption::WriteWithResponse), STEP).map_err(lost)? {
             GattCommunicationStatus::Success => Ok(()),
-            s => Err(lost(format!("error {}", s.0))),
+            s => Err(lost(tf!("error {n}", n = s.0))),
         }
     }
 
@@ -212,7 +213,7 @@ impl Pieces for Connection {
         match self.heard.recv_timeout(wait) {
             Ok(p) => Ok(Some(p)),
             Err(RecvTimeoutError::Timeout) => Ok(None),
-            Err(RecvTimeoutError::Disconnected) => Err("the Bluetooth connection was lost".into()),
+            Err(RecvTimeoutError::Disconnected) => Err(t("the Bluetooth connection was lost").into()),
         }
     }
 }

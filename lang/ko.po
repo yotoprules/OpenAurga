@@ -1,0 +1,2908 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: lib.rs app.rs ui.rs
+msgid "its address isn't known"
+msgstr "주소를 알 수 없습니다"
+
+#: lib.rs app.rs ui.rs
+msgid "this AURGA's address isn't valid"
+msgstr "이 AURGA의 주소가 올바르지 않습니다"
+
+#: lib.rs device.rs
+msgid "The port needs to be a number up to 65535."
+msgstr "포트는 65535 이하의 숫자여야 합니다."
+
+#: manage.rs linux.rs windows.rs Bluetooth.kt
+msgid "the Bluetooth connection was lost"
+msgstr "블루투스 연결이 끊어졌습니다"
+
+#: manage.rs
+msgid "AURGA's website didn't answer"
+msgstr "AURGA 웹사이트가 응답하지 않았습니다"
+
+#: manage.rs lib.rs
+msgid "the passcode wasn't accepted"
+msgstr "암호가 받아들여지지 않았습니다"
+
+#: linux.rs
+msgid "This computer's Bluetooth service isn't running."
+msgstr "이 컴퓨터의 블루투스 서비스가 실행되고 있지 않습니다."
+
+#: linux.rs windows.rs
+msgid "This computer has no Bluetooth adapter."
+msgstr "이 컴퓨터에는 블루투스 어댑터가 없습니다."
+
+#: linux.rs windows.rs Bluetooth.kt
+msgid "Bluetooth is turned off."
+msgstr "블루투스가 꺼져 있습니다."
+
+#: linux.rs windows.rs
+msgid "The Bluetooth search didn't start: {reason}."
+msgstr "블루투스 검색을 시작하지 못했습니다: {reason}."
+
+#: linux.rs windows.rs Bluetooth.kt Management.kt
+msgid "the Bluetooth connection failed: {reason}"
+msgstr "블루투스 연결에 실패했습니다: {reason}"
+
+#: linux.rs windows.rs Bluetooth.kt
+msgid "the device doesn't offer its settings over Bluetooth"
+msgstr "기기가 블루투스로 설정을 제공하지 않습니다"
+
+#: linux.rs
+msgid "the device doesn't send answers over Bluetooth ({reason})"
+msgstr "기기가 블루투스로 응답을 보내지 않습니다({reason})"
+
+#: linux.rs windows.rs
+msgid "the Bluetooth connection was lost ({reason})"
+msgstr "블루투스 연결이 끊어졌습니다({reason})"
+
+#: none.rs
+msgid "Bluetooth isn't supported on this system."
+msgstr "이 시스템에서는 블루투스가 지원되지 않습니다."
+
+#: windows.rs
+msgid "This version of Windows doesn't offer Bluetooth to programs."
+msgstr "이 버전의 Windows는 프로그램에 블루투스를 제공하지 않습니다."
+
+#: windows.rs Bluetooth.kt
+msgid "it took too long"
+msgstr "시간이 너무 오래 걸렸습니다"
+
+#: windows.rs
+msgid "This computer's Bluetooth adapter is too old for the AURGA. It needs Bluetooth 4 or newer."
+msgstr "이 컴퓨터의 블루투스 어댑터는 AURGA에 비해 너무 오래되었습니다. 블루투스 4 이상이 필요합니다."
+
+#: windows.rs
+msgid "The Bluetooth search stopped. Check that Bluetooth is turned on."
+msgstr "블루투스 검색이 중지되었습니다. 블루투스가 켜져 있는지 확인하세요."
+
+#: windows.rs
+msgid "the device's address isn't valid"
+msgstr "기기의 주소가 올바르지 않습니다"
+
+#: windows.rs
+msgid "it can't be reached"
+msgstr "연결할 수 없습니다"
+
+#: windows.rs net.rs
+msgid "error {n}"
+msgstr "오류 {n}"
+
+#: firmware.rs
+msgid "The AURGA is back but doesn't accept its passcode any more. Connect to see whether it was reset."
+msgstr "AURGA가 다시 켜졌지만 암호를 더 이상 받아들이지 않습니다. 연결해서 초기화되었는지 확인하세요."
+
+#: firmware.rs
+msgid "The AURGA is back, but still has build {b}. The update didn't take."
+msgstr "AURGA가 다시 켜졌지만 여전히 빌드 {b}입니다. 업데이트가 적용되지 않았습니다."
+
+#: firmware.rs
+msgid "The AURGA hasn't come back yet. Leave it plugged in for ten more minutes, then search again. Its address may also have changed."
+msgstr "AURGA가 아직 다시 켜지지 않았습니다. 10분 더 전원에 연결해 둔 다음 다시 검색하세요. 주소가 바뀌었을 수도 있습니다."
+
+#: firmware.rs
+msgid "the AURGA sent an unexpected answer"
+msgstr "AURGA가 예상하지 못한 응답을 보냈습니다"
+
+#: firmware.rs net.rs update.rs
+msgid "{who} sent something unexpected."
+msgstr "{who}에서 예상하지 못한 내용을 보냈습니다."
+
+#: firmware.rs net.rs
+msgid "AURGA's website"
+msgstr "AURGA 웹사이트"
+
+#: firmware.rs
+msgid "AURGA's website gave no checksum for the firmware"
+msgstr "AURGA 웹사이트가 펌웨어의 체크섬을 제공하지 않았습니다"
+
+#: firmware.rs
+msgid "this AURGA already has the newest firmware"
+msgstr "이 AURGA는 이미 최신 펌웨어입니다"
+
+#: firmware.rs update.rs Net.kt
+msgid "the download was damaged. Try again."
+msgstr "다운로드한 파일이 손상되었습니다. 다시 시도하세요."
+
+#: firmware.rs
+msgid "the AURGA didn't get ready for the firmware ({reason}). Restart it before you try again"
+msgstr "AURGA가 펌웨어를 받을 준비를 하지 못했습니다({reason}). 다시 시작한 후 다시 시도하세요"
+
+#: firmware.rs
+msgid "The connection broke while the firmware was being sent ({reason}). Leave the AURGA plugged in for ten minutes before you do anything else, then search for it again."
+msgstr "펌웨어를 보내는 중에 연결이 끊어졌습니다({reason}). 다른 작업을 하지 말고 AURGA를 10분 동안 전원에 연결해 둔 다음 다시 검색하세요."
+
+#: lib.rs
+msgid "the AURGA's id isn't known"
+msgstr "AURGA의 ID를 알 수 없습니다"
+
+#: manage.rs
+msgid "the AURGA didn't answer over the network ({reason})"
+msgstr "AURGA가 네트워크로 응답하지 않았습니다({reason})"
+
+#: manage.rs
+msgid "the AURGA didn't answer in time"
+msgstr "AURGA가 제시간에 응답하지 않았습니다"
+
+#: manage.rs
+msgid "the settings were changed from somewhere else meanwhile. Open them again"
+msgstr "그사이 다른 곳에서 설정이 변경되었습니다. 다시 여세요"
+
+#: manage.rs
+msgid "the AURGA didn't take the new passcode. The old one still counts"
+msgstr "AURGA가 새 암호를 적용하지 않았습니다. 이전 암호가 계속 유효합니다"
+
+#: measure.rs
+msgid "The middle of the screen is moving."
+msgstr "화면 가운데가 움직이고 있습니다."
+
+#: measure.rs
+msgid "I couldn't see the pointer move."
+msgstr "포인터가 움직이는 것을 확인하지 못했습니다."
+
+#: measure.rs
+msgid "{p}\nShow something still, such as an empty desktop, and try again."
+msgstr "{p}\n빈 바탕 화면처럼 움직이지 않는 것을 표시한 후 다시 시도하세요."
+
+#: measure.rs
+msgid "A mouse movement took {ms} ms to show up ({least} to {most} ms, {n} tries).\nThis is the whole round trip, apart from the time your own screen needs."
+msgstr "마우스 움직임이 표시되기까지 {ms}ms가 걸렸습니다({least}~{most}ms, {n}회).\n전체 왕복 시간이며, 사용자의 화면 자체에 필요한 시간은 제외됩니다."
+
+#: measure.rs
+msgid "The measurement was interrupted."
+msgstr "측정이 중단되었습니다."
+
+#: session.rs
+msgid "The system did not provide random numbers."
+msgstr "시스템이 난수를 제공하지 않았습니다."
+
+#: session.rs
+msgid "The AURGA did not answer. Check that it is on and on this network."
+msgstr "AURGA가 응답하지 않았습니다. 켜져 있고 이 네트워크에 있는지 확인하세요."
+
+#: session.rs
+msgid "This AURGA only accepts its owner's AURGA account, which isn't supported."
+msgstr "이 AURGA는 소유자의 AURGA 계정만 받아들이며, 이는 지원되지 않습니다."
+
+#: session.rs
+msgid "The AURGA refused the login (status {n})."
+msgstr "AURGA가 로그인을 거부했습니다(상태 {n})."
+
+#: app.rs ui.rs Home.kt SessionScreen.kt
+msgid "Asked your AURGA to wake the computer."
+msgstr "AURGA에 컴퓨터를 깨우도록 요청했습니다."
+
+#: app.rs ui.rs Home.kt SessionScreen.kt
+msgid "Couldn't send the wake request: {reason}."
+msgstr "깨우기 요청을 보내지 못했습니다: {reason}."
+
+#: app.rs ui.rs
+msgid "This AURGA's firmware is too old for this program. Update it with the official app."
+msgstr "이 AURGA의 펌웨어는 이 프로그램에 비해 너무 오래되었습니다. 공식 앱으로 업데이트하세요."
+
+#: app.rs device.rs ui.rs
+msgid "This AURGA's address isn't valid."
+msgstr "이 AURGA의 주소가 올바르지 않습니다."
+
+#: app.rs ui.rs
+msgid "Could not open a network connection: {reason}"
+msgstr "네트워크 연결을 열지 못했습니다: {reason}"
+
+#: app.rs ui.rs
+msgid "Ctrl + right-click opens the menu"
+msgstr "Ctrl + 마우스 오른쪽 클릭으로 메뉴를 엽니다"
+
+#: app.rs ui.rs
+msgid "This AURGA's passcode has changed."
+msgstr "이 AURGA의 암호가 변경되었습니다."
+
+#: app.rs ui.rs
+msgid "{name}   {w} x {h}, {fps} fps, network {ms} ms   (Ctrl + right-click for the menu)"
+msgstr "{name}   {w} x {h}, {fps} fps, 네트워크 {ms}ms   (메뉴는 Ctrl + 마우스 오른쪽 클릭)"
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "Connection lost. Reconnecting..."
+msgstr "연결이 끊어졌습니다. 다시 연결하는 중..."
+
+#: app.rs ui.rs
+msgid "Pressing {key} over and over. Press any key to stop."
+msgstr "{key} 키를 반복해서 누르고 있습니다. 아무 키나 누르면 멈춥니다."
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "No picture from the connected computer"
+msgstr "연결된 컴퓨터의 화면이 없습니다"
+
+#: app.rs ui.rs
+msgid "Measuring. Please don't touch the mouse."
+msgstr "측정 중입니다. 마우스를 건드리지 마세요."
+
+#: app.rs ui.rs
+msgid "Click the picture to use the mouse in it"
+msgstr "화면을 클릭하면 그 안에서 마우스를 사용할 수 있습니다"
+
+#: app.rs ui.rs
+msgid "Ctrl+Alt+Enter leaves full screen. Ctrl + right-click opens the menu."
+msgstr "Ctrl+Alt+Enter로 전체 화면을 끝냅니다. Ctrl + 마우스 오른쪽 클릭으로 메뉴를 엽니다."
+
+#: app.rs menu.rs ui.rs
+msgid "Measure delay"
+msgstr "지연 시간 측정"
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "There's no text on the clipboard."
+msgstr "클립보드에 텍스트가 없습니다."
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "The AURGA can't type 1 of the characters."
+msgstr "AURGA가 입력할 수 없는 문자가 1개 있습니다."
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "The AURGA can't type {n} of the characters."
+msgstr "AURGA가 입력할 수 없는 문자가 {n}개 있습니다."
+
+#: app.rs
+msgid "This desktop doesn't support the relative mouse mode."
+msgstr "이 데스크톱 환경은 상대 마우스 모드를 지원하지 않습니다."
+
+#: app.rs ui.rs
+msgid "Ctrl + right-click frees the mouse"
+msgstr "Ctrl + 마우스 오른쪽 클릭으로 마우스를 해제합니다"
+
+#: app.rs ui.rs MenuPanel.kt SessionScreen.kt
+msgid "Restart AURGA"
+msgstr "AURGA 다시 시작"
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "Restart your AURGA? The picture stops for a while, then comes back by itself."
+msgstr "AURGA를 다시 시작할까요? 화면이 잠시 멈췄다가 저절로 돌아옵니다."
+
+#: app.rs device.rs SessionScreen.kt Setup.kt
+msgid "Restart"
+msgstr "다시 시작"
+
+#: net.rs Net.kt
+msgid "{who} refused the request (error {status})"
+msgstr "{who}에서 요청을 거부했습니다(오류 {status})"
+
+#: net.rs
+msgid "{who} didn't answer ({reason})."
+msgstr "{who}에서 응답하지 않았습니다({reason})."
+
+#: update.rs
+msgid "this program isn't running from an AppImage."
+msgstr "이 프로그램은 AppImage에서 실행되고 있지 않습니다."
+
+#: update.rs
+msgid "the new version couldn't be saved in {folder} ({reason})."
+msgstr "새 버전을 {folder}에 저장하지 못했습니다({reason})."
+
+#: update.rs
+msgid "{file} couldn't be replaced ({reason})."
+msgstr "{file} 파일을 바꾸지 못했습니다({reason})."
+
+#: update.rs
+msgid "the new version doesn't run on this computer."
+msgstr "새 버전이 이 컴퓨터에서 실행되지 않습니다."
+
+#: update.rs
+msgid "it is installed but couldn't be started ({reason}). Close OpenAurga and start it again."
+msgstr "설치되었지만 시작하지 못했습니다({reason}). OpenAurga를 닫고 다시 시작하세요."
+
+#: manage.rs
+msgid "the passcode is wrong"
+msgstr "암호가 틀렸습니다"
+
+#: manage.rs
+msgid "the AURGA refused (error {n})"
+msgstr "AURGA가 거부했습니다(오류 {n})"
+
+#: manage.rs
+msgid "the AURGA sent an answer this program doesn't understand"
+msgstr "AURGA가 이 프로그램이 이해하지 못하는 응답을 보냈습니다"
+
+#: manage.rs
+msgid "The AURGA needs a name."
+msgstr "AURGA에는 이름이 필요합니다."
+
+#: manage.rs
+msgid "The name is too long. It can have 32 characters, or fewer with accents or symbols."
+msgstr "이름이 너무 깁니다. 최대 32자이며, 한글이나 기호가 있으면 더 짧아야 합니다."
+
+#: manage.rs
+msgid "Use only plain English letters, digits and symbols in the passcode and the password."
+msgstr "암호와 비밀번호에는 일반 영문자, 숫자, 기호만 사용하세요."
+
+#: manage.rs
+msgid "The passcode and the password can't begin or end with a space."
+msgstr "암호와 비밀번호는 공백으로 시작하거나 끝날 수 없습니다."
+
+#: manage.rs
+msgid "The passcode needs 4 to 16 characters."
+msgstr "암호는 4~16자여야 합니다."
+
+#: manage.rs
+msgid "The hotspot's password needs 8 to 32 characters."
+msgstr "핫스팟 비밀번호는 8~32자여야 합니다."
+
+#: manage.rs lib.rs
+msgid "A MAC address has twelve digits, 0 to 9 and A to F."
+msgstr "MAC 주소는 0~9와 A~F로 된 12자리입니다."
+
+#: manage.rs
+msgid "The network's name needs 1 to 32 characters."
+msgstr "네트워크 이름은 1~32자여야 합니다."
+
+#: manage.rs Ask.kt
+msgid "Wi-Fi passwords have at least 8 characters."
+msgstr "Wi-Fi 비밀번호는 8자 이상입니다."
+
+#: manage.rs
+msgid "Type the address, mask and gateway as four numbers each, such as 192.168.1.20."
+msgstr "주소, 마스크, 게이트웨이를 각각 192.168.1.20처럼 숫자 네 개로 입력하세요."
+
+#: manage.rs
+msgid "Type the DNS server as four numbers, or leave it empty."
+msgstr "DNS 서버를 숫자 네 개로 입력하거나 비워 두세요."
+
+#: manage.rs
+msgid "That isn't a valid mask. Most home networks use 255.255.255.0."
+msgstr "올바른 마스크가 아닙니다. 대부분의 가정용 네트워크는 255.255.255.0을 사용합니다."
+
+#: manage.rs
+msgid "The address and the gateway aren't on the same network, so the AURGA couldn't be reached."
+msgstr "주소와 게이트웨이가 같은 네트워크에 있지 않아 AURGA에 연결할 수 없게 됩니다."
+
+#: regions.rs
+msgid "American Samoa"
+msgstr "아메리칸 사모아"
+
+#: regions.rs
+msgid "Antigua and Barbuda"
+msgstr "앤티가 바부다"
+
+#: regions.rs
+msgid "Argentina"
+msgstr "아르헨티나"
+
+#: regions.rs
+msgid "Aruba"
+msgstr "아루바"
+
+#: regions.rs
+msgid "Australia"
+msgstr "오스트레일리아"
+
+#: regions.rs
+msgid "Austria"
+msgstr "오스트리아"
+
+#: regions.rs
+msgid "Azerbaijan"
+msgstr "아제르바이잔"
+
+#: regions.rs
+msgid "Bahamas"
+msgstr "바하마"
+
+#: regions.rs
+msgid "Bahrain"
+msgstr "바레인"
+
+#: regions.rs
+msgid "Bangladesh"
+msgstr "방글라데시"
+
+#: regions.rs
+msgid "Barbados"
+msgstr "바베이도스"
+
+#: regions.rs
+msgid "Belarus"
+msgstr "벨라루스"
+
+#: regions.rs
+msgid "Belgium"
+msgstr "벨기에"
+
+#: regions.rs
+msgid "Bermuda"
+msgstr "버뮤다"
+
+#: regions.rs
+msgid "Bosnia and Herzegovina"
+msgstr "보스니아 헤르체고비나"
+
+#: regions.rs
+msgid "Brazil"
+msgstr "브라질"
+
+#: regions.rs
+msgid "British Virgin Islands"
+msgstr "영국령 버진아일랜드"
+
+#: regions.rs
+msgid "Bulgaria"
+msgstr "불가리아"
+
+#: regions.rs
+msgid "Canada"
+msgstr "캐나다"
+
+#: regions.rs
+msgid "Cayman Islands"
+msgstr "케이맨 제도"
+
+#: regions.rs
+msgid "Chile"
+msgstr "칠레"
+
+#: regions.rs
+msgid "China"
+msgstr "중국"
+
+#: regions.rs
+msgid "Colombia"
+msgstr "콜롬비아"
+
+#: regions.rs
+msgid "Costa Rica"
+msgstr "코스타리카"
+
+#: regions.rs
+msgid "Croatia"
+msgstr "크로아티아"
+
+#: regions.rs
+msgid "Cuba"
+msgstr "쿠바"
+
+#: regions.rs
+msgid "Cyprus"
+msgstr "키프로스"
+
+#: regions.rs
+msgid "Czech Republic"
+msgstr "체코"
+
+#: regions.rs
+msgid "Denmark"
+msgstr "덴마크"
+
+#: regions.rs
+msgid "Dominica"
+msgstr "도미니카"
+
+#: regions.rs
+msgid "Dominican Republic"
+msgstr "도미니카 공화국"
+
+#: regions.rs
+msgid "Ecuador"
+msgstr "에콰도르"
+
+#: regions.rs
+msgid "Egypt"
+msgstr "이집트"
+
+#: regions.rs
+msgid "El Salvador"
+msgstr "엘살바도르"
+
+#: regions.rs
+msgid "Estonia"
+msgstr "에스토니아"
+
+#: regions.rs
+msgid "Falkland Islands"
+msgstr "포클랜드 제도"
+
+#: regions.rs
+msgid "Finland"
+msgstr "핀란드"
+
+#: regions.rs
+msgid "France"
+msgstr "프랑스"
+
+#: regions.rs
+msgid "French Guiana"
+msgstr "프랑스령 기아나"
+
+#: regions.rs
+msgid "Germany"
+msgstr "독일"
+
+#: regions.rs
+msgid "Gibraltar"
+msgstr "지브롤터"
+
+#: regions.rs
+msgid "Greece"
+msgstr "그리스"
+
+#: regions.rs
+msgid "Guadeloupe"
+msgstr "과들루프"
+
+#: regions.rs
+msgid "Guam"
+msgstr "괌"
+
+#: regions.rs
+msgid "Guatemala"
+msgstr "과테말라"
+
+#: regions.rs
+msgid "Guernsey"
+msgstr "건지"
+
+#: regions.rs
+msgid "Haiti"
+msgstr "아이티"
+
+#: regions.rs
+msgid "Honduras"
+msgstr "온두라스"
+
+#: regions.rs
+msgid "Hong Kong"
+msgstr "홍콩"
+
+#: regions.rs
+msgid "Hungary"
+msgstr "헝가리"
+
+#: regions.rs
+msgid "Iceland"
+msgstr "아이슬란드"
+
+#: regions.rs
+msgid "India"
+msgstr "인도"
+
+#: regions.rs
+msgid "Iran"
+msgstr "이란"
+
+#: regions.rs
+msgid "Ireland"
+msgstr "아일랜드"
+
+#: regions.rs
+msgid "Isle of Man"
+msgstr "맨섬"
+
+#: regions.rs
+msgid "Israel"
+msgstr "이스라엘"
+
+#: regions.rs
+msgid "Italy"
+msgstr "이탈리아"
+
+#: regions.rs
+msgid "Jamaica"
+msgstr "자메이카"
+
+#: regions.rs
+msgid "Japan"
+msgstr "일본"
+
+#: regions.rs
+msgid "Jersey"
+msgstr "저지"
+
+#: regions.rs
+msgid "Jordan"
+msgstr "요르단"
+
+#: regions.rs
+msgid "Kenya"
+msgstr "케냐"
+
+#: regions.rs
+msgid "Kiribati"
+msgstr "키리바시"
+
+#: regions.rs
+msgid "Laos"
+msgstr "라오스"
+
+#: regions.rs
+msgid "Latvia"
+msgstr "라트비아"
+
+#: regions.rs
+msgid "Lebanon"
+msgstr "레바논"
+
+#: regions.rs
+msgid "Lesotho"
+msgstr "레소토"
+
+#: regions.rs
+msgid "Liechtenstein"
+msgstr "리히텐슈타인"
+
+#: regions.rs
+msgid "Lithuania"
+msgstr "리투아니아"
+
+#: regions.rs
+msgid "Luxembourg"
+msgstr "룩셈부르크"
+
+#: regions.rs
+msgid "Macau"
+msgstr "마카오"
+
+#: regions.rs
+msgid "Malawi"
+msgstr "말라위"
+
+#: regions.rs
+msgid "Malaysia"
+msgstr "말레이시아"
+
+#: regions.rs
+msgid "Maldives"
+msgstr "몰디브"
+
+#: regions.rs
+msgid "Malta"
+msgstr "몰타"
+
+#: regions.rs
+msgid "Martinique"
+msgstr "마르티니크"
+
+#: regions.rs
+msgid "Mauritania"
+msgstr "모리타니"
+
+#: regions.rs
+msgid "Mauritius"
+msgstr "모리셔스"
+
+#: regions.rs
+msgid "Mayotte"
+msgstr "마요트"
+
+#: regions.rs
+msgid "Mexico"
+msgstr "멕시코"
+
+#: regions.rs
+msgid "Micronesia"
+msgstr "미크로네시아"
+
+#: regions.rs
+msgid "Monaco"
+msgstr "모나코"
+
+#: regions.rs
+msgid "Morocco"
+msgstr "모로코"
+
+#: regions.rs
+msgid "Netherlands"
+msgstr "네덜란드"
+
+#: regions.rs
+msgid "Netherlands Antilles"
+msgstr "네덜란드령 안틸레스"
+
+#: regions.rs
+msgid "New Zealand"
+msgstr "뉴질랜드"
+
+#: regions.rs
+msgid "Nicaragua"
+msgstr "니카라과"
+
+#: regions.rs
+msgid "North Macedonia"
+msgstr "북마케도니아"
+
+#: regions.rs
+msgid "Northern Mariana Islands"
+msgstr "북마리아나제도"
+
+#: regions.rs
+msgid "Norway"
+msgstr "노르웨이"
+
+#: regions.rs
+msgid "Oman"
+msgstr "오만"
+
+#: regions.rs
+msgid "Pakistan"
+msgstr "파키스탄"
+
+#: regions.rs
+msgid "Panama"
+msgstr "파나마"
+
+#: regions.rs
+msgid "Papua New Guinea"
+msgstr "파푸아뉴기니"
+
+#: regions.rs
+msgid "Peru"
+msgstr "페루"
+
+#: regions.rs
+msgid "Philippines"
+msgstr "필리핀"
+
+#: regions.rs
+msgid "Poland"
+msgstr "폴란드"
+
+#: regions.rs
+msgid "Portugal"
+msgstr "포르투갈"
+
+#: regions.rs
+msgid "Puerto Rico"
+msgstr "푸에르토리코"
+
+#: regions.rs
+msgid "Réunion"
+msgstr "레위니옹"
+
+#: regions.rs
+msgid "Romania"
+msgstr "루마니아"
+
+#: regions.rs
+msgid "Saint Pierre and Miquelon"
+msgstr "생피에르 미클롱"
+
+#: regions.rs
+msgid "Saudi Arabia"
+msgstr "사우디아라비아"
+
+#: regions.rs
+msgid "Singapore"
+msgstr "싱가포르"
+
+#: regions.rs
+msgid "Slovakia"
+msgstr "슬로바키아"
+
+#: regions.rs
+msgid "Slovenia"
+msgstr "슬로베니아"
+
+#: regions.rs
+msgid "South Africa"
+msgstr "남아프리카"
+
+#: regions.rs
+msgid "South Korea"
+msgstr "대한민국"
+
+#: regions.rs
+msgid "Spain"
+msgstr "스페인"
+
+#: regions.rs
+msgid "Sri Lanka"
+msgstr "스리랑카"
+
+#: regions.rs
+msgid "Sweden"
+msgstr "스웨덴"
+
+#: regions.rs
+msgid "Switzerland"
+msgstr "스위스"
+
+#: regions.rs
+msgid "Syria"
+msgstr "시리아"
+
+#: regions.rs
+msgid "Taiwan"
+msgstr "대만"
+
+#: regions.rs
+msgid "Tanzania"
+msgstr "탄자니아"
+
+#: regions.rs
+msgid "Thailand"
+msgstr "태국"
+
+#: regions.rs
+msgid "Trinidad and Tobago"
+msgstr "트리니다드 토바고"
+
+#: regions.rs
+msgid "Turkey"
+msgstr "튀르키예"
+
+#: regions.rs
+msgid "US Minor Outlying Islands"
+msgstr "미국령 해외 제도"
+
+#: regions.rs
+msgid "US Virgin Islands"
+msgstr "미국령 버진아일랜드"
+
+#: regions.rs
+msgid "United Kingdom"
+msgstr "영국"
+
+#: regions.rs
+msgid "United States"
+msgstr "미국"
+
+#: regions.rs
+msgid "Uruguay"
+msgstr "우루과이"
+
+#: regions.rs
+msgid "Venezuela"
+msgstr "베네수엘라"
+
+#: regions.rs
+msgid "Vietnam"
+msgstr "베트남"
+
+#: regions.rs
+msgid "Zambia"
+msgstr "잠비아"
+
+#: device.rs Management.kt
+msgid "The passcode is removed. Everyone on the same network can then see and control the connected computer."
+msgstr "암호가 제거됩니다. 그러면 같은 네트워크의 누구나 연결된 컴퓨터를 보고 제어할 수 있습니다."
+
+#: device.rs Management.kt
+msgid "The new passcode counts from now on, for every app and device that connects. Make a note of it, because this app can't recover a forgotten one."
+msgstr "새 암호는 지금부터 연결하는 모든 앱과 기기에 적용됩니다. 이 앱은 잊어버린 암호를 복구할 수 없으니 적어 두세요."
+
+#: device.rs Management.kt
+msgid "The hotspot is open, so anyone nearby can join it."
+msgstr "핫스팟이 열려 있어 근처의 누구나 연결할 수 있습니다."
+
+#: device.rs Management.kt
+msgid "Everything that uses the AURGA's hotspot needs its new password."
+msgstr "AURGA의 핫스팟을 사용하는 모든 기기에 새 비밀번호가 필요합니다."
+
+#: device.rs Management.kt
+msgid "The AURGA's hotspot is then called \"{name}\"."
+msgstr "AURGA의 핫스팟 이름이 \"{name}\"(으)로 바뀝니다."
+
+#: device.rs Management.kt
+msgid "The hotspot turns off while the AURGA is on your Wi-Fi, so only Wi-Fi and Bluetooth are left to reach it."
+msgstr "AURGA가 Wi-Fi에 연결되어 있는 동안 핫스팟이 꺼지므로 Wi-Fi와 블루투스로만 연결할 수 있습니다."
+
+#: device.rs Management.kt Setup.kt
+msgid "The AURGA restarts, which takes about a minute."
+msgstr "AURGA가 다시 시작되며, 1분 정도 걸립니다."
+
+#: device.rs Home.kt
+msgid "Back"
+msgstr "뒤로"
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Set up by Bluetooth"
+msgstr "블루투스로 설정"
+
+#: device.rs Setup.kt
+msgid "Use this for a new AURGA, or for one that isn't on your Wi-Fi. It needs power and has to be in the same room."
+msgstr "새 AURGA 또는 Wi-Fi에 연결되지 않은 AURGA에 사용하세요. 전원이 켜져 있고 같은 방에 있어야 합니다."
+
+#: device.rs Setup.kt
+msgid "Strong signal"
+msgstr "신호 강함"
+
+#: device.rs Setup.kt
+msgid "Good signal"
+msgstr "신호 좋음"
+
+#: device.rs Setup.kt
+msgid "Weak signal, move closer"
+msgstr "신호가 약하니 더 가까이 가세요"
+
+#: device.rs Setup.kt
+msgid "In your list as {name}"
+msgstr "목록에서의 이름: {name}"
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Settings"
+msgstr "설정"
+
+#: device.rs lib.rs Setup.kt Update.kt
+msgid "Try again"
+msgstr "다시 시도"
+
+#: device.rs Setup.kt
+msgid "Looking for an AURGA nearby"
+msgstr "근처의 AURGA를 찾는 중"
+
+#: device.rs Setup.kt
+msgid "If none appears, unplug the AURGA, plug it in again and wait a minute. Close the official app, because only one app can be connected at a time."
+msgstr "나타나지 않으면 AURGA의 전원을 뽑았다가 다시 꽂고 1분 기다리세요. 한 번에 한 앱만 연결할 수 있으므로 공식 앱을 닫으세요."
+
+#: device.rs Setup.kt
+msgid "Saved on your AURGA."
+msgstr "AURGA에 저장했습니다."
+
+#: device.rs
+msgid "WireGuard is off."
+msgstr "WireGuard가 꺼졌습니다."
+
+#: device.rs
+msgid "WireGuard is set up."
+msgstr "WireGuard를 설정했습니다."
+
+#: device.rs Setup.kt
+msgid "{title} is on \"{name}\" now, with the address {ip}. If you are on the same network, you can connect."
+msgstr "{title}이(가) 이제 \"{name}\"에 연결되었으며 주소는 {ip}입니다. 같은 네트워크에 있으면 연결할 수 있습니다."
+
+#: device.rs Setup.kt
+msgid "Connected to your Wi-Fi"
+msgstr "Wi-Fi에 연결됨"
+
+#: device.rs Setup.kt
+msgid "the AURGA hasn't got onto \"{name}\". The password may be wrong, or the signal too weak"
+msgstr "AURGA가 \"{name}\"에 연결되지 못했습니다. 비밀번호가 틀렸거나 신호가 너무 약할 수 있습니다"
+
+#: device.rs Setup.kt
+msgid "{title} is switching to \"{name}\" and gets a new address there. It appears in the list again if you are on the same network."
+msgstr "{title}이(가) \"{name}\"(으)로 전환하고 새 주소를 받습니다. 같은 네트워크에 있으면 목록에 다시 나타납니다."
+
+#: device.rs Setup.kt
+msgid "If it doesn't come back in two minutes, the password may be wrong: use \"Set up by Bluetooth\" or join the AURGA's own hotspot to try again."
+msgstr "2분 안에 돌아오지 않으면 비밀번호가 틀렸을 수 있습니다. \"블루투스로 설정\"을 사용하거나 AURGA의 자체 핫스팟에 연결해 다시 시도하세요."
+
+#: device.rs Setup.kt
+msgid "Switching networks"
+msgstr "네트워크 전환 중"
+
+#: device.rs
+msgid "Reading the settings"
+msgstr "설정을 읽는 중"
+
+#: device.rs Setup.kt
+msgid "{title} leaves \"{name}\". You can still reach it by Bluetooth, or through its own hotspot."
+msgstr "{title}이(가) \"{name}\"에서 나갑니다. 블루투스나 자체 핫스팟으로 계속 연결할 수 있습니다."
+
+#: device.rs Setup.kt
+msgid "Network forgotten"
+msgstr "네트워크를 삭제함"
+
+#: device.rs Setup.kt
+msgid "{title} restarts with its factory settings. In about two minutes, use \"Set up by Bluetooth\" to connect it to your Wi-Fi again."
+msgstr "{title}이(가) 공장 설정으로 다시 시작됩니다. 2분 정도 후에 \"블루투스로 설정\"을 사용해 Wi-Fi에 다시 연결하세요."
+
+#: device.rs Setup.kt
+msgid "Resetting your AURGA"
+msgstr "AURGA 초기화 중"
+
+#: device.rs Setup.kt
+msgid "{title} is restarting. It appears in the list again in about a minute."
+msgstr "{title}이(가) 다시 시작되고 있습니다. 1분 정도 후에 목록에 다시 나타납니다."
+
+#: device.rs Setup.kt
+msgid "Restarting your AURGA"
+msgstr "AURGA를 다시 시작하는 중"
+
+#: device.rs Setup.kt
+msgid "Connected over the network"
+msgstr "네트워크로 연결됨"
+
+#: device.rs Setup.kt
+msgid "Connected by Bluetooth"
+msgstr "블루투스로 연결됨"
+
+#: device.rs Setup.kt
+msgid "Connecting"
+msgstr "연결 중"
+
+#: device.rs Setup.kt
+msgid "Couldn't open the settings: {reason}."
+msgstr "설정을 열지 못했습니다: {reason}."
+
+#: device.rs lib.rs Ask.kt
+msgid "That passcode wasn't accepted."
+msgstr "그 암호는 받아들여지지 않았습니다."
+
+#: device.rs Setup.kt
+msgid "This AURGA asks for its passcode."
+msgstr "이 AURGA가 암호를 요구합니다."
+
+#: device.rs lib.rs Ask.kt
+msgid "Show the passcode"
+msgstr "암호 표시"
+
+#: device.rs lib.rs Ask.kt
+msgid "Remember it on this device"
+msgstr "이 기기에 저장"
+
+#: device.rs Setup.kt
+msgid "Continue"
+msgstr "계속"
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Firmware {build}"
+msgstr "펌웨어 {build}"
+
+#: device.rs Setup.kt
+msgid "Unsaved changes"
+msgstr "저장하지 않은 변경 사항"
+
+#: device.rs Setup.kt
+msgid "Nothing changes until you save."
+msgstr "저장하기 전에는 아무것도 바뀌지 않습니다."
+
+#: device.rs Home.kt Setup.kt
+msgid "Save"
+msgstr "저장"
+
+#: device.rs Setup.kt
+msgid "Undo"
+msgstr "실행 취소"
+
+#: device.rs Setup.kt
+msgid "Saving"
+msgstr "저장 중"
+
+#: device.rs Setup.kt
+msgid "Save these changes?"
+msgstr "변경 사항을 저장할까요?"
+
+#: device.rs Setup.kt
+msgid "That didn't work: {reason}."
+msgstr "실패했습니다: {reason}."
+
+#: device.rs Setup.kt
+msgid "Wi-Fi network"
+msgstr "Wi-Fi 네트워크"
+
+#: device.rs Setup.kt
+msgid "Connected, with the address {ip}"
+msgstr "연결됨, 주소 {ip}"
+
+#: device.rs Setup.kt
+msgid "Not connected at the moment"
+msgstr "현재 연결되지 않음"
+
+#: device.rs Setup.kt
+msgid "Not on a Wi-Fi network"
+msgstr "Wi-Fi 네트워크에 연결되지 않음"
+
+#: device.rs Setup.kt
+msgid "Choose yours to use the AURGA from every room."
+msgstr "네트워크를 선택하면 모든 방에서 AURGA를 사용할 수 있습니다."
+
+#: device.rs Setup.kt
+msgid "Forget"
+msgstr "삭제"
+
+#: device.rs Setup.kt
+msgid "The AURGA leaves this network. After that, you can only reach it by Bluetooth or through its own hotspot."
+msgstr "AURGA가 이 네트워크에서 나갑니다. 그 후에는 블루투스나 자체 핫스팟으로만 연결할 수 있습니다."
+
+#: device.rs Setup.kt
+msgid "Forget this network?"
+msgstr "이 네트워크를 삭제할까요?"
+
+#: device.rs Setup.kt
+msgid "Forgetting the network"
+msgstr "네트워크 삭제 중"
+
+#: device.rs Setup.kt
+msgid "Look again"
+msgstr "다시 찾기"
+
+#: device.rs Setup.kt
+msgid "Choose a network"
+msgstr "네트워크 선택"
+
+#: device.rs Setup.kt
+msgid "Looking for Wi-Fi networks, which takes a few seconds"
+msgstr "Wi-Fi 네트워크를 찾는 중이며, 몇 초 정도 걸립니다"
+
+#: device.rs Setup.kt
+msgid "Hidden network"
+msgstr "숨겨진 네트워크"
+
+#: device.rs Setup.kt
+msgid "The AURGA sees no networks. Try again, or move it closer to the router."
+msgstr "AURGA가 네트워크를 찾지 못했습니다. 다시 시도하거나 공유기에 더 가까이 두세요."
+
+#: device.rs Setup.kt
+msgid "Signal {percent}%, {band}"
+msgstr "신호 {percent}%, {band}"
+
+#: device.rs Setup.kt
+msgid "Signal {percent}%, {band}, no password"
+msgstr "신호 {percent}%, {band}, 비밀번호 없음"
+
+#: device.rs Ask.kt Setup.kt
+msgid "Join"
+msgstr "연결"
+
+#: device.rs Setup.kt
+msgid "Name and passcode"
+msgstr "이름과 암호"
+
+#: device.rs Setup.kt
+msgid "Name"
+msgstr "이름"
+
+#: device.rs Setup.kt
+msgid "Also the name of its hotspot."
+msgstr "핫스팟의 이름이기도 합니다."
+
+#: device.rs Ask.kt Setup.kt
+msgid "Passcode"
+msgstr "암호"
+
+#: device.rs Setup.kt
+msgid "4 to 16 characters. Leave it empty for no passcode."
+msgstr "4~16자. 암호를 사용하지 않으려면 비워 두세요."
+
+#: device.rs
+msgid "Show"
+msgstr "표시"
+
+#: device.rs Setup.kt
+msgid "The AURGA's own hotspot"
+msgstr "AURGA의 자체 핫스팟"
+
+#: device.rs Ask.kt Setup.kt
+msgid "Password"
+msgstr "비밀번호"
+
+#: device.rs Setup.kt
+msgid "8 to 32 characters. Leave it empty for an open hotspot."
+msgstr "8~32자. 비워 두면 열린 핫스팟이 됩니다."
+
+#: device.rs Setup.kt
+msgid "Country"
+msgstr "국가 또는 지역"
+
+#: device.rs
+msgid "Decides which channels it may use."
+msgstr "사용할 수 있는 채널을 결정합니다."
+
+#: device.rs Setup.kt
+msgid "Channel"
+msgstr "채널"
+
+#: device.rs
+msgid "Another one can help if the picture stutters."
+msgstr "화면이 끊기면 다른 채널이 도움이 될 수 있습니다."
+
+#: device.rs Setup.kt
+msgid "Turn off while on Wi-Fi"
+msgstr "Wi-Fi 연결 중에는 끄기"
+
+#: device.rs Setup.kt
+msgid "Turns the hotspot off while the AURGA is on your network."
+msgstr "AURGA가 네트워크에 연결되어 있는 동안 핫스팟을 끕니다."
+
+#: device.rs
+msgid "Wake on LAN"
+msgstr "Wake on LAN"
+
+#: device.rs Setup.kt
+msgid "MAC address"
+msgstr "MAC 주소"
+
+#: device.rs
+msgid "The computer that \"Wake a computer\" starts."
+msgstr "\"컴퓨터 깨우기\"로 켜는 컴퓨터입니다."
+
+#: device.rs Setup.kt
+msgid "Port"
+msgstr "포트"
+
+#: device.rs Setup.kt
+msgid "Leave it empty for the usual one."
+msgstr "기본 포트를 사용하려면 비워 두세요."
+
+#: device.rs Setup.kt
+msgid "Keyboard and mouse connection"
+msgstr "키보드와 마우스 연결"
+
+#: device.rs Setup.kt
+msgid "USB 2.0 is smoother. USB 1.1 helps if the computer or its BIOS doesn't react to the keyboard."
+msgstr "USB 2.0이 더 부드럽습니다. 컴퓨터나 BIOS가 키보드에 반응하지 않으면 USB 1.1이 도움이 됩니다."
+
+#: device.rs Setup.kt
+msgid "USB mode"
+msgstr "USB 모드"
+
+#: device.rs Setup.kt
+msgid "Change the USB mode?"
+msgstr "USB 모드를 변경할까요?"
+
+#: device.rs Home.kt Setup.kt
+msgid "Change"
+msgstr "변경"
+
+#: device.rs Setup.kt
+msgid "Changing the USB mode"
+msgstr "USB 모드 변경 중"
+
+#: device.rs
+msgid "WireGuard"
+msgstr "WireGuard"
+
+#: device.rs
+msgid "It is on."
+msgstr "켜져 있습니다."
+
+#: device.rs
+msgid "It is off. Paste a configuration to have the AURGA join a WireGuard network of your own."
+msgstr "꺼져 있습니다. 구성을 붙여 넣으면 AURGA가 사용자의 WireGuard 네트워크에 참가합니다."
+
+#: device.rs
+msgid "Turn on with this"
+msgstr "이 구성으로 켜기"
+
+#: device.rs Setup.kt
+msgid "Setting up WireGuard"
+msgstr "WireGuard 설정 중"
+
+#: device.rs Setup.kt
+msgid "Turn off"
+msgstr "끄기"
+
+#: device.rs Setup.kt
+msgid "Turning WireGuard off"
+msgstr "WireGuard 끄는 중"
+
+#: device.rs Setup.kt
+msgid "Maintenance"
+msgstr "유지 관리"
+
+#: device.rs lib.rs Ask.kt Setup.kt
+msgid "Firmware"
+msgstr "펌웨어"
+
+#: device.rs Setup.kt
+msgid "Build {build}"
+msgstr "빌드 {build}"
+
+#: device.rs
+msgid "Check for updates"
+msgstr "업데이트 확인"
+
+#: device.rs Setup.kt
+msgid "Restart the AURGA"
+msgstr "AURGA 다시 시작"
+
+#: device.rs Setup.kt
+msgid "Takes about a minute."
+msgstr "1분 정도 걸립니다."
+
+#: device.rs Setup.kt
+msgid "Nobody can use it for about a minute. Its settings stay."
+msgstr "1분 정도 아무도 사용할 수 없습니다. 설정은 유지됩니다."
+
+#: device.rs Setup.kt
+msgid "Restart your AURGA?"
+msgstr "AURGA를 다시 시작할까요?"
+
+#: device.rs Setup.kt
+msgid "Restarting"
+msgstr "다시 시작하는 중"
+
+#: device.rs Setup.kt
+msgid "Factory settings"
+msgstr "공장 설정"
+
+#: device.rs Setup.kt
+msgid "Erases the AURGA's name, passcode and Wi-Fi network."
+msgstr "AURGA의 이름, 암호, Wi-Fi 네트워크를 지웁니다."
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Reset"
+msgstr "초기화"
+
+#: device.rs Setup.kt
+msgid "The AURGA forgets its name, its passcode, your Wi-Fi and everything else on this page. This can't be undone."
+msgstr "AURGA가 이름, 암호, Wi-Fi 및 이 페이지의 다른 모든 것을 잊습니다. 되돌릴 수 없습니다."
+
+#: device.rs Setup.kt
+msgid "You then have to set it up again, by Bluetooth or through its hotspot."
+msgstr "그 후 블루투스나 핫스팟으로 다시 설정해야 합니다."
+
+#: device.rs Setup.kt
+msgid "Erase all of the AURGA's settings?"
+msgstr "AURGA의 모든 설정을 지울까요?"
+
+#: device.rs Setup.kt
+msgid "Erase"
+msgstr "지우기"
+
+#: device.rs Setup.kt
+msgid "Resetting"
+msgstr "초기화 중"
+
+#: device.rs Ask.kt
+msgid "Join a hidden network"
+msgstr "숨겨진 네트워크에 연결"
+
+#: device.rs Ask.kt
+msgid "Join {name}"
+msgstr "{name}에 연결"
+
+#: device.rs Ask.kt
+msgid "Name of the network"
+msgstr "네트워크 이름"
+
+#: device.rs Ask.kt
+msgid "Password, empty if it has none"
+msgstr "비밀번호(없으면 비워 두세요)"
+
+#: device.rs Ask.kt
+msgid "Show the password"
+msgstr "비밀번호 표시"
+
+#: device.rs Ask.kt
+msgid "Give it a fixed address"
+msgstr "고정 주소 지정"
+
+#: device.rs Ask.kt
+msgid "Only for networks that need it. With wrong numbers, the AURGA can't be reached over this network."
+msgstr "필요한 네트워크에서만 사용하세요. 숫자가 틀리면 이 네트워크로 AURGA에 연결할 수 없습니다."
+
+#: device.rs Ask.kt
+msgid "Address, such as 192.168.1.20"
+msgstr "주소(예: 192.168.1.20)"
+
+#: device.rs Ask.kt
+msgid "Mask, usually 255.255.255.0"
+msgstr "마스크(보통 255.255.255.0)"
+
+#: device.rs Ask.kt
+msgid "Gateway, such as 192.168.1.1"
+msgstr "게이트웨이(예: 192.168.1.1)"
+
+#: device.rs Ask.kt
+msgid "DNS server, may be empty"
+msgstr "DNS 서버(비워 둘 수 있음)"
+
+#: device.rs Ask.kt
+msgid "The AURGA leaves the network it is on now, and gets a new address. If the password is wrong, you can only reach it by Bluetooth or through its own hotspot."
+msgstr "AURGA가 현재 네트워크에서 나가 새 주소를 받습니다. 비밀번호가 틀리면 블루투스나 자체 핫스팟으로만 연결할 수 있습니다."
+
+#: device.rs Ask.kt
+msgid "This can take half a minute."
+msgstr "30초 정도 걸릴 수 있습니다."
+
+#: lib.rs Store.kt
+msgid "As sent"
+msgstr "전송된 그대로"
+
+#: lib.rs Store.kt
+msgid "Internet (lowest)"
+msgstr "인터넷(최저)"
+
+#: lib.rs Store.kt
+msgid "Streaming"
+msgstr "스트리밍"
+
+#: lib.rs Store.kt
+msgid "Game (highest)"
+msgstr "게임(최고)"
+
+#: lib.rs Home.kt
+msgid "Same as the system"
+msgstr "시스템과 동일"
+
+#: lib.rs Ask.kt
+msgid "If the power, the network or this app fails while it installs, the AURGA may never start again, and this app can't repair it. Installing firmware is experimental here: it copies what the official app does, and AURGA doesn't support it."
+msgstr "설치 중에 전원이나 네트워크, 이 앱에 문제가 생기면 AURGA가 다시는 켜지지 않을 수 있으며, 이 앱으로 고칠 수 없습니다. 여기서 펌웨어를 설치하는 것은 실험적인 기능입니다. 공식 앱의 동작을 따라 한 것이며 AURGA에서 지원하지 않습니다."
+
+#: lib.rs Ask.kt
+msgid "The official app is the safer way. If you go on, plug the AURGA into a steady power supply, not into a computer that may turn off or sleep."
+msgstr "공식 앱이 더 안전한 방법입니다. 계속하려면 꺼지거나 절전 모드로 들어갈 수 있는 컴퓨터가 아니라 안정적인 전원에 AURGA를 연결하세요."
+
+#: lib.rs
+msgid "Couldn't connect"
+msgstr "연결하지 못했습니다"
+
+#: lib.rs
+msgid "Unofficial"
+msgstr "비공식"
+
+#: lib.rs Home.kt
+msgid "Devices"
+msgstr "기기"
+
+#: lib.rs Home.kt
+msgid "Help"
+msgstr "도움말"
+
+#: lib.rs
+msgid "Version {version}"
+msgstr "버전 {version}"
+
+#: lib.rs Home.kt
+msgid "Searching"
+msgstr "검색 중"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Add by address"
+msgstr "주소로 추가"
+
+#: lib.rs
+msgid "Search again"
+msgstr "다시 검색"
+
+#: lib.rs Home.kt
+msgid "Looking for your AURGA"
+msgstr "AURGA를 찾는 중"
+
+#: lib.rs Home.kt
+msgid "No AURGA found"
+msgstr "AURGA를 찾지 못함"
+
+#: lib.rs Home.kt
+msgid "Check that it has power and is on your network. If it's new, or not on your Wi-Fi yet, set it up by Bluetooth."
+msgstr "전원이 켜져 있고 사용자의 네트워크에 있는지 확인하세요. 새 기기이거나 아직 Wi-Fi에 연결되지 않았다면 블루투스로 설정하세요."
+
+#: lib.rs Home.kt
+msgid "Online"
+msgstr "온라인"
+
+#: lib.rs Home.kt
+msgid "Looking for it"
+msgstr "찾는 중"
+
+#: lib.rs Home.kt
+msgid "Not answering"
+msgstr "응답 없음"
+
+#: lib.rs
+msgid "More"
+msgstr "더 보기"
+
+#: lib.rs Home.kt MainActivity.kt
+msgid "Connect"
+msgstr "연결"
+
+#: lib.rs Home.kt
+msgid "AURGA settings"
+msgstr "AURGA 설정"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Rename"
+msgstr "이름 바꾸기"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Wake a computer"
+msgstr "컴퓨터 깨우기"
+
+#: lib.rs Home.kt
+msgid "Check for new firmware"
+msgstr "새 펌웨어 확인"
+
+#: lib.rs Home.kt
+msgid "Forget passcode"
+msgstr "저장된 암호 삭제"
+
+#: lib.rs Home.kt
+msgid "Passcode forgotten."
+msgstr "암호를 삭제했습니다."
+
+#: lib.rs Home.kt
+msgid "Remove from the list"
+msgstr "목록에서 제거"
+
+#: lib.rs
+msgid "Appearance"
+msgstr "모양"
+
+#: lib.rs Home.kt
+msgid "Theme"
+msgstr "테마"
+
+#: lib.rs Home.kt
+msgid "Dark"
+msgstr "어둡게"
+
+#: lib.rs Home.kt
+msgid "Light"
+msgstr "밝게"
+
+#: lib.rs Home.kt
+msgid "Language"
+msgstr "언어"
+
+#: lib.rs Home.kt
+msgid "When connecting"
+msgstr "연결할 때"
+
+#: lib.rs Home.kt
+msgid "Play sound"
+msgstr "소리 재생"
+
+#: lib.rs Home.kt
+msgid "Turning it off also saves bandwidth."
+msgstr "끄면 대역폭도 절약됩니다."
+
+#: lib.rs
+msgid "Send keyboard and mouse"
+msgstr "키보드와 마우스 보내기"
+
+#: lib.rs Home.kt
+msgid "Turn it off to only watch."
+msgstr "보기만 하려면 끄세요."
+
+#: lib.rs
+msgid "Start in full screen"
+msgstr "전체 화면으로 시작"
+
+#: lib.rs
+msgid "Mouse"
+msgstr "마우스"
+
+#: lib.rs
+msgid "Mode"
+msgstr "모드"
+
+#: lib.rs
+msgid "Games that turn the view with the mouse need relative."
+msgstr "마우스로 시점을 돌리는 게임에는 상대 모드가 필요합니다."
+
+#: lib.rs
+msgid "Relative"
+msgstr "상대"
+
+#: lib.rs
+msgid "Absolute"
+msgstr "절대"
+
+#: lib.rs menu.rs
+msgid "Show this PC's pointer"
+msgstr "이 PC의 포인터 표시"
+
+#: lib.rs
+msgid "Next to the connected computer's own pointer."
+msgstr "연결된 컴퓨터의 포인터와 함께 표시됩니다."
+
+#: lib.rs menu.rs Home.kt MenuPanel.kt
+msgid "Picture"
+msgstr "화면"
+
+#: lib.rs MenuPanel.kt
+msgid "Shape"
+msgstr "비율"
+
+#: lib.rs menu.rs Home.kt MenuPanel.kt
+msgid "Cut off black bars"
+msgstr "검은 띠 잘라내기"
+
+#: lib.rs Home.kt
+msgid "Keeps the pointer in line when the computer adds bars around its desktop. Turn it off while watching a full-screen film."
+msgstr "컴퓨터가 바탕 화면 둘레에 띠를 넣을 때 포인터를 맞춰 줍니다. 영화를 전체 화면으로 볼 때는 끄세요."
+
+#: lib.rs menu.rs
+msgid "Lowest delay in full screen"
+msgstr "전체 화면에서 지연 최소화"
+
+#: lib.rs
+msgid "Shows each picture at once. Fast movement may show a tear."
+msgstr "각 화면을 즉시 표시합니다. 빠르게 움직이면 화면이 어긋나 보일 수 있습니다."
+
+#: lib.rs
+msgid "Decode video on"
+msgstr "비디오 디코딩"
+
+#: lib.rs
+msgid "Use the processor if the picture is broken."
+msgstr "화면이 깨지면 프로세서를 사용하세요."
+
+#: lib.rs
+msgid "Processor"
+msgstr "프로세서"
+
+#: lib.rs
+msgid "Graphics card"
+msgstr "그래픽 카드"
+
+#: lib.rs Home.kt
+msgid "Where to search"
+msgstr "검색할 위치"
+
+#: lib.rs Home.kt
+msgid "Your own networks are always searched. Add others here, such as 192.168.2.* or 10.0.0.7."
+msgstr "사용자의 네트워크는 항상 검색됩니다. 192.168.2.* 또는 10.0.0.7처럼 다른 위치를 여기에 추가하세요."
+
+#: lib.rs Home.kt
+msgid "Remove"
+msgstr "제거"
+
+#: lib.rs
+msgid "Address or network"
+msgstr "주소 또는 네트워크"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Add"
+msgstr "추가"
+
+#: lib.rs Ask.kt
+msgid "Type four numbers, or three and a star."
+msgstr "숫자 네 개 또는 숫자 세 개와 별표를 입력하세요."
+
+#: lib.rs Home.kt
+msgid "Updates"
+msgstr "업데이트"
+
+#: lib.rs Home.kt
+msgid "Check when starting"
+msgstr "시작할 때 확인"
+
+#: lib.rs Home.kt
+msgid "Asks GitHub for the newest version of OpenAurga."
+msgstr "GitHub에서 OpenAurga의 최신 버전을 확인합니다."
+
+#: lib.rs Home.kt
+msgid "Checking"
+msgstr "확인 중"
+
+#: lib.rs Home.kt
+msgid "Version {version} is available."
+msgstr "버전 {version}을(를) 사용할 수 있습니다."
+
+#: lib.rs Home.kt
+msgid "This is the newest version."
+msgstr "최신 버전입니다."
+
+#: lib.rs
+msgid "No version has been published yet."
+msgstr "아직 공개된 버전이 없습니다."
+
+#: lib.rs Ask.kt Home.kt
+msgid "Couldn't check: {reason}"
+msgstr "확인하지 못했습니다: {reason}"
+
+#: lib.rs Home.kt
+msgid "Check now"
+msgstr "지금 확인"
+
+#: lib.rs Home.kt Update.kt
+msgid "Update"
+msgstr "업데이트"
+
+#: lib.rs Home.kt
+msgid "Troubleshooting"
+msgstr "문제 해결"
+
+#: lib.rs Home.kt
+msgid "Keep a log"
+msgstr "로그 기록"
+
+#: lib.rs Home.kt
+msgid "Never holds passcodes, typed text or pictures."
+msgstr "암호, 입력한 텍스트, 화면은 절대 포함되지 않습니다."
+
+#: lib.rs Home.kt
+msgid "Log file"
+msgstr "로그 파일"
+
+#: lib.rs
+msgid "Show in folder"
+msgstr "폴더에서 보기"
+
+#: lib.rs Home.kt
+msgid "Reset all settings"
+msgstr "모든 설정 초기화"
+
+#: lib.rs Home.kt
+msgid "Your devices and their passcodes stay."
+msgstr "기기와 암호는 유지됩니다."
+
+#: lib.rs
+msgid "While connected"
+msgstr "연결 중"
+
+#: lib.rs
+msgid "Ctrl + right-click"
+msgstr "Ctrl + 마우스 오른쪽 클릭"
+
+#: lib.rs
+msgid "Open the menu. In relative mouse mode this also frees your pointer."
+msgstr "메뉴를 엽니다. 상대 마우스 모드에서는 포인터도 해제됩니다."
+
+#: lib.rs
+msgid "Ctrl + Alt + Enter"
+msgstr "Ctrl + Alt + Enter"
+
+#: lib.rs
+msgid "Full screen on or off"
+msgstr "전체 화면 켜기/끄기"
+
+#: lib.rs
+msgid "Ctrl + Alt + End"
+msgstr "Ctrl + Alt + End"
+
+#: lib.rs
+msgid "Send Ctrl+Alt+Del"
+msgstr "Ctrl+Alt+Del 보내기"
+
+#: lib.rs
+msgid "In full screen, the Windows key and Alt+Tab go to the connected computer."
+msgstr "전체 화면에서는 Windows 키와 Alt+Tab이 연결된 컴퓨터로 전달됩니다."
+
+#: lib.rs Home.kt
+msgid "If something isn't right"
+msgstr "문제가 있을 때"
+
+#: lib.rs Home.kt
+msgid "The AURGA isn't found"
+msgstr "AURGA를 찾을 수 없음"
+
+#: lib.rs Home.kt
+msgid "Check that it has power and is on your network, then add it by its address. If it's new, or not on your Wi-Fi yet, choose \"Set up by Bluetooth\"."
+msgstr "전원이 켜져 있고 사용자의 네트워크에 있는지 확인한 다음 주소로 추가하세요. 새 기기이거나 아직 Wi-Fi에 연결되지 않았다면 \"블루투스로 설정\"을 선택하세요."
+
+#: lib.rs Home.kt
+msgid "Getting into the BIOS"
+msgstr "BIOS로 들어가기"
+
+#: lib.rs Home.kt
+msgid "Restart the computer, then choose its key under \"Keep pressing\" in the menu."
+msgstr "컴퓨터를 다시 시작한 다음 메뉴의 \"계속 누르기\"에서 해당 키를 선택하세요."
+
+#: lib.rs Home.kt
+msgid "The pointer stops short of the edges"
+msgstr "포인터가 가장자리까지 가지 않음"
+
+#: lib.rs Home.kt
+msgid "Turn on \"Cut off black bars\". If a film is playing, turn it off instead."
+msgstr "\"검은 띠 잘라내기\"를 켜세요. 영화가 재생 중이면 반대로 끄세요."
+
+#: lib.rs Home.kt
+msgid "The picture is slow or breaks up"
+msgstr "화면이 느리거나 깨짐"
+
+#: lib.rs Home.kt
+msgid "Choose Automatic or a lower network bandwidth in the menu, or move the AURGA closer to the router."
+msgstr "메뉴에서 자동 또는 더 낮은 네트워크 대역폭을 선택하거나 AURGA를 공유기에 더 가까이 두세요."
+
+#: lib.rs Home.kt
+msgid "Typed text is missing letters"
+msgstr "입력한 텍스트에 글자가 빠짐"
+
+#: lib.rs Home.kt
+msgid "The AURGA types text on the connected computer and only knows plain English characters."
+msgstr "AURGA는 연결된 컴퓨터에 텍스트를 입력하며 일반 영문자만 지원합니다."
+
+#: lib.rs Home.kt
+msgid "About"
+msgstr "정보"
+
+#: lib.rs Home.kt
+msgid "OpenAurga {version}. An independent client for AURGA Viewer, not made or supported by AURGA. It works on your local network and doesn't use an AURGA account."
+msgstr "OpenAurga {version}. AURGA Viewer용 독립 클라이언트이며, AURGA에서 만들거나 지원하지 않습니다. 로컬 네트워크에서 작동하고 AURGA 계정을 사용하지 않습니다."
+
+#: lib.rs Home.kt
+msgid "Copyright © 2026 the OpenAurga contributors. This is free software under the GNU General Public License version 3, and comes with no warranty. You may share and change it under that licence if you credit OpenAurga."
+msgstr "Copyright © 2026 OpenAurga 기여자. GNU 일반 공중 사용 허가서 버전 3에 따른 자유 소프트웨어이며, 어떠한 보증도 없습니다. OpenAurga를 표기하면 이 허가서에 따라 공유하고 수정할 수 있습니다."
+
+#: lib.rs
+msgid "The files that come with the program have the details."
+msgstr "자세한 내용은 프로그램과 함께 제공되는 파일에 있습니다."
+
+#: lib.rs
+msgid "Source code: {address}"
+msgstr "소스 코드: {address}"
+
+#: lib.rs Ask.kt
+msgid "Passcode for {name}"
+msgstr "{name}의 암호"
+
+#: lib.rs MainActivity.kt
+msgid "Connecting to {name}"
+msgstr "{name}에 연결 중"
+
+#: lib.rs MainActivity.kt
+msgid "This usually takes a second."
+msgstr "보통 1초 정도 걸립니다."
+
+#: lib.rs Ask.kt MainActivity.kt SessionScreen.kt Update.kt
+msgid "Cancel"
+msgstr "취소"
+
+#: lib.rs Ask.kt
+msgid "Your router's list of devices shows the AURGA's address."
+msgstr "공유기의 기기 목록에 AURGA의 주소가 표시됩니다."
+
+#: lib.rs Ask.kt
+msgid "Type the address as four numbers, such as 192.168.1.20."
+msgstr "주소를 192.168.1.20처럼 숫자 네 개로 입력하세요."
+
+#: lib.rs Ask.kt
+msgid "That address is already in the list."
+msgstr "그 주소는 이미 목록에 있습니다."
+
+#: lib.rs Ask.kt
+msgid "The name is only used in this app."
+msgstr "이 이름은 이 앱에서만 사용됩니다."
+
+#: lib.rs Ask.kt
+msgid "The AURGA sends a Wake on LAN signal to a computer on its network. That computer must have Wake on LAN turned on."
+msgstr "AURGA가 같은 네트워크의 컴퓨터에 Wake on LAN 신호를 보냅니다. 해당 컴퓨터에서 Wake on LAN이 켜져 있어야 합니다."
+
+#: lib.rs Ask.kt
+msgid "The computer set up in the AURGA's settings"
+msgstr "AURGA 설정에 지정된 컴퓨터"
+
+#: lib.rs Ask.kt
+msgid "Another computer, by its MAC address"
+msgstr "다른 컴퓨터(MAC 주소로 지정)"
+
+#: lib.rs Ask.kt
+msgid "Wake"
+msgstr "깨우기"
+
+#: lib.rs Ask.kt
+msgid "Installing firmware"
+msgstr "펌웨어 설치 중"
+
+#: lib.rs Ask.kt
+msgid "Downloading it from aurga.com"
+msgstr "aurga.com에서 다운로드하는 중"
+
+#: lib.rs Ask.kt
+msgid "Sending it to your AURGA"
+msgstr "AURGA로 보내는 중"
+
+#: lib.rs Ask.kt
+msgid "Waiting for your AURGA to come back"
+msgstr "AURGA가 다시 켜지기를 기다리는 중"
+
+#: lib.rs Ask.kt
+msgid "Your AURGA is installing it"
+msgstr "AURGA가 설치하는 중"
+
+#: lib.rs Ask.kt
+msgid "Keep the AURGA plugged in, and keep this app open."
+msgstr "AURGA를 전원에 연결해 두고 이 앱을 열어 두세요."
+
+#: lib.rs MainActivity.kt
+msgid "Firmware installed"
+msgstr "펌웨어를 설치함"
+
+#: lib.rs MainActivity.kt
+msgid "The firmware wasn't installed"
+msgstr "펌웨어가 설치되지 않음"
+
+#: lib.rs MainActivity.kt
+msgid "Your AURGA is back and runs build {n}."
+msgstr "AURGA가 다시 켜졌으며 빌드 {n}입니다."
+
+#: lib.rs MainActivity.kt
+msgid "It stopped before anything was sent: {reason}. Nothing was changed on your AURGA."
+msgstr "아무것도 보내기 전에 중지되었습니다: {reason}. AURGA는 변경되지 않았습니다."
+
+#: lib.rs MainActivity.kt
+msgid "It isn't certain what happened"
+msgstr "결과를 확인할 수 없음"
+
+#: lib.rs Ask.kt
+msgid "Installed: build {build}"
+msgstr "설치됨: 빌드 {build}"
+
+#: lib.rs Ask.kt
+msgid "The installed build isn't known."
+msgstr "설치된 빌드를 알 수 없습니다."
+
+#: lib.rs Ask.kt
+msgid "Asking aurga.com for the newest version"
+msgstr "aurga.com에서 최신 버전을 확인하는 중"
+
+#: lib.rs
+msgid "Newer firmware is available: build {n}"
+msgstr "더 새로운 펌웨어가 있습니다: 빌드 {n}"
+
+#: lib.rs Ask.kt
+msgid "The newest is build {n}."
+msgstr "최신은 빌드 {n}입니다."
+
+#: lib.rs Ask.kt
+msgid "Your AURGA is up to date."
+msgstr "AURGA가 최신 상태입니다."
+
+#: lib.rs Ask.kt
+msgid "This can break your AURGA"
+msgstr "AURGA가 고장 날 수 있습니다"
+
+#: lib.rs Ask.kt
+msgid "Passcode, if it has one"
+msgstr "암호(있는 경우)"
+
+#: lib.rs Ask.kt
+msgid "I understand that my AURGA could stop working for good"
+msgstr "내 AURGA가 영구적으로 작동하지 않을 수 있음을 이해합니다"
+
+#: lib.rs Ask.kt
+msgid "Install"
+msgstr "설치"
+
+#: lib.rs Setup.kt
+msgid "Joining {name}, which can take half a minute"
+msgstr "{name}에 연결 중이며, 30초 정도 걸릴 수 있습니다"
+
+#: lib.rs Home.kt
+msgid "Remove {name}?"
+msgstr "{name}을(를) 제거할까요?"
+
+#: lib.rs Home.kt
+msgid "Its name and passcode are forgotten. It appears again when a search finds it."
+msgstr "이름과 암호가 삭제됩니다. 검색에서 발견되면 다시 나타납니다."
+
+#: lib.rs Home.kt
+msgid "Reset all settings?"
+msgstr "모든 설정을 초기화할까요?"
+
+#: lib.rs Home.kt
+msgid "All settings of this app go back to how they started, including the places to search."
+msgstr "검색할 위치를 포함해 이 앱의 모든 설정이 처음 상태로 돌아갑니다."
+
+#: lib.rs Home.kt
+msgid "Settings reset."
+msgstr "설정을 초기화했습니다."
+
+#: lib.rs Update.kt
+msgid "OpenAurga {version} is available"
+msgstr "OpenAurga {version} 사용 가능"
+
+#: lib.rs
+msgid "It is downloaded from GitHub and installed, and then OpenAurga starts again. Your devices and settings stay."
+msgstr "GitHub에서 다운로드하여 설치한 다음 OpenAurga가 다시 시작됩니다. 기기와 설정은 유지됩니다."
+
+#: lib.rs
+msgid "This copy can't update itself, so the page with the downloads opens in your browser."
+msgstr "이 사본은 스스로 업데이트할 수 없으므로 다운로드 페이지가 브라우저에서 열립니다."
+
+#: lib.rs Update.kt
+msgid "You have {version}."
+msgstr "현재 버전은 {version}입니다."
+
+#: lib.rs Update.kt
+msgid "What's new"
+msgstr "새로운 기능"
+
+#: lib.rs Update.kt
+msgid "Skip this version"
+msgstr "이 버전 건너뛰기"
+
+#: lib.rs
+msgid "Download"
+msgstr "다운로드"
+
+#: lib.rs Update.kt
+msgid "Later"
+msgstr "나중에"
+
+#: lib.rs Update.kt
+msgid "Updating to {version}"
+msgstr "{version}(으)로 업데이트하는 중"
+
+#: lib.rs Update.kt
+msgid "Downloading it from GitHub"
+msgstr "GitHub에서 다운로드하는 중"
+
+#: lib.rs
+msgid "Installing it. OpenAurga then starts again."
+msgstr "설치하는 중입니다. 그런 다음 OpenAurga가 다시 시작됩니다."
+
+#: lib.rs Update.kt
+msgid "The update wasn't installed"
+msgstr "업데이트가 설치되지 않음"
+
+#: lib.rs Update.kt
+msgid "It stopped: {reason}"
+msgstr "중지됨: {reason}"
+
+#: lib.rs Update.kt
+msgid "You still have version {version}. You can also download the new one yourself."
+msgstr "아직 버전 {version}입니다. 새 버전을 직접 다운로드할 수도 있습니다."
+
+#: lib.rs Update.kt
+msgid "Open the download page"
+msgstr "다운로드 페이지 열기"
+
+#: lib.rs Ask.kt Home.kt MenuPanel.kt Update.kt
+msgid "Close"
+msgstr "닫기"
+
+#: menu.rs KeyBar.kt MenuPanel.kt
+msgid "Del"
+msgstr "Del"
+
+#: menu.rs KeyBar.kt MenuPanel.kt
+msgid "Esc"
+msgstr "Esc"
+
+#: menu.rs MenuPanel.kt
+msgid "Enter"
+msgstr "Enter"
+
+#: menu.rs MenuPanel.kt
+msgid "Ctrl+Alt+Esc"
+msgstr "Ctrl+Alt+Esc"
+
+#: menu.rs MenuPanel.kt
+msgid "Option (Mac)"
+msgstr "Option (Mac)"
+
+#: menu.rs MenuPanel.kt
+msgid "Cmd+R (Mac)"
+msgstr "Cmd+R (Mac)"
+
+#: menu.rs
+msgid "Absolute mouse (recommended)"
+msgstr "절대 마우스(권장)"
+
+#: menu.rs
+msgid "Relative mouse (for games)"
+msgstr "상대 마우스(게임용)"
+
+#: menu.rs
+msgid "Off, only watch"
+msgstr "끔, 보기만"
+
+#: menu.rs
+msgid "Ctrl+Alt+Del\tCtrl+Alt+End"
+msgstr "Ctrl+Alt+Del\tCtrl+Alt+End"
+
+#: menu.rs MenuPanel.kt
+msgid "Windows key"
+msgstr "Windows 키"
+
+#: menu.rs
+msgid "Automatic (HD or Streaming)"
+msgstr "자동(HD 또는 스트리밍)"
+
+#: menu.rs
+msgid "Full screen\tCtrl+Alt+Enter"
+msgstr "전체 화면\tCtrl+Alt+Enter"
+
+#: menu.rs
+msgid "Sound"
+msgstr "소리"
+
+#: menu.rs
+msgid "Input"
+msgstr "입력"
+
+#: menu.rs MenuPanel.kt
+msgid "Send keys"
+msgstr "키 보내기"
+
+#: menu.rs
+msgid "Stop pressing"
+msgstr "누르기 중지"
+
+#: menu.rs
+msgid "Keep pressing (for the BIOS)"
+msgstr "계속 누르기(BIOS용)"
+
+#: menu.rs KeyBar.kt
+msgid "Paste text"
+msgstr "텍스트 붙여넣기"
+
+#: menu.rs
+msgid "Shape: {name}"
+msgstr "비율: {name}"
+
+#: menu.rs MenuPanel.kt
+msgid "Wake its computer"
+msgstr "연결된 컴퓨터 깨우기"
+
+#: menu.rs
+msgid "Restart AURGA..."
+msgstr "AURGA 다시 시작..."
+
+#: menu.rs MenuPanel.kt
+msgid "Network bandwidth"
+msgstr "네트워크 대역폭"
+
+#: menu.rs
+msgid "Advanced"
+msgstr "고급"
+
+#: menu.rs MenuPanel.kt
+msgid "Disconnect"
+msgstr "연결 끊기"
+
+#: update.rs Net.kt
+msgid "version {version} has no checksum for {file}."
+msgstr "버전 {version}에 {file}의 체크섬이 없습니다."
+
+#: update.rs
+msgid "this program's file wasn't found ({reason})."
+msgstr "이 프로그램의 파일을 찾지 못했습니다({reason})."
+
+#: update.rs
+msgid "this program's folder wasn't found."
+msgstr "이 프로그램의 폴더를 찾지 못했습니다."
+
+#: update.rs
+msgid "the downloaded zip file couldn't be read."
+msgstr "다운로드한 zip 파일을 읽지 못했습니다."
+
+#: update.rs
+msgid "the running program couldn't be replaced ({reason}). Close other windows of OpenAurga and try again."
+msgstr "실행 중인 프로그램을 바꾸지 못했습니다({reason}). OpenAurga의 다른 창을 닫고 다시 시도하세요."
+
+#: update.rs
+msgid "the new program is missing."
+msgstr "새 프로그램이 없습니다."
+
+#: update.rs
+msgid "the installer couldn't be saved ({reason})."
+msgstr "설치 프로그램을 저장하지 못했습니다({reason})."
+
+#: update.rs
+msgid "the installer couldn't be started ({reason})."
+msgstr "설치 프로그램을 시작하지 못했습니다({reason})."
+
+#: update.rs
+msgid "the installer failed ({reason})."
+msgstr "설치 프로그램이 실패했습니다({reason})."
+
+#: update.rs
+msgid "the download holds no program."
+msgstr "다운로드한 파일에 프로그램이 없습니다."
+
+#: update.rs
+msgid "the new program couldn't be saved ({reason})."
+msgstr "새 프로그램을 저장하지 못했습니다({reason})."
+
+#: Ask.kt
+msgid "OK"
+msgstr "확인"
+
+#: Ask.kt
+msgid "Name, such as AURGA-1A2B3C"
+msgstr "이름(예: AURGA-1A2B3C)"
+
+#: Ask.kt
+msgid "The hotspot has the same name as the AURGA. Android then asks whether this app may join it."
+msgstr "핫스팟의 이름은 AURGA와 같습니다. 그런 다음 이 앱이 연결해도 되는지 Android가 묻습니다."
+
+#: Ask.kt
+msgid "Join the AURGA's hotspot"
+msgstr "AURGA의 핫스팟에 연결"
+
+#: Ask.kt
+msgid "Search another network"
+msgstr "다른 네트워크 검색"
+
+#: Ask.kt
+msgid "Newer: build {n}"
+msgstr "새 버전: 빌드 {n}"
+
+#: Ask.kt
+msgid "New firmware"
+msgstr "새 펌웨어"
+
+#: Ask.kt
+msgid "Stay close to the router, and don't leave this app until it is done."
+msgstr "공유기 가까이에 있고, 끝날 때까지 이 앱을 벗어나지 마세요."
+
+#: Bluetooth.kt
+msgid "This device has no Bluetooth that fits the AURGA."
+msgstr "이 기기에는 AURGA에 맞는 블루투스가 없습니다."
+
+#: Bluetooth.kt
+msgid "Allow OpenAurga to find nearby devices. If Android no longer asks, do it in the app's permissions."
+msgstr "OpenAurga가 근처 기기를 찾도록 허용하세요. Android가 더 이상 묻지 않으면 앱 권한에서 허용하세요."
+
+#: Bluetooth.kt
+msgid "Allow OpenAurga to use the location. This version of Android demands it for any Bluetooth search. OpenAurga doesn't look at where you are."
+msgstr "OpenAurga가 위치를 사용하도록 허용하세요. 이 버전의 Android는 모든 블루투스 검색에 이를 요구합니다. OpenAurga는 사용자의 위치를 확인하지 않습니다."
+
+#: Bluetooth.kt
+msgid "Turn on the location in Android's settings. This version of Android demands it for any Bluetooth search."
+msgstr "Android 설정에서 위치를 켜세요. 이 버전의 Android는 모든 블루투스 검색에 이를 요구합니다."
+
+#: Bluetooth.kt
+msgid "The Bluetooth search didn't start (error {code}). Turn Bluetooth off and on again."
+msgstr "블루투스 검색을 시작하지 못했습니다(오류 {code}). 블루투스를 껐다가 다시 켜세요."
+
+#: Bluetooth.kt
+msgid "The Bluetooth search didn't start."
+msgstr "블루투스 검색을 시작하지 못했습니다."
+
+#: Bluetooth.kt
+msgid "Bluetooth is turned off"
+msgstr "블루투스가 꺼져 있습니다"
+
+#: Bluetooth.kt
+msgid "the AURGA refused it"
+msgstr "AURGA가 거부했습니다"
+
+#: Home.kt
+msgid "On the AURGA's hotspot"
+msgstr "AURGA의 핫스팟에 연결됨"
+
+#: Home.kt
+msgid "This app uses it while the rest of the device stays as it was."
+msgstr "이 앱만 사용하며, 기기의 나머지는 그대로입니다."
+
+#: Home.kt
+msgid "Leave"
+msgstr "나가기"
+
+#: Home.kt
+msgid "This device isn't on Wi-Fi"
+msgstr "이 기기가 Wi-Fi에 연결되어 있지 않음"
+
+#: Home.kt
+msgid "OpenAurga works on your local network. Join the Wi-Fi that your AURGA is on."
+msgstr "OpenAurga는 로컬 네트워크에서 작동합니다. AURGA가 있는 Wi-Fi에 연결하세요."
+
+#: Home.kt
+msgid "New AURGA, or not on this Wi-Fi"
+msgstr "새 AURGA 또는 이 Wi-Fi에 없는 AURGA"
+
+#: Home.kt
+msgid "Join its hotspot"
+msgstr "자체 핫스팟에 연결"
+
+#: Home.kt
+msgid "More for {name}"
+msgstr "{name} 더 보기"
+
+#: Home.kt
+msgid "Send touch and keyboard"
+msgstr "터치와 키보드 보내기"
+
+#: Home.kt MenuPanel.kt
+msgid "Touch"
+msgstr "터치"
+
+#: Home.kt MenuPanel.kt
+msgid "Relative mouse"
+msgstr "상대 마우스"
+
+#: Home.kt MenuPanel.kt
+msgid "For games that turn the view with the mouse."
+msgstr "마우스로 시점을 돌리는 게임용입니다."
+
+#: Home.kt MenuPanel.kt
+msgid "Floating buttons"
+msgstr "떠 있는 버튼"
+
+#: Home.kt
+msgid "In full screen, for the menu and the keyboard."
+msgstr "전체 화면에서 메뉴와 키보드를 여는 버튼입니다."
+
+#: Home.kt
+msgid "Decode video on the processor"
+msgstr "프로세서로 비디오 디코딩"
+
+#: Home.kt
+msgid "Use it if the picture is broken. It is slower."
+msgstr "화면이 깨질 때 사용하세요. 더 느립니다."
+
+#: Home.kt
+msgid "Remove {name}"
+msgstr "{name} 제거"
+
+#: Home.kt
+msgid "Save it to send it with a problem report."
+msgstr "저장하여 문제 보고서와 함께 보낼 수 있습니다."
+
+#: Home.kt
+msgid "no answer"
+msgstr "응답 없음"
+
+#: Home.kt
+msgid "Tap"
+msgstr "탭"
+
+#: Home.kt
+msgid "Click. Tap twice to double-click."
+msgstr "클릭합니다. 두 번 탭하면 더블 클릭입니다."
+
+#: Home.kt
+msgid "Tap with two fingers"
+msgstr "두 손가락으로 탭"
+
+#: Home.kt
+msgid "Right-click"
+msgstr "마우스 오른쪽 클릭"
+
+#: Home.kt
+msgid "Move one finger"
+msgstr "한 손가락 움직이기"
+
+#: Home.kt
+msgid "Move the pointer"
+msgstr "포인터 이동"
+
+#: Home.kt
+msgid "Move two fingers"
+msgstr "두 손가락 움직이기"
+
+#: Home.kt
+msgid "Scroll"
+msgstr "스크롤"
+
+#: Home.kt
+msgid "Hold, then move"
+msgstr "길게 누른 후 움직이기"
+
+#: Home.kt
+msgid "Drag"
+msgstr "드래그"
+
+#: Home.kt
+msgid "Pinch"
+msgstr "두 손가락 벌리기/오므리기"
+
+#: Home.kt
+msgid "Zoom the picture"
+msgstr "화면 확대/축소"
+
+#: Home.kt
+msgid "Tap twice with two fingers"
+msgstr "두 손가락으로 두 번 탭"
+
+#: Home.kt
+msgid "Show or hide the keyboard"
+msgstr "키보드 표시/숨기기"
+
+#: Home.kt
+msgid "Tap with three fingers"
+msgstr "세 손가락으로 탭"
+
+#: Home.kt
+msgid "Open the menu"
+msgstr "메뉴 열기"
+
+#: Home.kt
+msgid "Typing"
+msgstr "입력"
+
+#: Home.kt
+msgid "The keyboard covers something"
+msgstr "키보드가 무언가를 가림"
+
+#: Home.kt
+msgid "In direct and touchscreen mode, one finger moves the picture while the keyboard is open, and two fingers zoom it. A tap still goes to the computer."
+msgstr "직접 모드와 터치스크린 모드에서는 키보드가 열려 있는 동안 한 손가락으로 화면을 움직이고 두 손가락으로 확대/축소합니다. 탭은 그대로 컴퓨터로 전달됩니다."
+
+#: Home.kt MenuPanel.kt SessionScreen.kt
+msgid "Full screen"
+msgstr "전체 화면"
+
+#: Home.kt
+msgid "Turn the device on its side"
+msgstr "기기를 가로로 돌리기"
+
+#: Home.kt
+msgid "The picture fills the screen. Turn it back to leave full screen."
+msgstr "화면이 가득 찹니다. 다시 세로로 돌리면 전체 화면이 끝납니다."
+
+#: Home.kt
+msgid "Automatic rotation is off"
+msgstr "자동 회전이 꺼져 있음"
+
+#: Home.kt
+msgid "Use the full screen button above the picture, or the one in the menu."
+msgstr "화면 위의 전체 화면 버튼이나 메뉴의 버튼을 사용하세요."
+
+#: Home.kt
+msgid "Mouse, pen and keyboard"
+msgstr "마우스, 펜, 키보드"
+
+#: Home.kt
+msgid "Connected to this device"
+msgstr "이 기기에 연결된 경우"
+
+#: Home.kt
+msgid "They work as on a computer. Ctrl + right-click opens the menu."
+msgstr "컴퓨터에서처럼 작동합니다. Ctrl + 마우스 오른쪽 클릭으로 메뉴를 엽니다."
+
+#: Home.kt
+msgid "Three fingers take a screenshot"
+msgstr "세 손가락이 스크린샷을 찍음"
+
+#: Home.kt
+msgid "Some phones use three fingers for that. Turn it off in the phone's settings, or use the menu button."
+msgstr "세 손가락으로 스크린샷을 찍는 휴대전화가 있습니다. 휴대전화 설정에서 끄거나 메뉴 버튼을 사용하세요."
+
+#: Home.kt
+msgid "Touchscreen mode does nothing"
+msgstr "터치스크린 모드가 작동하지 않음"
+
+#: Home.kt
+msgid "Some computers need the AURGA set to USB 2.0, which you change in \"AURGA settings\"."
+msgstr "일부 컴퓨터에서는 AURGA를 USB 2.0으로 설정해야 합니다. \"AURGA 설정\"에서 변경할 수 있습니다."
+
+#: Home.kt
+msgid "Licences"
+msgstr "라이선스"
+
+#: Home.kt
+msgid "Source code"
+msgstr "소스 코드"
+
+#: Home.kt
+msgid "Credit"
+msgstr "크레딧"
+
+#: Home.kt
+msgid "Libraries in this app"
+msgstr "이 앱의 라이브러리"
+
+#: Home.kt
+msgid "The text is missing from this app."
+msgstr "이 앱에 해당 텍스트가 없습니다."
+
+#: KeyBar.kt
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: KeyBar.kt
+msgid "Shift"
+msgstr "Shift"
+
+#: KeyBar.kt
+msgid "Alt"
+msgstr "Alt"
+
+#: KeyBar.kt
+msgid "{name} for the next key"
+msgstr "다음 키와 함께 누를 {name}"
+
+#: KeyBar.kt
+msgid "Win"
+msgstr "Win"
+
+#: KeyBar.kt
+msgid "Tab"
+msgstr "Tab"
+
+#: KeyBar.kt
+msgid "Home"
+msgstr "Home"
+
+#: KeyBar.kt
+msgid "End"
+msgstr "End"
+
+#: KeyBar.kt
+msgid "PgUp"
+msgstr "PgUp"
+
+#: KeyBar.kt
+msgid "PgDn"
+msgstr "PgDn"
+
+#: KeyBar.kt
+msgid "Ins"
+msgstr "Ins"
+
+#: KeyBar.kt
+msgid "PrtSc"
+msgstr "PrtSc"
+
+#: KeyBar.kt
+msgid "Pause"
+msgstr "Pause"
+
+#: KeyBar.kt
+msgid "ScrLk"
+msgstr "ScrLk"
+
+#: KeyBar.kt
+msgid "Caps"
+msgstr "Caps"
+
+#: KeyBar.kt
+msgid "NumLk"
+msgstr "NumLk"
+
+#: KeyBar.kt SessionScreen.kt
+msgid "Menu"
+msgstr "메뉴"
+
+#: KeyBar.kt
+msgid "Hide the keyboard"
+msgstr "키보드 숨기기"
+
+#: KeyBar.kt MenuPanel.kt SessionScreen.kt
+msgid "Keyboard"
+msgstr "키보드"
+
+#: MainActivity.kt
+msgid "This device isn't on Wi-Fi. The AURGA has to be on the same network."
+msgstr "이 기기가 Wi-Fi에 연결되어 있지 않습니다. AURGA와 같은 네트워크에 있어야 합니다."
+
+#: MainActivity.kt
+msgid "Couldn't connect to {name}"
+msgstr "{name}에 연결하지 못했습니다"
+
+#: MainActivity.kt
+msgid "The connection ended."
+msgstr "연결이 끝났습니다."
+
+#: MainActivity.kt
+msgid "No browser found"
+msgstr "브라우저를 찾지 못함"
+
+#: MainActivity.kt
+msgid "Couldn't open the settings"
+msgstr "설정을 열지 못했습니다"
+
+#: MainActivity.kt
+msgid "Open them from Android's own settings."
+msgstr "Android 설정에서 직접 여세요."
+
+#: MainActivity.kt
+msgid "Couldn't save the log"
+msgstr "로그를 저장하지 못했습니다"
+
+#: MainActivity.kt
+msgid "This device has no app that saves files."
+msgstr "이 기기에는 파일을 저장하는 앱이 없습니다."
+
+#: MainActivity.kt
+msgid "Log saved"
+msgstr "로그를 저장함"
+
+#: MainActivity.kt
+msgid "It holds no passcodes, typed text or pictures."
+msgstr "암호, 입력한 텍스트, 화면은 포함되어 있지 않습니다."
+
+#: MenuPanel.kt
+msgid "Close the menu"
+msgstr "메뉴 닫기"
+
+#: MenuPanel.kt
+msgid "Leave full screen"
+msgstr "전체 화면 끝내기"
+
+#: MenuPanel.kt
+msgid "Sound on"
+msgstr "소리 켬"
+
+#: MenuPanel.kt
+msgid "Sound off"
+msgstr "소리 끔"
+
+#: MenuPanel.kt
+msgid "Only watch"
+msgstr "보기만"
+
+#: MenuPanel.kt
+msgid "Sends no input. One finger moves the zoomed picture."
+msgstr "입력을 보내지 않습니다. 한 손가락으로 확대된 화면을 움직입니다."
+
+#: MenuPanel.kt
+msgid "Paste text from this device"
+msgstr "이 기기의 텍스트 붙여넣기"
+
+#: MenuPanel.kt
+msgid "Presses the key over and over until you touch the picture. Restart the computer first, to get into its BIOS or boot menu."
+msgstr "화면을 터치할 때까지 키를 반복해서 누릅니다. BIOS나 부팅 메뉴로 들어가려면 먼저 컴퓨터를 다시 시작하세요."
+
+#: MenuPanel.kt
+msgid "Keep pressing"
+msgstr "계속 누르기"
+
+#: MenuPanel.kt
+msgid "Turn it off while watching a full-screen film."
+msgstr "영화를 전체 화면으로 볼 때는 끄세요."
+
+#: MenuPanel.kt
+msgid "In full screen. A tap with three fingers always opens this menu."
+msgstr "전체 화면에서 표시됩니다. 세 손가락으로 탭하면 항상 이 메뉴가 열립니다."
+
+#: MenuPanel.kt
+msgid "Back to normal size"
+msgstr "원래 크기로 돌아가기"
+
+#: MenuPanel.kt
+msgid "Automatic"
+msgstr "자동"
+
+#: MenuPanel.kt
+msgid "HD, and Streaming while HD drops frames."
+msgstr "HD를 사용하고, 프레임이 빠지는 동안에는 스트리밍을 사용합니다."
+
+#: MenuPanel.kt SessionScreen.kt
+msgid "Trackpad"
+msgstr "트랙패드"
+
+#: MenuPanel.kt
+msgid "Move the pointer from anywhere. Tap to click."
+msgstr "어디서든 포인터를 움직일 수 있습니다. 탭하면 클릭합니다."
+
+#: MenuPanel.kt
+msgid "Direct"
+msgstr "직접"
+
+#: MenuPanel.kt
+msgid "The pointer goes where you touch."
+msgstr "포인터가 터치한 곳으로 갑니다."
+
+#: MenuPanel.kt
+msgid "Touchscreen for Windows"
+msgstr "Windows용 터치스크린"
+
+#: MenuPanel.kt
+msgid "For touch gestures. The AURGA may need to be set to USB 2.0."
+msgstr "터치 제스처용입니다. AURGA를 USB 2.0으로 설정해야 할 수 있습니다."
+
+#: MenuPanel.kt
+msgid "Touchscreen for Linux and Android"
+msgstr "Linux 및 Android용 터치스크린"
+
+#: MenuPanel.kt
+msgid "One finger at a time."
+msgstr "한 번에 한 손가락만 사용합니다."
+
+#: MenuPanel.kt
+msgid "Ctrl+Alt+Del"
+msgstr "Ctrl+Alt+Del"
+
+#: MenuPanel.kt
+msgid "Ctrl+Shift+Esc"
+msgstr "Ctrl+Shift+Esc"
+
+#: MenuPanel.kt
+msgid "Pointer speed"
+msgstr "포인터 속도"
+
+#: Net.kt
+msgid "no internet connection"
+msgstr "인터넷에 연결되어 있지 않습니다"
+
+#: Net.kt
+msgid "the file is too large"
+msgstr "파일이 너무 큽니다"
+
+#: SessionScreen.kt
+msgid "Picture of the connected computer"
+msgstr "연결된 컴퓨터의 화면"
+
+#: SessionScreen.kt
+msgid "Left button"
+msgstr "왼쪽 버튼"
+
+#: SessionScreen.kt
+msgid "Right button"
+msgstr "오른쪽 버튼"
+
+#: SessionScreen.kt
+msgid "Move the picture with one finger. A tap still goes to the computer."
+msgstr "한 손가락으로 화면을 움직이세요. 탭은 그대로 컴퓨터로 전달됩니다."
+
+#: SessionScreen.kt
+msgid "Pressing {key} over and over. Touch the picture to stop."
+msgstr "{key} 키를 반복해서 누르고 있습니다. 화면을 터치하면 멈춥니다."
+
+#: SessionScreen.kt
+msgid "{width} x {height}   {fps} fps   network {delay} ms"
+msgstr "{width} x {height}   {fps} fps   네트워크 {delay}ms"
+
+#: SessionScreen.kt
+msgid "Input is off. Choose a kind of touch in the menu first."
+msgstr "입력이 꺼져 있습니다. 먼저 메뉴에서 터치 방식을 선택하세요."
+
+#: SessionScreen.kt
+msgid "The AURGA can only type plain English characters."
+msgstr "AURGA는 일반 영문자만 입력할 수 있습니다."
+
+#: SessionScreen.kt
+msgid "Pasted."
+msgstr "붙여 넣었습니다."
+
+#: SessionScreen.kt
+msgid "Sound is on"
+msgstr "소리가 켜져 있습니다"
+
+#: SessionScreen.kt
+msgid "Sound is off"
+msgstr "소리가 꺼져 있습니다"
+
+#: SessionScreen.kt
+msgid "Touches on the picture go to the computer as they are.\nWhile the keyboard is open, they move the picture.\nTap with 3 fingers for the menu."
+msgstr "화면 터치는 그대로 컴퓨터로 전달됩니다.\n키보드가 열려 있는 동안에는 화면을 움직입니다.\n메뉴를 열려면 세 손가락으로 탭하세요."
+
+#: SessionScreen.kt
+msgid "Tap to click, with 2 fingers to right-click\nMove 2 fingers to scroll, pinch to zoom\nHold, then move to drag\nTap twice with 2 fingers for the keyboard\nTap with 3 fingers for the menu"
+msgstr "탭하면 클릭, 두 손가락으로 탭하면 오른쪽 클릭\n두 손가락으로 스크롤, 벌리거나 오므려 확대/축소\n길게 누른 후 움직이면 드래그\n두 손가락으로 두 번 탭하면 키보드\n세 손가락으로 탭하면 메뉴"
+
+#: Setup.kt
+msgid "App permissions"
+msgstr "앱 권한"
+
+#: Setup.kt
+msgid "Bluetooth settings"
+msgstr "블루투스 설정"
+
+#: Setup.kt
+msgid "Location settings"
+msgstr "위치 설정"
+
+#: Setup.kt
+msgid "Nothing was changed."
+msgstr "변경된 것이 없습니다."
+
+#: Setup.kt
+msgid "None"
+msgstr "없음"
+
+#: Setup.kt
+msgid "Set"
+msgstr "설정됨"
+
+#: Setup.kt
+msgid "None, so anyone can join"
+msgstr "없음, 누구나 연결 가능"
+
+#: Setup.kt
+msgid "Hotspot password"
+msgstr "핫스팟 비밀번호"
+
+#: Setup.kt
+msgid "Join it with this device"
+msgstr "이 기기로 연결"
+
+#: Setup.kt
+msgid "Of the computer that \"Wake a computer\" starts, such as 00:11:22:33:44:55. Leave it empty for none."
+msgstr "\"컴퓨터 깨우기\"로 켜는 컴퓨터의 주소입니다(예: 00:11:22:33:44:55). 사용하지 않으려면 비워 두세요."
+
+#: Setup.kt
+msgid "The usual one"
+msgstr "기본 포트"
+
+#: Setup.kt
+msgid "\"Touchscreen for Windows\" needs USB 2.0."
+msgstr "\"Windows용 터치스크린\"에는 USB 2.0이 필요합니다."
+
+#: Setup.kt
+msgid "Use 1.1"
+msgstr "1.1 사용"
+
+#: Setup.kt
+msgid "Use 2.0"
+msgstr "2.0 사용"
+
+#: Setup.kt
+msgid "Replace"
+msgstr "바꾸기"
+
+#: Setup.kt
+msgid "Set up"
+msgstr "설정하기"
+
+#: Setup.kt
+msgid "Paste the configuration, which begins with [Interface]."
+msgstr "[Interface]로 시작하는 구성을 붙여 넣으세요."
+
+#: Setup.kt
+msgid "That isn't a configuration"
+msgstr "구성이 아닙니다"
+
+#: Setup.kt
+msgid "It needs a part that begins with [Interface] and one that begins with [Peer]."
+msgstr "[Interface]로 시작하는 부분과 [Peer]로 시작하는 부분이 필요합니다."
+
+#: Setup.kt
+msgid "On"
+msgstr "켬"
+
+#: Setup.kt
+msgid "Off"
+msgstr "끔"
+
+#: Setup.kt
+msgid "Has the AURGA join a WireGuard network of your own."
+msgstr "AURGA가 사용자의 WireGuard 네트워크에 참가하게 합니다."
+
+#: Setup.kt
+msgid "Check"
+msgstr "확인"
+
+#: Setup.kt
+msgid "Saved"
+msgstr "저장됨"
+
+#: Setup.kt
+msgid "{title} appears in the list again in about a minute."
+msgstr "{title}이(가) 1분 정도 후에 목록에 다시 나타납니다."
+
+#: Setup.kt
+msgid "Joined the AURGA's hotspot."
+msgstr "AURGA의 핫스팟에 연결했습니다."
+
+#: Setup.kt
+msgid "Couldn't join the hotspot"
+msgstr "핫스팟에 연결하지 못했습니다"
+
+#: Setup.kt
+msgid "Check that the AURGA has power and is near. The hotspot is off if \"Turn off while on Wi-Fi\" is on in its settings."
+msgstr "AURGA의 전원이 켜져 있고 가까이 있는지 확인하세요. 설정에서 \"Wi-Fi 연결 중에는 끄기\"가 켜져 있으면 핫스팟이 꺼져 있습니다."
+
+#: Update.kt
+msgid "It is downloaded from GitHub, and then Android asks whether to install it. The app closes for that, so open it again afterwards. Your devices and settings stay."
+msgstr "GitHub에서 다운로드한 다음 설치할지 Android가 묻습니다. 이때 앱이 닫히므로 나중에 다시 여세요. 기기와 설정은 유지됩니다."
+
+#: Update.kt
+msgid "Allow OpenAurga to install updates"
+msgstr "OpenAurga의 업데이트 설치 허용"
+
+#: Update.kt
+msgid "Android only lets an app install updates if you allow it. Turn on the switch on the next page, then come back."
+msgstr "Android에서는 허용한 앱만 업데이트를 설치할 수 있습니다. 다음 페이지에서 스위치를 켠 후 돌아오세요."
+
+#: Update.kt
+msgid "Open settings"
+msgstr "설정 열기"
+
+#: Update.kt
+msgid "Android's page for that couldn't be opened"
+msgstr "Android의 해당 페이지를 열지 못했습니다"
+
+#: Update.kt
+msgid "Waiting for Android to install it"
+msgstr "Android가 설치하기를 기다리는 중"
+
+#: Update.kt
+msgid "the download didn't work"
+msgstr "다운로드하지 못했습니다"
+
+#: Update.kt
+msgid "Android didn't ask"
+msgstr "Android가 묻지 않았습니다"
+
+#: Update.kt
+msgid "there isn't enough free space"
+msgstr "여유 공간이 부족합니다"
+
+#: Update.kt
+msgid "Android says that it doesn't fit the installed app"
+msgstr "Android에서 설치된 앱과 맞지 않는다고 합니다"
+
+#: Update.kt
+msgid "this device doesn't allow it"
+msgstr "이 기기에서 허용하지 않습니다"
+
+#: Update.kt
+msgid "Android couldn't install it"
+msgstr "Android가 설치하지 못했습니다"

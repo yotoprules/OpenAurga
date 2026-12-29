@@ -32,6 +32,7 @@ thiserror-impl 1.0.69: MIT OR Apache-2.0  https://github.com/dtolnay/thiserror
 typenum 1.20.1: MIT OR Apache-2.0  https://github.com/paholg/typenum
 unicode-ident 1.0.27: (MIT OR Apache-2.0) AND Unicode-3.0  https://github.com/dtolnay/unicode-ident
 Kotlin standard library: Apache-2.0  https://github.com/JetBrains/kotlin
+Unicode CLDR (names of countries): Unicode-3.0  https://cldr.unicode.org
 Rust standard library: MIT OR Apache-2.0  https://github.com/rust-lang/rust
 
 These packages come without a licence file. The licence named above applies, with the text given below for other packages:
@@ -2382,6 +2383,7 @@ SOFTWARE.
 
 ==============================================================================
 unicode-ident 1.0.27 (LICENSE-UNICODE)
+Unicode CLDR
 ==============================================================================
 
 UNICODE LICENSE V3

@@ -151,6 +151,25 @@ pub const REGIONS: &[Region] = &[
     Region { code: "ZM", name: "Zambia", channels: S2 },
 ];
 
+/// The countries in the user's language, and in the order of their names there.
+pub fn regions() -> Vec<(&'static str, &'static Region)> {
+    // Without their accents, which would come after the Z.
+    let key = |name: &str| -> String {
+        let plain = |c| match c {
+            'À'..='Å' => 'A',
+            'È'..='Ë' => 'E',
+            'Ì'..='Ï' => 'I',
+            'Ò'..='Ö' => 'O',
+            'Ù'..='Ü' => 'U',
+            c => c,
+        };
+        name.chars().map(plain).collect::<String>().to_lowercase()
+    };
+    let mut all: Vec<_> = REGIONS.iter().map(|r| (openaurga_text::t(r.name), r)).collect();
+    all.sort_by_key(|(name, _)| key(name));
+    all
+}
+
 pub fn region(code: &str) -> Option<&'static Region> {
     REGIONS.iter().find(|r| r.code.eq_ignore_ascii_case(code))
 }

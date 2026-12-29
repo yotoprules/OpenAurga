@@ -4,6 +4,8 @@ use sha2::{Digest, Sha256};
 use std::sync::atomic::{AtomicU8, Ordering::SeqCst};
 use std::sync::Arc;
 
+use openaurga_text::{t, tf};
+
 pub const HOST: &str = "api.github.com";
 /// Newest first. Includes pre-releases, which GitHub's "latest" address leaves out.
 pub const PATH: &str = "/repos/yotoprules/OpenAurga/releases?per_page=10";
@@ -26,7 +28,7 @@ fn numbers(version: &str) -> Option<[u32; 3]> {
 /// Compares GitHub's list of releases with the running version. `Err` if it isn't such a list.
 pub fn compare(list: &str, running: &str) -> Result<Release, String> {
     if !list.trim_start().starts_with('[') {
-        return Err("GitHub sent something unexpected.".into());
+        return Err(tf!("{who} sent something unexpected.", who = "GitHub").into());
     }
     // Quotes inside a release's own text are escaped, so this only finds the real field.
     let compact: String = list.chars().filter(|c| !c.is_whitespace()).collect();
@@ -56,11 +58,11 @@ pub type Fetch<'a> = &'a dyn Fn(&str, &str, &mut dyn FnMut(u8)) -> Result<Vec<u8
 pub fn download(version: &str, file: &str, fetch: Fetch, progress: &mut dyn FnMut(u8)) -> Result<Vec<u8>, String> {
     let path = |name: &str| format!("/yotoprules/OpenAurga/releases/download/v{version}/{name}");
     let sums = fetch(FILE_HOST, &path(SUMS), &mut |_| {})?;
-    let sum = sum_of(&String::from_utf8_lossy(&sums), file).ok_or_else(|| format!("version {version} has no checksum for {file}."))?;
+    let sum = sum_of(&String::from_utf8_lossy(&sums), file).ok_or_else(|| tf!("version {version} has no checksum for {file}.", version, file))?;
     let data = fetch(FILE_HOST, &path(file), progress)?;
     let got: String = Sha256::digest(&data).iter().map(|b| format!("{b:02x}")).collect();
     if got != sum {
-        return Err("the download was damaged. Try again.".into());
+        return Err(t("the download was damaged. Try again.").into());
     }
     Ok(data)
 }

@@ -31,16 +31,24 @@ class Bluetooth(private val context: Context) {
     private val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter
     private var callback: ScanCallback? = null
 
+    enum class Lack { PERMISSION, ON, LOCATION, OTHER }
+
+    /** What kind of thing the latest answer of [missing] or [search] is about. */
+    var lacks = Lack.OTHER
+        private set
+
     /** What the user has to change first, or null. */
     fun missing(): String? = when {
-        adapter == null || !context.packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE) -> "This device has no Bluetooth that fits the AURGA."
+        adapter == null || !context.packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE) -> because(Lack.OTHER, t("This device has no Bluetooth that fits the AURGA."))
         permissions.any { context.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED } ->
-            if (Build.VERSION.SDK_INT >= 31) "Allow OpenAurga to find nearby devices. If Android no longer asks, do it in the app's permissions."
-            else "Allow OpenAurga to use the location. This version of Android demands it for any Bluetooth search. OpenAurga doesn't look at where you are."
-        !adapter.isEnabled -> "Bluetooth is turned off."
-        Build.VERSION.SDK_INT < 31 && !locationOn() -> "Turn on the location in Android's settings. This version of Android demands it for any Bluetooth search."
+            if (Build.VERSION.SDK_INT >= 31) because(Lack.PERMISSION, t("Allow OpenAurga to find nearby devices. If Android no longer asks, do it in the app's permissions."))
+            else because(Lack.PERMISSION, t("Allow OpenAurga to use the location. This version of Android demands it for any Bluetooth search. OpenAurga doesn't look at where you are."))
+        !adapter.isEnabled -> because(Lack.ON, t("Bluetooth is turned off."))
+        Build.VERSION.SDK_INT < 31 && !locationOn() -> because(Lack.LOCATION, t("Turn on the location in Android's settings. This version of Android demands it for any Bluetooth search."))
         else -> null
     }
+
+    private fun because(l: Lack, text: String) = text.also { lacks = l }
 
     private fun locationOn(): Boolean {
         val m = context.getSystemService(LocationManager::class.java) ?: return true
@@ -51,7 +59,7 @@ class Bluetooth(private val context: Context) {
     /** `found` can come many times for the same device. Both functions are called on the main thread. */
     fun search(found: (Heard) -> Unit, failed: (String) -> Unit) {
         stop()
-        val scanner = adapter?.bluetoothLeScanner ?: return failed("Bluetooth is turned off.")
+        val scanner = adapter?.bluetoothLeScanner ?: return failed(because(Lack.ON, t("Bluetooth is turned off.")))
         val c = object : ScanCallback() {
             override fun onScanResult(type: Int, r: ScanResult) {
                 val record = r.scanRecord ?: return
@@ -59,11 +67,11 @@ class Bluetooth(private val context: Context) {
                 found(Heard(id, record.deviceName.orEmpty(), r.device, r.rssi))
             }
 
-            override fun onScanFailed(code: Int) = failed("The Bluetooth search didn't start (error $code). Turn Bluetooth off and on again.")
+            override fun onScanFailed(code: Int) = failed(because(Lack.OTHER, t("The Bluetooth search didn't start (error {code}). Turn Bluetooth off and on again.", "code" to code)))
         }
         callback = c
         val how = ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build()
-        runCatching { scanner.startScan(null, how, c) }.onFailure { failed("The Bluetooth search didn't start.") }
+        runCatching { scanner.startScan(null, how, c) }.onFailure { failed(because(Lack.OTHER, t("The Bluetooth search didn't start."))) }
     }
 
     fun stop() {
@@ -89,32 +97,32 @@ class BluetoothLink private constructor(context: Context, device: BluetoothDevic
     private var characteristic: BluetoothGattCharacteristic? = null
 
     @Volatile private var lost = false
-    private val gatt: BluetoothGatt = device.connectGatt(context, false, this, BluetoothDevice.TRANSPORT_LE) ?: throw IOException("Bluetooth is turned off")
+    private val gatt: BluetoothGatt = device.connectGatt(context, false, this, BluetoothDevice.TRANSPORT_LE) ?: throw IOException(t("Bluetooth is turned off"))
 
     /** Waits for one of these steps to be done. */
     private fun await(step: String, seconds: Long) {
         val end = System.nanoTime() + TimeUnit.SECONDS.toNanos(seconds)
         while (true) {
-            val e = events.poll(end - System.nanoTime(), TimeUnit.NANOSECONDS) ?: throw IOException("it took too long")
+            val e = events.poll(end - System.nanoTime(), TimeUnit.NANOSECONDS) ?: throw IOException(t("it took too long"))
             if (e == step) return
-            if (e == LOST || e == "$step failed") throw IOException(if (e == LOST) "the connection was lost" else "the AURGA refused it")
+            if (e == LOST || e == "$step failed") throw IOException(if (e == LOST) t("the Bluetooth connection was lost") else t("the AURGA refused it"))
         }
     }
 
     private fun prepare() {
         await("connected", 12)
-        if (!gatt.discoverServices()) throw IOException("the connection was lost")
+        if (!gatt.discoverServices()) throw IOException(t("the Bluetooth connection was lost"))
         await("services", 12)
         val c = gatt.services.flatMap { it.characteristics }.firstOrNull {
             Native.isCommandCharacteristic(it.uuid.toString()) && it.properties and BluetoothGattCharacteristic.PROPERTY_NOTIFY != 0
-        } ?: throw IOException("the device doesn't offer its settings")
+        } ?: throw IOException(t("the device doesn't offer its settings over Bluetooth"))
         gatt.setCharacteristicNotification(c, true)
         characteristic = c
         // The official app skips this step, so the device may send its answers even if it fails.
         c.getDescriptor(NOTIFY)?.let {
             if (writeDescriptor(it)) runCatching { await("descriptor", 5) }
         }
-        if (lost) throw IOException("the connection was lost")
+        if (lost) throw IOException(t("the Bluetooth connection was lost"))
     }
 
     @Suppress("DEPRECATION")
@@ -137,14 +145,14 @@ class BluetoothLink private constructor(context: Context, device: BluetoothDevic
             c.value = piece
             gatt.writeCharacteristic(c)
         }
-        if (lost || !begun) throw IOException("the connection was lost")
+        if (lost || !begun) throw IOException(t("the Bluetooth connection was lost"))
         await("written", 8)
         null
     } catch (e: IOException) {
-        "the Bluetooth connection failed: ${e.message}"
+        t("the Bluetooth connection failed: {reason}", "reason" to e.message)
     }
 
-    override fun next(wait: Int): ByteArray? = heard.poll(wait.toLong(), TimeUnit.MILLISECONDS) ?: if (lost) throw IOException("the connection was lost") else null
+    override fun next(wait: Int): ByteArray? = heard.poll(wait.toLong(), TimeUnit.MILLISECONDS) ?: if (lost) throw IOException(t("the Bluetooth connection was lost")) else null
 
     fun close() {
         lost = true

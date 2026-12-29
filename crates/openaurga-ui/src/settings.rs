@@ -38,6 +38,8 @@ pub struct Settings {
     /// Other addresses and networks to search.
     pub places: Vec<String>,
     pub theme: Theme,
+    /// The code of a language, or empty for that of the system.
+    pub language: String,
     pub sound: bool,
     pub input: bool,
     pub start_full: bool,
@@ -59,6 +61,7 @@ impl Default for Settings {
             devices: Vec::new(),
             places: Vec::new(),
             theme: Theme::System,
+            language: String::new(),
             sound: true,
             input: true,
             start_full: false,
@@ -111,6 +114,7 @@ impl Settings {
             match key {
                 "place" => s.places.push(value.into()),
                 "theme" => s.theme = THEMES.iter().find(|t| t.0 == value).map_or(Theme::System, |t| t.1),
+                "language" => s.language = value.into(),
                 "sound" => s.sound = on,
                 "muted" => s.sound = !on,
                 "input" => s.input = on,
@@ -137,7 +141,7 @@ impl Settings {
     /// `hide` encrypts a passcode for storing. One that can't be encrypted isn't stored.
     pub fn format(&self, hide: impl Fn(&str) -> Option<String>) -> String {
         let theme = THEMES.iter().find(|t| t.1 == self.theme).map_or("system", |t| t.0);
-        let mut out = format!("theme={theme}\nshape={}\n", self.shape);
+        let mut out = format!("theme={theme}\nlanguage={}\nshape={}\n", clean(&self.language), self.shape);
         for (key, on) in [
             ("sound", self.sound),
             ("input", self.input),
@@ -209,6 +213,7 @@ mod tests {
             ],
             places: vec!["10.0.0.*".into()],
             theme: Theme::Dark,
+            language: "zh-Hant".into(),
             sound: false,
             shape: 3,
             cut_bars: false,

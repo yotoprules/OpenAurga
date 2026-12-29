@@ -47,6 +47,8 @@ class Store(context: Context) {
     var devices = mutableListOf<Device>()
     /** Other addresses and networks to search. */
     var places = mutableListOf<String>()
+    /** The code of the chosen language, or empty to use the system's. */
+    var language = ""
     var theme = Theme.SYSTEM
     var sound = true
     var input = true
@@ -71,6 +73,7 @@ class Store(context: Context) {
         enumValues<T>().firstOrNull { it.name == saved.getString(key, null) } ?: usual
 
     private fun load() {
+        language = saved.getString("language", null) ?: language
         theme = choice("theme", theme)
         touch = choice("touch", touch)
         sound = saved.getBoolean("sound", sound)
@@ -106,7 +109,7 @@ class Store(context: Context) {
                 .put("passcode", d.passcode?.let(Secrets::hide) ?: "").put("quality", d.quality).put("mac", d.mac)
         }
         saved.edit()
-            .putString("theme", theme.name).putString("touch", touch.name)
+            .putString("language", language).putString("theme", theme.name).putString("touch", touch.name)
             .putBoolean("sound", sound).putBoolean("input", input).putBoolean("relative", relative).putInt("speed", speed)
             .putBoolean("cut_bars", cutBars).putInt("shape", shape).putBoolean("floating", floating)
             .putBoolean("software_video", softwareVideo).putBoolean("check_updates", checkUpdates).putString("skip_update", skipUpdate).putBoolean("log", log)
@@ -119,6 +122,7 @@ class Store(context: Context) {
         val list = saved.getString("devices", "[]")
         saved.edit().clear().putString("devices", list).apply()
         val fresh = devices
+        language = ""
         theme = Theme.SYSTEM
         touch = Touch.TRACKPAD
         sound = true
@@ -158,9 +162,12 @@ class Store(context: Context) {
     }
 
     companion object {
+        /** The chosen language, for before everything else is loaded. */
+        fun language(c: Context) = c.getSharedPreferences("settings", Context.MODE_PRIVATE).getString("language", null).orEmpty()
+
         /** Names of the picture shapes, and what they are. The first one keeps the shape as it is sent. */
-        val SHAPES = listOf("As sent" to 0f, "16:10" to 1.6f, "16:9" to 16 / 9f, "4:3" to 4 / 3f, "21:9" to 21 / 9f)
-        val QUALITIES = listOf("Internet (lowest)", "Streaming", "HD", "Game (highest)")
+        val SHAPES = listOf(mark("As sent") to 0f, "16:10" to 1.6f, "16:9" to 16 / 9f, "4:3" to 4 / 3f, "21:9" to 21 / 9f)
+        val QUALITIES = listOf(mark("Internet (lowest)"), mark("Streaming"), "HD", mark("Game (highest)"))
 
         /** The app switches between the settings as needed. */
         const val AUTOMATIC = 4

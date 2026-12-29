@@ -1,5 +1,6 @@
 //! Bluetooth through BlueZ, the service that Linux desktops use for it.
 
+use openaurga_text::{mark, t, tf};
 use super::{End, Found};
 use openaurga_client::manage::{is_command_characteristic, Advert, Pieces, BLUETOOTH_COMPANY};
 use std::collections::HashMap;
@@ -15,14 +16,14 @@ const BLUEZ: &str = "org.bluez";
 const ADAPTER: &str = "org.bluez.Adapter1";
 const DEVICE: &str = "org.bluez.Device1";
 const CHARACTERISTIC: &str = "org.bluez.GattCharacteristic1";
-const MISSING: &str = "This computer's Bluetooth service isn't running.";
+const MISSING: &str = mark("This computer's Bluetooth service isn't running.");
 
 type Properties = HashMap<String, OwnedValue>;
 type Objects = HashMap<OwnedObjectPath, HashMap<String, Properties>>;
 
 fn bus() -> Result<Bus, String> {
     let bus = Builder::system().and_then(|b| b.method_timeout(Duration::from_secs(20)).build());
-    bus.map_err(|_| MISSING.into())
+    bus.map_err(|_| t(MISSING).into())
 }
 
 fn call<B: serde::Serialize + DynamicType>(bus: &Bus, path: &str, interface: &str, method: &str, body: &B) -> zbus::Result<zbus::Message> {
@@ -30,7 +31,7 @@ fn call<B: serde::Serialize + DynamicType>(bus: &Bus, path: &str, interface: &st
 }
 
 fn objects(bus: &Bus) -> Result<Objects, String> {
-    let answer = call(bus, "/", "org.freedesktop.DBus.ObjectManager", "GetManagedObjects", &()).map_err(|_| MISSING)?;
+    let answer = call(bus, "/", "org.freedesktop.DBus.ObjectManager", "GetManagedObjects", &()).map_err(|_| t(MISSING))?;
     answer.body().deserialize().map_err(|e| e.to_string())
 }
 
@@ -51,11 +52,11 @@ pub fn search(end: &End, report: &mut dyn FnMut(Vec<Found>)) -> Result<(), Strin
     let all = objects(&bus)?;
     let adapters: Vec<_> = all.iter().filter_map(|(path, i)| Some((path, i.get(ADAPTER)?))).collect();
     if adapters.is_empty() {
-        return Err("This computer has no Bluetooth adapter.".into());
+        return Err(t("This computer has no Bluetooth adapter.").into());
     }
     let on: Vec<_> = adapters.iter().filter(|(_, p)| get(p, "Powered") == Some(true)).map(|(path, _)| path.as_str()).collect();
     if on.is_empty() {
-        return Err("Bluetooth is turned off on this computer.".into());
+        return Err(t("Bluetooth is turned off.").into());
     }
     let mut problem = None;
     let mut going = 0;
@@ -68,7 +69,7 @@ pub fn search(end: &End, report: &mut dyn FnMut(Vec<Found>)) -> Result<(), Strin
         }
     }
     if let Some(p) = problem.filter(|_| going == 0) {
-        return Err(format!("The Bluetooth search didn't start: {p}."));
+        return Err(tf!("The Bluetooth search didn't start: {reason}.", reason = p));
     }
     // The search ends with the connection to the bus at the latest.
     while !end.within(Duration::from_millis(700)) {
@@ -112,7 +113,7 @@ impl Connection {
                 tries = connect(&c);
             }
         }
-        tries.map_err(|e| format!("the Bluetooth connection failed ({})", reason(e)))?;
+        tries.map_err(|e| tf!("the Bluetooth connection failed: {reason}", reason = reason(e)))?;
         let end = Instant::now() + Duration::from_secs(12);
         c.characteristic = loop {
             let all = objects(&c.bus)?;
@@ -126,7 +127,7 @@ impl Connection {
                 break path.to_string();
             }
             if ready || Instant::now() > end {
-                return Err("the device doesn't offer its settings over Bluetooth".into());
+                return Err(t("the device doesn't offer its settings over Bluetooth").into());
             }
             sleep(Duration::from_millis(200));
         };
@@ -150,7 +151,7 @@ impl Connection {
             }
         });
         call(&c.bus, &c.characteristic, CHARACTERISTIC, "StartNotify", &())
-            .map_err(|e| format!("the device doesn't send answers over Bluetooth ({})", reason(e)))?;
+            .map_err(|e| tf!("the device doesn't send answers over Bluetooth ({reason})", reason = reason(e)))?;
         Ok(c)
     }
 }
@@ -159,7 +160,7 @@ impl Pieces for Connection {
     fn write(&mut self, piece: &[u8]) -> Result<(), String> {
         let how = HashMap::from([("type", Value::from("request"))]);
         call(&self.bus, &self.characteristic, CHARACTERISTIC, "WriteValue", &(piece, how))
-            .map_err(|e| format!("the Bluetooth connection was lost ({})", reason(e)))?;
+            .map_err(|e| tf!("the Bluetooth connection was lost ({reason})", reason = reason(e)))?;
         Ok(())
     }
 
@@ -167,7 +168,7 @@ impl Pieces for Connection {
         match self.heard.recv_timeout(wait) {
             Ok(p) => Ok(Some(p)),
             Err(RecvTimeoutError::Timeout) => Ok(None),
-            Err(RecvTimeoutError::Disconnected) => Err("the Bluetooth connection was lost".into()),
+            Err(RecvTimeoutError::Disconnected) => Err(t("the Bluetooth connection was lost").into()),
         }
     }
 }
