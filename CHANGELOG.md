@@ -1,5 +1,22 @@
 # Changes
 
+## 0.6.1
+
+You no longer need the official app to set up an AURGA.
+
+- **Set up by Bluetooth** finds an AURGA nearby, also a new one or one that isn't on your Wi-Fi, and connects it to a network
+- **AURGA settings**, in the menu beside a device, changes its Wi-Fi network, name, passcode, hotspot, Wake on LAN, USB mode and WireGuard, restarts it, or goes back to its factory settings
+- **Check for new firmware** can now install it. This is experimental and can break your AURGA for good if something goes wrong, so read the warning first. The official app is the safer way
+- **Keep pressing** in the menu presses a key such as F2 or Del over and over, to get into the BIOS of a computer that starts
+- The firmware is shown as its build number
+- On Android: while the keyboard is open in the direct and touchscreen modes, one finger moves the picture, so you can see what you type. A tap still goes to the computer
+- On Android 10 or newer, the app can join the AURGA's own hotspot by itself
+- An AURGA without a passcode no longer makes the Windows and Linux programs ask for one
+
+Installing firmware, WireGuard and going back to the factory settings have only been tried on a simulated AURGA so far.
+
+**Download** `OpenAurga-setup.exe` or `OpenAurga-portable.zip` for Windows, `OpenAurga-x86_64.AppImage` for Linux, or `OpenAurga.apk` for Android.
+
 ## 0.5.1
 
 OpenAurga now also runs on Android phones and tablets, from Android 8.

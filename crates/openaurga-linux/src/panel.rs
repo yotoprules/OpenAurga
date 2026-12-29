@@ -143,7 +143,7 @@ impl Panel {
                 SDLK_X => return self.events.push(Event::Cut),
                 SDLK_V => {
                     if let Some(t) = clipboard() {
-                        self.events.push(Event::Paste(t.replace(['\r', '\n'], " ")));
+                        self.events.push(Event::Paste(t.replace("\r\n", "\n")));
                     }
                     return;
                 }

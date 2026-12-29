@@ -91,6 +91,7 @@ class SessionScreen(
     private var full = false
     private var orientation = 0
     private var keyboardOpen = false
+    private var explained = false
 
     init {
         setBackgroundColor(Color.BLACK)
@@ -205,7 +206,11 @@ class SessionScreen(
     /** Gives every part its place, for the current shape of the window and keyboard. */
     private fun arrange() {
         val e = edges
-        keyboardOpen = (e?.keyboard ?: 0) > 0
+        val open = (e?.keyboard ?: 0) > 0
+        if (open != keyboardOpen) {
+            keyboardOpen = open
+            keyboardChanged()
+        }
         val bars = e?.bars
         val bottom = maxOf(e?.keyboard ?: 0, if (full) 0 else bars?.bottom ?: 0)
         val upright = !full && !wide
@@ -237,6 +242,20 @@ class SessionScreen(
         floating.post { floating.settle() }
     }
 
+    private fun keyboardChanged() {
+        placed = false
+        if (keyboardOpen) {
+            zoomedBefore = view.zoom > 1
+            if (inputOn && !store.relative && store.touch != Touch.TRACKPAD && !explained) {
+                explained = true
+                say("Move the picture with one finger. A tap still goes to the computer.")
+            }
+        } else if (asTouchscreen && !zoomedBefore) {
+            // In these modes, fingers couldn't bring it back to its normal size.
+            view.reset()
+        }
+    }
+
     /** In full screen the row of keys lies over the picture, right above the keyboard. */
     private fun moveKeyBar() {
         val over = full
@@ -263,7 +282,7 @@ class SessionScreen(
         val covered = if (full && keyboardOpen) (edges?.keyboard ?: 0) + look.dp(48) else 0
         view.shape(aspect())
         view.area(pw, ph, ph - covered)
-        if (keyboardOpen) view.follow(x, y)
+        if (keyboardOpen && !placed) view.follow(x, y)
         moveSurface()
     }
 
@@ -405,6 +424,7 @@ class SessionScreen(
     private fun showNote() {
         val text = when {
             !connected -> "Connection lost. Reconnecting..."
+            pressing != null -> "Pressing ${pressing?.first} over and over. Touch the picture to stop."
             !signal -> "No picture from the connected computer"
             else -> passing
         }
@@ -434,6 +454,13 @@ class SessionScreen(
 
     private fun touched(v: View, e: MotionEvent, onPicture: Boolean): Boolean {
         if (panel != null) return true
+        if (e.actionMasked == MotionEvent.ACTION_DOWN) {
+            stopping = pressing != null
+            stopPressing()
+            moving = onPicture && keyboardOpen && inputOn && !store.relative && store.touch != Touch.TRACKPAD
+        }
+        // The touch that ends the pressing does nothing else.
+        if (stopping) return true
         val tool = e.getToolType(0)
         if (onPicture && (tool == MotionEvent.TOOL_TYPE_MOUSE || e.isFromSource(InputDevice.SOURCE_MOUSE) && tool != MotionEvent.TOOL_TYPE_FINGER)) {
             return realMouse(e)
@@ -441,7 +468,7 @@ class SessionScreen(
         if (onPicture && (tool == MotionEvent.TOOL_TYPE_STYLUS || tool == MotionEvent.TOOL_TYPE_ERASER) && store.touch.ordinal <= Touch.DIRECT.ordinal) {
             return pen(e)
         }
-        if (onPicture && inputOn && store.touch.ordinal > Touch.DIRECT.ordinal) sendTouch(e)
+        if (onPicture && inputOn && !moving && store.touch.ordinal > Touch.DIRECT.ordinal) sendTouch(e)
         touchOnPicture = onPicture
         if (e.actionMasked == MotionEvent.ACTION_CANCEL) {
             gestures.cancel()
@@ -456,9 +483,69 @@ class SessionScreen(
     private var touchOnPicture = true
     private val asTouchscreen get() = touchOnPicture && store.touch.ordinal > Touch.DIRECT.ordinal
 
-    override val controls get() = inputOn
+    override val controls get() = inputOn && !moving
+
+    /**
+     * While the keyboard is open, fingers move the picture in the modes in which they otherwise touch the
+     * computer, because the keyboard leaves little room for it. A tap still gets through.
+     */
+    private var moving = false
+    /** The user has moved the picture since the keyboard opened, so it no longer goes to the pointer by itself. */
+    private var placed = false
+    private var zoomedBefore = false
+    private var tapAt = 0f to 0f
+
+    override fun tapped() {
+        if (!moving || !inputOn) return
+        val (atX, atY) = tapAt
+        place(atX, atY)
+        if (store.touch == Touch.DIRECT) {
+            send()
+            return click(Gestures.LEFT)
+        }
+        val at = view.toDesktop(atX, atY)
+        reportTouch(listOf(0 to at), SystemClock.uptimeMillis()) { true }
+        main.postDelayed({ reportTouch(listOf(0 to at), SystemClock.uptimeMillis()) { false } }, 50)
+    }
+
+    // Keys that are pressed over and over, for getting into the BIOS
+
+    private var pressing: Triple<String, Int, Int>? = null
+    private var pressed = false
+    private var stopping = false
+    private val pressAgain = object : Runnable {
+        override fun run() {
+            val (_, m, k) = pressing ?: return
+            pressed = !pressed
+            keys(m, k, pressed)
+            main.postDelayed(this, 100)
+        }
+    }
+
+    private fun keys(modifiers: Int, key: Int, down: Boolean) {
+        for (bit in 0..7) if (modifiers shr bit and 1 != 0) Native.key(session, 0xe0 + bit, down)
+        if (key != 0) Native.key(session, key, down)
+    }
+
+    override fun press(name: String, modifiers: Int, key: Int) {
+        stopPressing()
+        pressing = Triple(name, modifiers, key)
+        pressed = false
+        pressAgain.run()
+        showNote()
+    }
+
+    private fun stopPressing() {
+        val (_, m, k) = pressing ?: return
+        pressing = null
+        main.removeCallbacks(pressAgain)
+        if (pressed) keys(m, k, false)
+        showNote()
+    }
 
     override fun touched(x: Float, y: Float) {
+        tapAt = x to y
+        if (moving) return
         if (inputOn && touchOnPicture && store.touch == Touch.DIRECT && !store.relative) place(x, y)
     }
 
@@ -528,14 +615,16 @@ class SessionScreen(
     }
 
     override fun zoom(factor: Float, x: Float, y: Float) {
-        if (asTouchscreen && inputOn) return
+        if (asTouchscreen && inputOn && !moving) return
+        placed = true
         // On the trackpad there is no point below the fingers, so it zooms towards the pointer.
         if (touchOnPicture) view.zoomBy(factor, x, y) else view.zoomBy(factor, view.x + this.x * view.w, view.y + this.y * view.h)
         moveSurface()
     }
 
     override fun pan(dx: Float, dy: Float) {
-        if (asTouchscreen && inputOn) return
+        if (asTouchscreen && inputOn && !moving) return
+        placed = true
         view.pan(dx, dy)
         moveSurface()
     }
@@ -554,18 +643,24 @@ class SessionScreen(
             MotionEvent.ACTION_POINTER_UP -> e.actionIndex
             else -> -1
         }
-        val fingers = (0 until min(e.pointerCount, 4)).map { i ->
-            val (px, py) = view.toDesktop(e.getX(i), e.getY(i))
-            val (x, y) = px.coerceIn(0f, 1f) to py.coerceIn(0f, 1f)
-            val down = gone != -2 && gone != i
+        // Where the picture goes when the keyboard opens.
+        place(e.x, e.y)
+        val all = (0 until min(e.pointerCount, 4)).map { e.getPointerId(it) to view.toDesktop(e.getX(it), e.getY(it)) }
+        reportTouch(all, e.eventTime) { gone != -2 && gone != it }
+    }
+
+    /** Fingers by their number and place on the desktop. */
+    private fun reportTouch(all: List<Pair<Int, Pair<Float, Float>>>, time: Long, isDown: (Int) -> Boolean) {
+        val fingers = all.mapIndexed { i, (id, at) ->
+            val (x, y) = at.first.coerceIn(0f, 1f) to at.second.coerceIn(0f, 1f)
             if (store.touch == Touch.WINDOWS) {
                 val (left, top, w, h) = desktop
-                TouchReports.Finger(e.getPointerId(i), TouchReports.withBars(x, left, w, size.first), TouchReports.withBars(y, top, h, size.second), down)
+                TouchReports.Finger(id, TouchReports.withBars(x, left, w, size.first), TouchReports.withBars(y, top, h, size.second), isDown(i))
             } else {
-                TouchReports.Finger(e.getPointerId(i), x, y, down)
+                TouchReports.Finger(id, x, y, isDown(i))
             }
         }
-        val reports = if (store.touch == Touch.WINDOWS) TouchReports.windows(fingers, e.eventTime) else listOf(TouchReports.single(fingers.first()))
+        val reports = if (store.touch == Touch.WINDOWS) TouchReports.windows(fingers, time) else listOf(TouchReports.single(fingers.first()))
         reports.forEach { Native.report(session, it) }
     }
 
@@ -625,6 +720,7 @@ class SessionScreen(
     }
 
     private fun letGo() {
+        stopPressing()
         keyBar.letGo()
         Native.releaseKeys(session)
         if (held != 0) {
@@ -646,6 +742,7 @@ class SessionScreen(
     }
 
     override fun typed(text: String) {
+        stopPressing()
         if (!inputOn) return
         var missing = false
         text.codePoints().forEach { c ->
@@ -659,6 +756,7 @@ class SessionScreen(
 
     override fun key(e: KeyEvent): Boolean {
         val key = Hid.of(e) ?: return false
+        stopPressing()
         if (inputOn && (e.action == KeyEvent.ACTION_UP || e.repeatCount == 0)) Native.key(session, key, e.action == KeyEvent.ACTION_DOWN)
         return true
     }
@@ -749,7 +847,7 @@ class SessionScreen(
 
     private fun describeTouch() {
         hint.text = if (store.touch.ordinal > Touch.DIRECT.ordinal) {
-            "Trackpad\n\nTouches on the picture go to the computer as they are.\nTap with 3 fingers for the menu."
+            "Trackpad\n\nTouches on the picture go to the computer as they are.\nWhile the keyboard is open, they move the picture.\nTap with 3 fingers for the menu."
         } else {
             "Tap to click, with 2 fingers to right-click\nMove 2 fingers to scroll, pinch to zoom\nHold, then move to drag\nTap twice with 2 fingers for the keyboard\nTap with 3 fingers for the menu"
         }

@@ -73,7 +73,7 @@ while True:
         assert re.fullmatch(rb"mdc\[\d+\]=\d{13}\|0", d), d
         if not a.no_discovery:
             disc.sendto(b'mds="Mock AURGA" id="53ec4e71d0000000" model="1" ip="127.0.0.1" build="321" '
-                        b'version="2.1.0.4" secured="%d" flags="4" account="SECRETACCOUNT"' % bool(a.passcode), src)
+                        b'version="2.1.0.4" secured="1" flags="4" account="SECRETACCOUNT"', src)  # also without a passcode, like the real one
     except BlockingIOError: pass
     for _ in range(500):
         try: d, src = s.recvfrom(4096)

@@ -2,8 +2,10 @@
 
 pub mod bars;
 pub mod discover;
+pub mod firmware;
 pub mod input;
 pub mod link;
+pub mod manage;
 pub mod measure;
 pub mod scancode;
 mod session;
@@ -69,12 +71,24 @@ pub enum Event {
     Stats(Stats),
 }
 
+/// A frame that takes this long delays the next one at 60 frames per second.
+pub const SLOW_FRAME: std::time::Duration = std::time::Duration::from_millis(10);
+/// At least one frame is missing after this long at 60 frames per second.
+pub const QUIET: std::time::Duration = std::time::Duration::from_millis(28);
+
 #[derive(Debug, Default, Clone, Copy)]
 pub struct Stats {
     pub frames: u64,
     pub lost_frames: u64,
     /// Total time between the first and the last block of each frame.
     pub transfer_us: u64,
+    /// Frames that began to arrive but took more than [`SLOW_FRAME`], and how long they took together.
+    /// The device had sent them, or was busy doing so.
+    pub slow_frames: u64,
+    pub slow_us: u64,
+    /// Times that no frame began for more than [`QUIET`], although the one before had arrived quickly.
+    pub quiet_gaps: u64,
+    pub video_bytes: u64,
     pub repeated_blocks: u64,
     pub rebuilt_blocks: u64,
     pub reconnects: u32,
@@ -82,6 +96,19 @@ pub struct Stats {
     pub network_us: u32,
     /// Time from sending the latest input until the device confirmed it.
     pub input_us: u32,
+}
+
+impl Stats {
+    /// How the frames since `a` arrived, for the log. Tells pauses in the network from ones before it.
+    pub fn arrival(&self, a: &Stats, seconds: u64) -> String {
+        format!(
+            "{:.1} Mbit/s, slow frames {} ({} ms), quiet gaps {}",
+            (self.video_bytes - a.video_bytes) as f64 * 8.0 / 1e6 / seconds.max(1) as f64,
+            self.slow_frames - a.slow_frames,
+            (self.slow_us - a.slow_us) / 1000,
+            self.quiet_gaps - a.quiet_gaps
+        )
+    }
 }
 
 pub(crate) enum Control {

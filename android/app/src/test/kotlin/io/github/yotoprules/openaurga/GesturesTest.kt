@@ -13,6 +13,7 @@ class GesturesTest {
         override fun touched(x: Float, y: Float) {}
         override fun moved(x: Float, y: Float, dx: Float, dy: Float, seconds: Float) { seen += "move ${dx.toInt()} ${dy.toInt()}" }
         override fun click(button: Int) { seen += "click $button" }
+        override fun tapped() { seen += "tapped" }
         override fun hold(down: Boolean) { seen += "hold $down" }
         override fun scroll(steps: Int) { seen += "scroll $steps" }
         override fun zoom(factor: Float, x: Float, y: Float) { seen += "zoom" }
@@ -116,13 +117,29 @@ class GesturesTest {
         assertTrue(seen.toString(), "zoom" in seen && seen.none { it.startsWith("scroll") || it.startsWith("click") })
     }
 
-    @Test fun `while watching a finger moves the picture`() {
+    @Test fun `while watching or typing a finger moves the picture and a tap is still told`() {
         watching = true
         at(0 to 0)
         at(20 to 0)
         later(500)
         at()
-        tap(1)
         assertEquals(listOf("pan 20 0"), seen)
+        tap(1)
+        assertEquals(listOf("pan 20 0", "tapped"), seen)
+        seen.clear()
+        // Holding still is neither a tap nor a drag.
+        at(0 to 0)
+        later(1000)
+        at()
+        assertTrue(seen.isEmpty())
+    }
+
+    @Test fun `while watching or typing two fingers move the picture too`() {
+        watching = true
+        at(0 to 0, 100 to 0)
+        at(0 to 30, 100 to 30)
+        at(0 to 90, 100 to 90)
+        at()
+        assertTrue(seen.toString(), "pan 0 60" in seen && seen.none { it.startsWith("scroll") || it.startsWith("click") || it == "tapped" })
     }
 }

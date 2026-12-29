@@ -2,6 +2,7 @@
 //!
 //! The program around it feeds in what happened and carries out the returned [`Action`]s.
 
+mod device;
 pub mod look;
 pub mod menu;
 pub mod over;
@@ -11,6 +12,9 @@ pub mod update;
 
 use openaurga_client::discover::{parse_place, Device};
 use openaurga_client::parse_mac;
+pub use device::Host;
+use openaurga_client::firmware::{Failure, Step};
+use openaurga_client::manage::{FixedAddress, Join, Op, Problem};
 use egui::{vec2, Align, Color32, CornerRadius, Layout, Rect, RichText, Sense, Stroke, StrokeKind, Ui, Vec2};
 use look::{of, Icon};
 use settings::{SavedDevice, Settings, Theme};
@@ -22,6 +26,8 @@ pub const SHAPES: [&str; 5] = ["As sent", "16:10", "16:9", "4:3", "21:9"];
 pub const QUALITIES: [&str; 4] = ["Internet (lowest)", "Streaming", "HD", "Game (highest)"];
 pub const MAX_PASSCODE: usize = 16;
 const SAME_AS_SYSTEM: &str = if cfg!(windows) { "Same as Windows" } else { "Same as system" };
+const FIRMWARE_RISK: &str = "If the power, the network or this app fails while it installs, the AURGA may never start again, and this app can't repair it. Installing firmware is experimental here: it copies what the official app does, and AURGA doesn't support it.";
+const FIRMWARE_ADVICE: &str = "The official app is the safer way. If you go on, plug the AURGA into a steady power supply, not into a computer that may turn off or sleep.";
 const NOTICE_TIME: Duration = Duration::from_secs(5);
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -35,6 +41,8 @@ pub enum Action {
     Wake { device: usize, mac: Option<[u8; 6]> },
     /// Fetch the number of the newest firmware, then call [`Screens::firmware_checked`].
     CheckFirmware,
+    /// Install the newest firmware, and report to [`Screens::firmware_step`] and [`Screens::firmware_done`].
+    InstallFirmware { device: usize, passcode: String },
     OpenLog,
     /// Ask GitHub for the newest version of this program, then call [`Screens::update_checked`].
     CheckUpdate,
@@ -45,6 +53,10 @@ pub enum Action {
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Page {
     Devices,
+    /// The settings of one device.
+    Device,
+    /// Devices found over Bluetooth.
+    Nearby,
     Settings,
     Help,
 }
@@ -55,10 +67,37 @@ enum Dialog {
     Add { text: String, error: Option<&'static str> },
     Rename { device: usize, text: String },
     Wake { device: usize, text: String, own: bool },
-    Firmware { device: usize, latest: Option<Result<u64, String>> },
+    Firmware {
+        device: usize,
+        latest: Option<Result<u64, String>>,
+        ask_passcode: bool,
+        passcode: String,
+        /// The user has confirmed the risk.
+        understood: bool,
+        install: Option<Install>,
+    },
+    /// Before something is changed on the device.
+    Confirm { title: String, points: Vec<String>, yes: &'static str, busy: String, op: Op },
+    Join {
+        join: Join,
+        hidden: bool,
+        secured: bool,
+        /// Whether it gets a fixed address, if the device can have one.
+        fixed: Option<bool>,
+        address: FixedAddress,
+        show: bool,
+        /// The device is being changed over the network that it leaves.
+        network: bool,
+        error: Option<&'static str>,
+    },
     Remove { device: usize },
     Reset,
     Message { title: String, text: String },
+}
+
+enum Install {
+    Going(Step),
+    Over(Result<u64, Failure>),
 }
 
 pub struct Screens {
@@ -85,6 +124,9 @@ pub struct Screens {
     update: Option<Result<Release, String>>,
     /// The user has put off the update until the next start.
     later: bool,
+    host: Host,
+    nearby: Option<device::Nearby>,
+    opened: Option<device::Opened>,
 }
 
 impl Screens {
@@ -107,6 +149,9 @@ impl Screens {
             checking_update: false,
             update: None,
             later: false,
+            host: Host::default(),
+            nearby: None,
+            opened: None,
         }
     }
 
@@ -205,13 +250,9 @@ impl Screens {
     }
 
     fn start_connecting(&mut self, device: usize) {
-        let secured = self.device_info(device).is_some_and(|d| d.reply.get("secured") == Some("1"));
-        match self.settings.devices[device].passcode.clone() {
-            None if secured => {
-                self.open(Dialog::Passcode { device, text: String::new(), remember: true, show: false, error: None })
-            }
-            passcode => self.connect(device, passcode.unwrap_or_default(), true),
-        }
+        // The AURGA says that it has a passcode even when it doesn't, so only its answer to a login counts.
+        let passcode = self.settings.devices[device].passcode.clone();
+        self.connect(device, passcode.unwrap_or_default(), true);
     }
 
     fn connect(&mut self, device: usize, passcode: String, remember: bool) {
@@ -224,19 +265,27 @@ impl Screens {
 
     pub fn show(&mut self, ui: &mut Ui) -> Vec<Action> {
         ui.ctx().set_theme(look::preference(self.settings.theme));
+        self.device_reports();
         let p = of(ui);
         let side = egui::Frame::new().fill(p.side).inner_margin(egui::Margin::symmetric(12, 18));
         egui::Panel::left("side").exact_size(196.0).resizable(false).show_separator_line(false).frame(side).show(ui, |ui| self.side(ui));
+        if self.page == Page::Device {
+            self.save_bar(ui);
+        }
         let page = egui::Frame::new().fill(p.page).inner_margin(egui::Margin::symmetric(28, 22));
         egui::CentralPanel::default().frame(page).show(ui, |ui| {
-            egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
+            // Its own names for the fields, so that one keeps the cursor when the bar for saving comes or goes.
+            let own = egui::UiBuilder::new().scope_id(egui::Id::unique(("page", self.page as u8)));
+            ui.scope_builder(own, |ui| egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
                 ui.set_max_width(ui.available_width().min(760.0));
                 match self.page {
                     Page::Devices => self.devices(ui),
+                    Page::Device => self.device_page(ui),
+                    Page::Nearby => self.nearby(ui),
                     Page::Settings => self.settings(ui),
                     Page::Help => self.help(ui),
                 }
-            });
+            }));
         });
         self.show_dialog(ui);
         self.show_notice(ui);
@@ -260,7 +309,7 @@ impl Screens {
             (Page::Settings, Icon::Sliders, "Settings"),
             (Page::Help, Icon::Question, "Help"),
         ] {
-            let on = self.page == page;
+            let on = self.page == page || page == Page::Devices && matches!(self.page, Page::Device | Page::Nearby);
             let (r, response) = ui.allocate_exact_size(vec2(ui.available_width(), 38.0), Sense::click());
             response.widget_info(|| egui::WidgetInfo::selected(egui::Role::Tab, true, on, name));
             let color = if on { p.accent_text } else { p.text };
@@ -274,6 +323,8 @@ impl Screens {
             ui.painter().text(r.left_center() + vec2(40.0, 0.0), egui::Align2::LEFT_CENTER, name, font, color);
             if response.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
                 self.page = page;
+                self.nearby = None;
+                self.opened = None;
             }
         }
         ui.with_layout(Layout::bottom_up(Align::Min), |ui| {
@@ -291,6 +342,9 @@ impl Screens {
                 ui.label(RichText::new("Searching").color(p.quiet));
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                if ui.button("Set up by Bluetooth").clicked() {
+                    self.open_nearby();
+                }
                 if ui.button("Add by address").clicked() {
                     self.open(Dialog::Add { text: String::new(), error: None });
                 }
@@ -325,7 +379,7 @@ impl Screens {
         ui.add_space(4.0);
     }
 
-    fn no_devices(&self, ui: &mut Ui) {
+    fn no_devices(&mut self, ui: &mut Ui) {
         let p = of(ui);
         card(ui, |ui| {
             ui.vertical_centered(|ui| {
@@ -337,11 +391,15 @@ impl Screens {
                 ui.label(RichText::new(if looking { "Looking for your AURGA" } else { "No AURGA found" }).family(look::bold()).size(17.0));
                 ui.label(
                     RichText::new(
-                        "Check that it has power and is on the same network as this computer.\nIf it's on another network, add it by its address.",
+                        "Check that it has power and is on the same network as this computer.\nIf it's new, or not on your WiFi yet, set it up by Bluetooth.",
                     )
                     .color(p.quiet),
                 );
-                ui.add_space(26.0);
+                ui.add_space(10.0);
+                if primary(ui, "Set up by Bluetooth").clicked() {
+                    self.open_nearby();
+                }
+                ui.add_space(20.0);
             });
         });
     }
@@ -361,8 +419,8 @@ impl Screens {
                     ui.spacing_mut().item_spacing.y = 3.0;
                     ui.set_width((ui.available_width() - 176.0).max(120.0));
                     ui.add(egui::Label::new(RichText::new(d.title()).family(look::bold()).size(16.0)).truncate());
-                    let version = field("version");
-                    let firmware = if version.is_empty() { String::new() } else { format!("   Firmware {version}") };
+                    let build = field("build");
+                    let firmware = if build.is_empty() { String::new() } else { format!("   Firmware {build}") };
                     ui.add(egui::Label::new(RichText::new(format!("{}{firmware}", d.ip)).color(p.quiet)).truncate());
                     let (word, color) = match (&info, self.searched) {
                         (Some(_), _) => ("Online", p.good),
@@ -399,6 +457,9 @@ impl Screens {
         ui.set_min_width(210.0);
         let d = &self.settings.devices[i];
         let (title, mac, has_passcode) = (d.title().to_string(), d.mac.clone(), d.passcode.is_some());
+        if ui.add_enabled(online, egui::Button::new("AURGA settings")).clicked() {
+            self.open_saved(i);
+        }
         if ui.button("Rename").clicked() {
             self.open(Dialog::Rename { device: i, text: title });
         }
@@ -406,8 +467,7 @@ impl Screens {
             self.open(Dialog::Wake { device: i, own: mac.is_empty(), text: mac });
         }
         if ui.add_enabled(online, egui::Button::new("Check for new firmware")).clicked() {
-            self.open(Dialog::Firmware { device: i, latest: None });
-            self.actions.push(Action::CheckFirmware);
+            self.open_firmware(i, None);
         }
         if has_passcode && ui.button("Forget passcode").clicked() {
             self.settings.devices[i].passcode = None;
@@ -567,7 +627,8 @@ impl Screens {
         });
         section(ui, "If something isn't right", |ui| {
             for (problem, answer) in [
-                ("The AURGA isn't found", "Check that it has power and is on this network, then add it by its address."),
+                ("The AURGA isn't found", "Check that it has power and is on this network, then add it by its address. If it's new, or not on your WiFi yet, choose \"Set up by Bluetooth\"."),
+                ("You need to get into the BIOS", "Restart the computer, then choose its key under \"Keep pressing\" in the menu."),
                 ("The mouse stops short of the edges", "Turn on \"Cut off black bars\". If a film is playing, turn it off instead."),
                 ("The picture is slow or breaks up", "Choose a lower network bandwidth in the menu, or move the AURGA closer to the router."),
                 ("Pasted text is missing letters", "The AURGA types text on the connected computer and only knows plain English characters."),
@@ -710,31 +771,120 @@ impl Screens {
                         Choice::None => {}
                     }
                 }
-                Dialog::Firmware { device, latest } => {
-                    title(ui, "Firmware");
-                    let info = self.device_info(*device);
-                    let build: u64 = info.and_then(|d| d.reply.get("build")?.parse().ok()).unwrap_or(0);
-                    let version = info.and_then(|d| d.reply.get("version")).unwrap_or("unknown");
-                    ui.label(format!("Installed: {version} (build {build})"));
-                    match latest {
+                Dialog::Firmware { device, latest, ask_passcode, passcode, understood, install } => {
+                    let build = |d: &Device| d.reply.get("build")?.parse::<u64>().ok();
+                    let build = self.device_info(*device).and_then(build).unwrap_or(0);
+                    let wrap = |t: &str, color| egui::Label::new(RichText::new(t).color(color)).wrap();
+                    match install {
+                        Some(Install::Going(step)) => {
+                            title(ui, "Installing firmware");
+                            let (what, percent) = match step {
+                                Step::Downloading(n) => ("Downloading it from aurga.com", *n),
+                                Step::Sending(n) => ("Sending it to your AURGA", *n),
+                                Step::Installing(100) => ("Waiting for your AURGA to come back", 100),
+                                Step::Installing(n) => ("Your AURGA is installing it", *n),
+                            };
+                            ui.label(what);
+                            ui.add(egui::ProgressBar::new(f32::from(percent) / 100.0).fill(p.accent).desired_height(8.0));
+                            ui.add(wrap("Keep the AURGA plugged in, and keep this window open.", p.bad));
+                        }
+                        Some(Install::Over(result)) => {
+                            title(ui, if result.is_ok() { "Firmware installed" } else { "The firmware wasn't installed" });
+                            match result {
+                                Ok(n) => ui.add(wrap(&format!("Your AURGA is back and runs build {n}."), p.good)),
+                                Err(Failure::Before(why)) => {
+                                    let why = match why {
+                                        Problem::Passcode => "the passcode wasn't accepted",
+                                        Problem::Other(e) => e.trim_end_matches('.'),
+                                    };
+                                    ui.add(wrap(&format!("It stopped before anything was sent: {why}. Nothing was changed on your AURGA."), p.text))
+                                }
+                                Err(Failure::Unclear(e)) => {
+                                    title(ui, "It isn't certain what happened");
+                                    ui.add(wrap(e, p.bad))
+                                }
+                            };
+                            keep = !close_button(ui, enter);
+                        }
                         None => {
-                            ui.horizontal(|ui| {
-                                ui.add(egui::Spinner::new().size(16.0).color(p.quiet));
-                                ui.label(RichText::new("Asking aurga.com for the newest version").color(p.quiet));
-                            });
-                        }
-                        Some(Ok(n)) if *n > build => {
-                            ui.label(RichText::new(format!("Newer firmware is available (build {n}).")).family(look::bold()));
-                            ui.add(egui::Label::new("Install it with the official AURGA Viewer app. This client can't update firmware.").wrap());
-                        }
-                        Some(Ok(_)) => {
-                            ui.label(RichText::new("Your AURGA is up to date.").color(p.good));
-                        }
-                        Some(Err(e)) => {
-                            ui.add(egui::Label::new(RichText::new(format!("Couldn't check: {e}")).color(p.bad)).wrap());
+                            title(ui, "Firmware");
+                            ui.label(if build > 0 { format!("Installed: build {build}") } else { "The installed build isn't known.".into() });
+                            let newer = match latest {
+                                None => {
+                                    ui.horizontal(|ui| {
+                                        ui.add(egui::Spinner::new().size(16.0).color(p.quiet));
+                                        ui.label(RichText::new("Asking aurga.com for the newest version").color(p.quiet));
+                                    });
+                                    false
+                                }
+                                Some(Ok(n)) if *n > build && build > 0 => {
+                                    ui.label(RichText::new(format!("Newer firmware is available: build {n}")).family(look::bold()));
+                                    true
+                                }
+                                Some(Ok(n)) if build == 0 => {
+                                    ui.label(format!("The newest is build {n}."));
+                                    false
+                                }
+                                Some(Ok(_)) => {
+                                    ui.label(RichText::new("Your AURGA is up to date.").color(p.good));
+                                    false
+                                }
+                                Some(Err(e)) => {
+                                    ui.add(wrap(&format!("Couldn't check: {e}"), p.bad));
+                                    false
+                                }
+                            };
+                            if newer {
+                                ui.add_space(4.0);
+                                ui.label(RichText::new("This can break your AURGA").family(look::bold()).color(p.bad));
+                                ui.add(wrap(FIRMWARE_RISK, p.text));
+                                ui.add(wrap(FIRMWARE_ADVICE, p.quiet));
+                                if *ask_passcode {
+                                    ui.add(field(passcode).password(true).hint_text("The AURGA's passcode, or nothing if it has none").char_limit(MAX_PASSCODE).desired_width(f32::INFINITY));
+                                }
+                                ui.checkbox(understood, "I understand that my AURGA could stop working for good");
+                                let ready = *understood;
+                                // Enter doesn't start this.
+                                match buttons(ui, "Install", ready, false) {
+                                    Choice::Yes => {
+                                        // The page of this device would be out of date afterwards.
+                                        self.close_settings();
+                                        *install = Some(Install::Going(Step::Downloading(0)));
+                                        self.actions.push(Action::InstallFirmware { device: *device, passcode: passcode.clone() });
+                                    }
+                                    Choice::No => keep = false,
+                                    Choice::None => {}
+                                }
+                            } else {
+                                keep = !close_button(ui, enter);
+                            }
                         }
                     }
-                    keep = !close_button(ui, enter);
+                }
+                Dialog::Confirm { title: t, points, yes, busy, op } => {
+                    title(ui, t);
+                    for point in points.iter() {
+                        ui.add(egui::Label::new(point.as_str()).wrap());
+                    }
+                    match buttons(ui, yes, true, enter && *op != Op::FactoryReset) {
+                        Choice::Yes => {
+                            keep = false;
+                            self.go_ahead(op.clone(), std::mem::take(busy));
+                        }
+                        Choice::No => keep = false,
+                        Choice::None => {}
+                    }
+                }
+                Dialog::Join { join, hidden, secured, fixed, address, show, network, error } => {
+                    match device::join_dialog(ui, join, *hidden, *secured, fixed, address, show, *network, error, focus, enter) {
+                        Some(Some(j)) => {
+                            keep = false;
+                            let busy = format!("Joining {}, which can take half a minute", j.name);
+                            self.go_ahead(Op::Join(j), busy);
+                        }
+                        Some(None) => keep = false,
+                        None => {}
+                    }
                 }
                 Dialog::Remove { device } => {
                     title(ui, &format!("Remove {}?", title_of(&self.settings, *device)));
@@ -774,7 +924,8 @@ impl Screens {
         let connecting = matches!(dialog, Dialog::Connecting { .. });
         // A click beside the dialog must not throw away a login that is under way.
         let escape = ui.input(|i| i.key_pressed(egui::Key::Escape));
-        if if connecting { escape } else { modal.should_close() } {
+        let installing = matches!(dialog, Dialog::Firmware { install: Some(Install::Going(_)), .. });
+        if !installing && if connecting { escape } else { modal.should_close() } {
             keep = false;
         }
         if self.dialog.is_some() {
@@ -928,12 +1079,12 @@ mod tests {
     use super::*;
     use openaurga_client::discover::Reply;
 
-    fn device(id: &str, ip: &str) -> Device {
-        let reply = format!("mds=\"Box\" id=\"{id}\" secured=\"1\" version=\"5.0.0.0\"");
+    pub(crate) fn device(id: &str, ip: &str) -> Device {
+        let reply = format!("mds=\"Box\" id=\"{id}\" secured=\"1\" version=\"5.0.0.0\" build=\"4\"");
         Device { ip: ip.parse().unwrap(), reply: Reply::parse(reply.as_bytes()).unwrap() }
     }
 
-    fn screens(devices: Vec<SavedDevice>) -> Screens {
+    pub(crate) fn screens(devices: Vec<SavedDevice>) -> Screens {
         Screens::new(Settings { devices, ..Default::default() }, "test")
     }
 
@@ -958,7 +1109,10 @@ mod tests {
         let mut s = screens(Vec::new());
         s.search_done(vec![device("aa", "10.0.0.1")]);
         s.start_connecting(0);
-        assert!(matches!(s.dialog, Some(Dialog::Passcode { .. })) && s.actions.is_empty());
+        // First without one, because the AURGA may have none.
+        assert_eq!(s.actions, [Action::Connect { device: 0, passcode: String::new() }]);
+        s.passcode_needed(false);
+        assert!(matches!(&s.dialog, Some(Dialog::Passcode { error: None, remember: true, .. })));
         s.connect(0, "bad".into(), true);
         s.passcode_needed(true);
         assert!(matches!(&s.dialog, Some(Dialog::Passcode { error: Some(_), .. })));
@@ -973,18 +1127,22 @@ mod tests {
         assert_eq!(s.settings.devices[0].passcode, None);
     }
 
+    pub(crate) fn draw(s: &mut Screens) {
+        thread_local!(static CONTEXT: egui::Context = {
+            let ctx = egui::Context::default();
+            look::install(&ctx, None);
+            ctx
+        });
+        let screen_rect = Some(Rect::from_min_size(egui::Pos2::ZERO, vec2(900.0, 600.0)));
+        let input = egui::RawInput { screen_rect, ..Default::default() };
+        let mut out = CONTEXT.with(|c| c.run_ui(input, |ui| drop(s.show(ui))));
+        out.textures_delta.clear();
+        assert!(!out.shapes.is_empty());
+    }
+
     #[test]
     fn every_page_and_dialog_draws() {
-        let ctx = egui::Context::default();
-        look::install(&ctx, None);
         let mut s = screens(Vec::new());
-        let draw = |s: &mut Screens| {
-            let screen_rect = Some(Rect::from_min_size(egui::Pos2::ZERO, vec2(900.0, 600.0)));
-            let input = egui::RawInput { screen_rect, ..Default::default() };
-            let mut out = ctx.run_ui(input, |ui| drop(s.show(ui)));
-            out.textures_delta.clear();
-            assert!(!out.shapes.is_empty());
-        };
         draw(&mut s);
         s.search_done(vec![device("aa", "10.0.0.1")]);
         s.update_checked(Ok(Release::Newer("9.0.0".into())));
@@ -993,13 +1151,35 @@ mod tests {
             draw(&mut s);
         }
         let text = String::new;
+        let firmware = |install| Dialog::Firmware {
+            device: 0,
+            latest: Some(Ok(5)),
+            ask_passcode: true,
+            passcode: String::new(),
+            understood: false,
+            install,
+        };
         for d in [
             Dialog::Passcode { device: 0, text: text(), remember: true, show: false, error: Some("x".into()) },
             Dialog::Connecting { device: 0 },
             Dialog::Add { text: text(), error: Some("x") },
             Dialog::Rename { device: 0, text: text() },
             Dialog::Wake { device: 0, text: "1".into(), own: false },
-            Dialog::Firmware { device: 0, latest: Some(Ok(5)) },
+            firmware(None),
+            firmware(Some(Install::Going(Step::Sending(5)))),
+            firmware(Some(Install::Over(Err(Failure::Before(Problem::Passcode))))),
+            firmware(Some(Install::Over(Err(Failure::Unclear("x".into()))))),
+            Dialog::Confirm { title: text(), points: vec!["x".into()], yes: "Save", busy: text(), op: Op::Restart },
+            Dialog::Join {
+                join: Join::default(),
+                hidden: true,
+                secured: true,
+                fixed: Some(true),
+                address: FixedAddress::default(),
+                show: false,
+                network: true,
+                error: Some("x"),
+            },
             Dialog::Remove { device: 0 },
             Dialog::Reset,
             Dialog::Message { title: text(), text: text() },

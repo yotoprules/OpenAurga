@@ -237,7 +237,7 @@ impl Panel {
                 VK_X => return self.events.push(Event::Cut),
                 VK_V => {
                     if let Some(t) = clipboard(self.window) {
-                        self.events.push(Event::Paste(t.replace(['\r', '\n'], " ")));
+                        self.events.push(Event::Paste(t.replace("\r\n", "\n")));
                     }
                     return;
                 }

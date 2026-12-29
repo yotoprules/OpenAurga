@@ -2,8 +2,10 @@
 //! Nothing here touches the network, so every client can share it.
 
 pub mod discovery;
+pub mod manage;
 pub mod packet;
 pub mod passcode;
+pub mod regions;
 pub mod session;
 pub mod sps;
 pub mod video;

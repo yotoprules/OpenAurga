@@ -20,7 +20,7 @@ import kotlin.concurrent.thread
 
 /** The pages outside of a connection. The bar to change between them is at the bottom, or at the side of wide screens. */
 @SuppressLint("ViewConstructor")
-class Home(private val activity: MainActivity, private val look: Look, page: Page, scroll: Int) : FrameLayout(activity) {
+class Home(private val activity: MainActivity, val look: Look, page: Page, scroll: Int, setup: Setup? = null) : FrameLayout(activity) {
     enum class Page(val title: String, val image: Int) {
         DEVICES("Devices", R.drawable.ic_screen), SETTINGS("Settings", R.drawable.ic_settings), HELP("Help", R.drawable.ic_help),
     }
@@ -35,9 +35,17 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
     private val scroller = ScrollView(activity)
     private val tabs = LinearLayout(activity)
 
+    /** Setting up an AURGA, in place of the device list. */
+    var setup = setup
+        private set
+    /** Holds the page, and below it what stays in sight while it scrolls. */
+    private val pane = look.column()
+    private var saveBar: View? = null
+
     val scrolled get() = scroller.scrollY
 
     init {
+        setup?.home = this
         setBackgroundColor(look.p.page)
         body.orientation = if (wide) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
         tabs.orientation = if (wide) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
@@ -49,14 +57,16 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
         scroller.isFillViewport = true
         scroller.clipToPadding = false
         if (wide) body.addView(tabs, LinearLayout.LayoutParams(WRAP_CONTENT, MATCH_PARENT))
-        body.addView(scroller, if (wide) LinearLayout.LayoutParams(0, MATCH_PARENT, 1f) else LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+        pane.addView(scroller, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+        body.addView(pane, if (wide) LinearLayout.LayoutParams(0, MATCH_PARENT, 1f) else LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         if (!wide) body.addView(tabs, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         addView(body, LayoutParams(MATCH_PARENT, MATCH_PARENT))
         setOnApplyWindowInsetsListener { _, insets ->
             val e = Edges(insets).bars
+            if (wide) pane.setPadding(0, 0, e.right, e.bottom)
             if (wide) {
                 tabs.setPadding(e.left, e.top + look.dp(12), 0, e.bottom)
-                scroller.setPadding(0, e.top, e.right, e.bottom)
+                scroller.setPadding(0, e.top, 0, 0)
             } else {
                 tabs.setPadding(e.left, 0, e.right, e.bottom)
                 scroller.setPadding(e.left, e.top, e.right, 0)
@@ -95,12 +105,48 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
     }
 
     fun show(p: Page) {
+        setup?.close()
+        setup = null
         page = p
         scroller.scrollTo(0, 0)
         fill()
     }
 
-    private fun fill() {
+    private fun open(what: Setup.() -> Unit) {
+        val s = Setup(activity)
+        s.home = this
+        setup = s
+        scroller.scrollTo(0, 0)
+        s.what()
+    }
+
+    fun closeSetup() {
+        show(Page.DEVICES)
+        search()
+    }
+
+    /** Goes back by one page. Returns false on the first one. */
+    fun back(): Boolean {
+        if (setup == null && page == Page.DEVICES) return false
+        show(Page.DEVICES)
+        return true
+    }
+
+    private fun setupPage(s: Setup) {
+        val top = look.row()
+        top.addView(look.button("Back") { back() }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { marginEnd = look.dp(12) })
+        top.addView(look.heading(s.title), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        add(top)
+        s.show(::add)
+        s.saveBar()?.let {
+            saveBar = it
+            pane.addView(it)
+        }
+    }
+
+    fun fill() {
+        saveBar?.let(pane::removeView)
+        saveBar = null
         for (t in tabs.children()) {
             val on = t.tag == page
             t as LinearLayout
@@ -115,7 +161,7 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
         content.removeAllViews()
         content.setPadding(look.dp(16), look.dp(18), look.dp(16), look.dp(24))
         when (page) {
-            Page.DEVICES -> devices()
+            Page.DEVICES -> setup?.let(::setupPage) ?: devices()
             Page.SETTINGS -> settings()
             Page.HELP -> help()
         }
@@ -124,7 +170,7 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
     private fun add(v: View, gap: Int = 0) =
         content.addView(v, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = look.dp(gap) })
 
-    private fun say(text: String) = Toast.makeText(activity, text, Toast.LENGTH_SHORT).show()
+    fun say(text: String) = Toast.makeText(activity, text, Toast.LENGTH_SHORT).show()
 
     // Searching
 
@@ -137,12 +183,14 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
     fun start() {
         if (running) return
         running = true
+        setup?.seen(true)
         search()
         if (store.checkUpdates && !checked) checkUpdate()
     }
 
     fun stop() {
         running = false
+        setup?.seen(false)
         main.removeCallbacks(next)
     }
 
@@ -170,7 +218,7 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
                 val before = store.devices.map(::describe)
                 store.found(found)
                 // Drawing the page anew would take away a menu that is open, so only if something is different.
-                if (page == Page.DEVICES && (before != store.devices.map(::describe) || !drawn)) fill()
+                if (page == Page.DEVICES && setup == null && (before != store.devices.map(::describe) || !drawn)) fill()
                 if (again) {
                     again = false
                     search()
@@ -181,7 +229,7 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
         }
     }
 
-    private fun describe(d: Device) = listOf(d.title, d.ip, d.online, d.answer["version"])
+    private fun describe(d: Device) = listOf(d.title, d.ip, d.online, d.answer["build"])
 
     /** Whether the page was drawn with the result of a search. */
     private var drawn = false
@@ -202,12 +250,26 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
             }
         })
         add(top)
+        if (activity.net.onHotspot) {
+            add(look.card(look.setting("On the AURGA's hotspot", "This app uses it while the rest of the device stays as it was.", look.button("Leave") {
+                activity.net.leaveHotspot()
+                fill()
+                search()
+            })), 14)
+        }
         newer?.let { if (it != later) add(updateCard(it), 14) }
         if (searched && !onNetwork && store.devices.none { it.online }) {
             add(look.card(look.text("This device isn't on Wi-Fi", 16f, bold = true), look.text("OpenAurga works on your local network. Join the Wi-Fi that your AURGA is on.", 14f, look.p.quiet)), 14)
         }
-        if (store.devices.isEmpty()) return add(noDevices(), 14)
+        if (store.devices.isEmpty()) add(noDevices(), 14)
         store.devices.forEach { add(deviceCard(it), 14) }
+        add(look.titled("New AURGA, or not on this Wi-Fi", look.card(Flow(activity, look.dp(8)).apply {
+            addView(look.button("Set up by Bluetooth", main = store.devices.isEmpty()) { open { nearby() } })
+            addView(look.button("Join its hotspot") {
+                if (!Setup.canJoinHotspot) activity.systemSettings(android.provider.Settings.ACTION_WIFI_SETTINGS)
+                else Setup(activity).apply { home = this@Home }.askHotspot()
+            })
+        })), 0)
     }
 
     private fun updateCard(version: String) = look.card(
@@ -230,7 +292,7 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
         }, LinearLayout.LayoutParams(MATCH_PARENT, look.dp(48)))
         for (t in listOf(
             look.text(if (searched) "No AURGA found" else "Looking for your AURGA", 18f, bold = true),
-            look.text("Check that it has power and is on the same network as this device. If it's on another network, add it by its address.", 14f, look.p.quiet),
+            look.text("Check that it has power and is on the same network as this device. If it's new, or not on your Wi-Fi yet, set it up by Bluetooth.", 14f, look.p.quiet),
         )) {
             t.gravity = Gravity.CENTER
             t.setPadding(0, look.dp(8), 0, 0)
@@ -245,7 +307,7 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
             background = look.shape(look.p.tint, 12)
             scaleType = ImageView.ScaleType.CENTER
         }
-        val version = d.answer["version"].orEmpty()
+        val build = d.answer["build"].orEmpty()
         val (word, color) = when {
             d.online -> "Online" to look.p.good
             searched -> "Not answering" to look.p.quiet
@@ -257,7 +319,7 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
         }
         val words = look.column(
             line(look.text(d.title, 17f, bold = true)),
-            line(look.text(d.ip + if (version.isEmpty()) "" else "   Firmware $version", 13f, look.p.quiet)),
+            line(look.text(d.ip + if (build.isEmpty()) "" else "   Firmware $build", 13f, look.p.quiet)),
             look.text("● $word", 13f, color).apply { contentDescription = word },
         )
         val more = look.icon(R.drawable.ic_more, "More for ${d.title}") {}
@@ -275,6 +337,7 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
     private fun deviceMenu(d: Device, at: View) {
         val ask = Ask(activity, look)
         val items = mutableListOf<Pair<String, () -> Unit>>()
+        if (d.online) items += "AURGA settings" to { open { open(d) } }
         items += "Rename" to {
             ask.rename(d) {
                 store.save()
@@ -283,13 +346,7 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
         }
         if (d.online) {
             items += "Wake a computer" to { ask.wake(d) { mac -> wake(d, mac) } }
-            items += "Check for new firmware" to {
-                val answer = ask.firmware(d)
-                thread {
-                    val r = runCatching { activity.net.newestFirmware() }
-                    main.post { answer(r) }
-                }
-            }
+            items += "Check for new firmware" to { firmware(d, d.passcode) }
         }
         if (d.passcode != null) items += "Forget passcode" to {
             d.passcode = null
@@ -310,6 +367,18 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
                 true
             }
             show()
+        }
+    }
+
+    /** `passcode` is null if it isn't known. */
+    fun firmware(d: Device, passcode: String?) {
+        val answer = Ask(activity, look).firmware(d, passcode) { code ->
+            closeSetup()
+            activity.installFirmware(d, code)
+        }
+        thread {
+            val r = runCatching { activity.net.newestFirmware() }
+            main.post { answer(r) }
         }
     }
 
@@ -370,7 +439,7 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
                 }
             })
         })
-        add(titled("Where to search", places))
+        add(look.titled("Where to search", places))
         val about = when {
             checking -> "Checking"
             problem != null -> "Couldn't check: $problem"
@@ -406,9 +475,6 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
         })))
     }
 
-    private fun titled(title: String, card: View) =
-        look.column(look.text(title, 14f, look.p.accentText, bold = true).apply { setPadding(look.dp(4), look.dp(18), 0, look.dp(8)) }, card)
-
     private fun checkUpdate() {
         if (checking) return
         checking = true
@@ -437,7 +503,7 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
                 card.addView(look.text(name, 15f, bold = true).apply { setPadding(0, look.dp(6), 0, 0) })
                 card.addView(look.text(text, 14f, look.p.quiet).apply { setPadding(0, look.dp(2), 0, look.dp(6)) })
             }
-            add(titled(title, card))
+            add(look.titled(title, card))
         }
         pairs("Touch", listOf(
             "Tap" to "Click. Tap twice to double-click.",
@@ -448,6 +514,10 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
             "Pinch" to "Zoom the picture",
             "Tap twice with two fingers" to "Show or hide the keyboard",
             "Tap with three fingers" to "Open the menu",
+        ))
+        pairs("Typing", listOf(
+            "The keyboard covers something" to "In direct and touchscreen mode, one finger moves the picture while the keyboard is open, and two fingers zoom it. A tap still goes to the computer.",
+            "Getting into the BIOS" to "Restart the computer, then choose its key under \"Keep pressing\" in the menu.",
         ))
         pairs("Full screen", listOf(
             "Turn the device on its side" to "The picture fills the screen. Turn it back to leave full screen.",
@@ -461,7 +531,7 @@ class Home(private val activity: MainActivity, private val look: Look, page: Pag
             "Three fingers take a screenshot" to "Some phones use three fingers for that. Turn it off in the phone's settings, or use the menu button.",
             "The pointer stops short of the edges" to "Turn on \"Cut off black bars\". If a film is playing, turn it off instead.",
             "The picture is slow or breaks up" to "Choose a lower network bandwidth in the menu, or move closer to the router.",
-            "Touchscreen mode does nothing" to "Some computers need the AURGA set to USB 2.0, which you change in the official app.",
+            "Touchscreen mode does nothing" to "Some computers need the AURGA set to USB 2.0, which you change in \"AURGA settings\".",
             "Typed text is missing letters" to "The AURGA types text on the connected computer and only knows plain English characters.",
         ))
         add(look.section(

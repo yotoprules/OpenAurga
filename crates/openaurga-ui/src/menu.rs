@@ -2,6 +2,8 @@
 
 use crate::settings::Settings;
 use crate::{QUALITIES, SHAPES};
+use openaurga_client::input::InputEvent;
+use std::time::Duration;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum MouseMode {
@@ -18,6 +20,9 @@ pub enum Choice {
     /// Modifier bits and a key, as USB numbers them.
     Keys((u8, u8)),
     Paste,
+    /// Press these keys over and over until told to stop, for getting into the BIOS. With their name.
+    Press(&'static str, (u8, u8)),
+    StopPressing,
     Quality(u8),
     Shape(u32),
     Bars,
@@ -35,6 +40,8 @@ pub struct Now {
     pub sound: bool,
     pub mouse: MouseMode,
     pub quality: Option<u8>,
+    /// Keys are being pressed over and over.
+    pub pressing: bool,
     pub can_wake: bool,
     pub can_tear: bool,
     pub settings: Settings,
@@ -43,6 +50,30 @@ pub struct Now {
 const CTRL_ALT: u8 = 0b101;
 pub const CTRL_ALT_DEL: (u8, u8) = (CTRL_ALT, 0x4c);
 const F1: u8 = 0x3a;
+/// How long a key that is pressed over and over stays down, and then up.
+pub const PRESS_TIME: Duration = Duration::from_millis(100);
+
+/// The keys that computers use to open their BIOS, boot menu or recovery.
+pub const START_KEYS: [(&str, (u8, u8)); 13] = [
+    ("Del", (0, 0x4c)),
+    ("Esc", (0, 0x29)),
+    ("Enter", (0, 0x28)),
+    ("F1", (0, F1)),
+    ("F2", (0, F1 + 1)),
+    ("F8", (0, F1 + 7)),
+    ("F9", (0, F1 + 8)),
+    ("F10", (0, F1 + 9)),
+    ("F11", (0, F1 + 10)),
+    ("F12", (0, F1 + 11)),
+    ("Ctrl+Alt+Esc", (CTRL_ALT, 0x29)),
+    ("Option (Mac startup disks)", (0b100, 0)),
+    ("Cmd+R (Mac recovery)", (0b1000, 0x15)),
+];
+
+/// The keys as they are while pressed, or let go.
+pub fn stroke((modifiers, key): (u8, u8), down: bool) -> InputEvent {
+    if down { InputEvent::Keys { modifiers, keys: [key, 0, 0, 0, 0, 0] } } else { InputEvent::Keys { modifiers: 0, keys: [0; 6] } }
+}
 
 pub enum Item {
     /// Name, whether it has a mark, and what it does.
@@ -81,6 +112,12 @@ pub fn items(now: &Now) -> Vec<Item> {
     ];
     if input {
         all.push(Item::Menu("Send keys", keys));
+        if now.pressing {
+            all.push(pick("Stop pressing", false, Choice::StopPressing));
+        } else {
+            let keys = START_KEYS.iter().map(|(name, k)| pick(name, false, Choice::Press(name, *k)));
+            all.push(Item::Menu("Keep pressing (for the BIOS)", keys.collect()));
+        }
         all.push(pick("Paste text", false, Choice::Paste));
     }
     let mut picture = vec![

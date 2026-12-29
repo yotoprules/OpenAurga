@@ -7,5 +7,6 @@ publish = false
 description = "Device list, settings and dialogs of OpenAurga, independent of the operating system"
 
 [dependencies]
+openaurga-bluetooth = { path = "../openaurga-bluetooth" }
 openaurga-client = { path = "../openaurga-client" }
 egui = { version = "0.38", default-features = false, features = ["default_fonts"] }

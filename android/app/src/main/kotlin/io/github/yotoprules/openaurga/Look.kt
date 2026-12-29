@@ -148,12 +148,17 @@ class Look(val context: Context, val dark: Boolean) {
         return list
     }
 
-    fun section(title: String, vararg views: View) = column(text(title, 14f, p.accentText, bold = true).apply { setPadding(dp(4), dp(18), 0, dp(8)) }, card(*views))
+    fun section(title: String, vararg views: View) = titled(title, card(*views))
+
+    fun titled(title: String, card: View) = column(text(title, 14f, p.accentText, bold = true).apply { setPadding(dp(4), dp(18), 0, dp(8)) }, card)
 
     /** The part of the backgrounds that shows which of several is chosen. */
     fun chosen(radius: Int) = StateListDrawable().apply { addState(intArrayOf(android.R.attr.state_selected), shape(p.tint, radius)) }
 
-    fun gap(height: Int) = View(context).apply { minimumHeight = dp(height) }
+    fun gap(height: Int): View = object : View(context) {
+        // A plain view would take all the room there is.
+        override fun onMeasure(w: Int, h: Int) = setMeasuredDimension(MeasureSpec.getSize(w), dp(height))
+    }
 
     /** Has a screen reader call something a button. */
     private object AsButton : View.AccessibilityDelegate() {

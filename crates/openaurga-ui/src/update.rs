@@ -1,7 +1,7 @@
 //! Finds out whether GitHub has a newer version of this program.
 
 pub const HOST: &str = "api.github.com";
-/// Newest first. Includes betas, which GitHub's "latest" address leaves out.
+/// Newest first. Includes pre-releases, which GitHub's "latest" address leaves out.
 pub const PATH: &str = "/repos/yotoprules/OpenAurga/releases?per_page=10";
 
 /// What a check found out.

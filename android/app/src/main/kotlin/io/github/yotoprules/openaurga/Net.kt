@@ -4,6 +4,11 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
+import android.net.NetworkRequest
+import android.net.wifi.WifiNetworkSpecifier
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import java.net.HttpURLConnection
 import java.net.Inet4Address
 import java.net.URL
@@ -26,7 +31,7 @@ class Net(context: Context) {
      * while the Wi-Fi has no internet, as on the AURGA's own hotspot.
      */
     fun useLocal(): Boolean {
-        val network = local().firstOrNull()
+        val network = hotspot ?: local().firstOrNull()
         // A VPN that is active knows best where things go.
         val vpn = manager.activeNetwork?.let(manager::getNetworkCapabilities)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true
         manager.bindProcessToNetwork(if (vpn) null else network)
@@ -34,11 +39,81 @@ class Net(context: Context) {
     }
 
     /** The networks this device is on, in the form that [Native.discover] takes. */
-    fun places(): List<String> = local().flatMap { n ->
+    fun places(): List<String> = (listOfNotNull(hotspot) + local()).distinct().flatMap { n ->
         manager.getLinkProperties(n)?.linkAddresses.orEmpty().mapNotNull { it.address as? Inet4Address }
             .filter { !it.isLoopbackAddress && !it.isLinkLocalAddress }
             .map { it.hostAddress!!.substringBeforeLast('.') + ".*" }
     }.distinct()
+
+    val onHotspot get() = hotspot != null
+
+    /**
+     * Joins a hotspot for this app alone. Android asks the user first. `done` may come again with false
+     * when the hotspot goes away.
+     */
+    fun joinHotspot(activity: MainActivity, name: String, password: String, done: (Boolean) -> Unit) {
+        if (Build.VERSION.SDK_INT < 29) return activity.systemSettings(android.provider.Settings.ACTION_WIFI_SETTINGS)
+        leaveHotspot()
+        val which = WifiNetworkSpecifier.Builder().setSsid(name)
+        if (password.isNotEmpty()) which.setWpa2Passphrase(password)
+        val request = NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+            .removeCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).setNetworkSpecifier(which.build()).build()
+        val main = Handler(Looper.getMainLooper())
+        val c = object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(n: Network) {
+                main.post { if (waiting === this) { hotspot = n; useLocal(); done(true) } }
+            }
+
+            override fun onUnavailable() {
+                main.post { if (waiting === this) { leaveHotspot(); done(false) } }
+            }
+
+            override fun onLost(n: Network) {
+                main.post { if (waiting === this) leaveHotspot() }
+            }
+        }
+        waiting = c
+        Log.line("joining the hotspot")
+        runCatching { manager.requestNetwork(request, c, 60_000) }.onFailure {
+            waiting = null
+            Log.line("could not ask for the hotspot: $it")
+            done(false)
+        }
+    }
+
+    fun leaveHotspot() {
+        waiting?.let { runCatching { manager.unregisterNetworkCallback(it) } }
+        waiting = null
+        hotspot = null
+        useLocal()
+    }
+
+    /** Gets a large file. `progress` gets percent. */
+    fun fetchLarge(address: String, progress: (Int) -> Unit): ByteArray {
+        val network = manager.activeNetwork ?: throw java.io.IOException("no internet connection")
+        val c = network.openConnection(URL(address)) as HttpURLConnection
+        c.connectTimeout = 15000
+        c.readTimeout = 30000
+        c.setRequestProperty("User-Agent", "OpenAurga")
+        try {
+            if (c.responseCode != 200) throw java.io.IOException("the website refused the request (error ${c.responseCode})")
+            val size = c.contentLengthLong
+            val all = java.io.ByteArrayOutputStream()
+            val part = ByteArray(1 shl 16)
+            c.inputStream.use { from ->
+                while (true) {
+                    val n = from.read(part)
+                    if (n < 0) break
+                    all.write(part, 0, n)
+                    if (all.size() > MAX_FILE) throw java.io.IOException("the file is too large")
+                    if (size > 0) progress((all.size() * 100L / size).toInt().coerceAtMost(100))
+                }
+            }
+            return all.toByteArray()
+        } finally {
+            c.disconnect()
+        }
+    }
 
     private fun fetch(address: String): Pair<Int, String> {
         val network = manager.activeNetwork ?: throw java.io.IOException("no internet connection")
@@ -66,6 +141,13 @@ class Net(context: Context) {
     }
 
     companion object {
+        /** Enough for any firmware of the device, and little enough for the memory of older phones. */
+        private const val MAX_FILE = 128 shl 20
+
+        /** The AURGA's hotspot, joined for this app alone. Outlives the window. */
+        private var hotspot: Network? = null
+        private var waiting: ConnectivityManager.NetworkCallback? = null
+
         /** Compares GitHub's list of releases with the running version. Only releases with an APK count. */
         fun newest(list: String, running: String): String? {
             val releases = JSONArray(list)

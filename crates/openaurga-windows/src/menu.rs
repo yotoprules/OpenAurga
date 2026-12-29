@@ -1,7 +1,7 @@
 //! The menu that opens over the picture.
 
 use openaurga_ui::menu::{items, Item};
-pub use openaurga_ui::menu::{Choice, MouseMode, Now, CTRL_ALT_DEL};
+pub use openaurga_ui::menu::{stroke, Choice, MouseMode, Now, CTRL_ALT_DEL, PRESS_TIME};
 use windows::core::{Result, HSTRING};
 use windows::Win32::Foundation::{HWND, POINT};
 use windows::Win32::UI::WindowsAndMessaging::*;

@@ -1,10 +1,10 @@
 use crate::discover::{discover, nearby};
 use crate::input::{InputEvent, InputQueue};
 use crate::link::{Datagram, Incoming, Link};
-use crate::{u32_pair, Control, Event, Options, State, Stats, Target};
+use crate::{u32_pair, Control, Event, Options, State, Stats, Target, QUIET, SLOW_FRAME};
 use openaurga_proto::packet::{kind, parse_datagram, u32_at, Packet};
 use openaurga_proto::session::{handshake, parse_handshake_reply, Command, HandshakeReply};
-use openaurga_proto::video::{is_keyframe, Assembler};
+use openaurga_proto::video::{is_keyframe, Assembler, Frame};
 use openaurga_proto::SESSION_PORT;
 use std::collections::{BTreeMap, VecDeque};
 use std::net::SocketAddr;
@@ -61,6 +61,8 @@ pub(crate) struct Worker {
     audio_no: Option<u32>,
     seen_status: BTreeMap<u8, u32>,
     stats: Stats,
+    /// When the last frame began to arrive, and whether it was slow.
+    last_frame: Option<(Instant, bool)>,
     /// Totals from connections before this one.
     earlier: Stats,
     stats_sent: Instant,
@@ -94,6 +96,7 @@ impl Worker {
             audio_no: None,
             seen_status: BTreeMap::new(),
             stats: Stats::default(),
+            last_frame: None,
             earlier: Stats::default(),
             stats_sent: now,
         }
@@ -444,6 +447,22 @@ impl Worker {
         }
     }
 
+    fn count_arrival(&mut self, f: &Frame, now: Instant) {
+        let s = &mut self.stats;
+        let took = f.transfer.as_micros() as u64;
+        s.transfer_us += took;
+        s.video_bytes += f.data.len() as u64;
+        let slow = f.transfer >= SLOW_FRAME;
+        if slow {
+            s.slow_frames += 1;
+            s.slow_us += took;
+        }
+        let began = now - f.transfer;
+        if let Some((before, was_slow)) = self.last_frame.replace((began, slow)) {
+            s.quiet_gaps += u64::from(!was_slow && began.saturating_duration_since(before) > QUIET);
+        }
+    }
+
     fn deliver_video(&mut self, now: Instant) {
         loop {
             let lost = self.video.stats.lost_frames;
@@ -456,7 +475,7 @@ impl Worker {
                 self.ask_for_keyframe(now);
             }
             self.stats.frames += 1;
-            self.stats.transfer_us += f.transfer.as_micros() as u64;
+            self.count_arrival(&f, now);
             if self.need_keyframe.is_none() {
                 (self.on_event)(Event::Video { data: f.data, at: now });
             }
