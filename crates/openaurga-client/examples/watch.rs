@@ -1,4 +1,4 @@
-//! Runs a session without a window and prints what happens. Usage: watch IP SECONDS OUT.h264 [PASSCODE]
+//! Runs a session without a window and prints what happens. Usage: watch IP SECONDS OUT.h264 [PASSCODE [BANDWIDTH]]
 use openaurga_client::{Options, input::InputEvent, Client, Event, Target};
 use std::{io::Write, thread::sleep, time::{Duration, Instant}};
 
@@ -8,7 +8,7 @@ fn main() {
     let target = Target { ip: a[1].parse().unwrap(), id: None, passcode: a.get(4).cloned().unwrap_or_default() };
     let begin = Instant::now();
     let (mut frames, mut last) = (0, begin);
-    let client = Client::start(target, Options { sound: true, input: true, quality: None }, move |e| match e {
+    let client = Client::start(target, Options { sound: true, input: true, quality: a.get(5).and_then(|q| q.parse().ok()) }, move |e| match e {
         Event::Video { data, at } => {
             frames += 1;
             if at - last > Duration::from_millis(60) {

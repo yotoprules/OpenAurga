@@ -630,7 +630,7 @@ impl Screens {
                 ("The AURGA isn't found", "Check that it has power and is on this network, then add it by its address. If it's new, or not on your WiFi yet, choose \"Set up by Bluetooth\"."),
                 ("You need to get into the BIOS", "Restart the computer, then choose its key under \"Keep pressing\" in the menu."),
                 ("The mouse stops short of the edges", "Turn on \"Cut off black bars\". If a film is playing, turn it off instead."),
-                ("The picture is slow or breaks up", "Choose a lower network bandwidth in the menu, or move the AURGA closer to the router."),
+                ("The picture is slow or breaks up", "Choose Automatic or a lower network bandwidth in the menu, or move the AURGA closer to the router."),
                 ("Pasted text is missing letters", "The AURGA types text on the connected computer and only knows plain English characters."),
             ] {
                 ui.label(RichText::new(problem).family(look::bold()));

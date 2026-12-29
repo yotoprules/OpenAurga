@@ -22,7 +22,7 @@ class Device(
     /** The user's name for it, if any. */
     var nickname: String = "",
     var passcode: String? = null,
-    /** 0 to 3, or -1 to leave the device's own setting alone. */
+    /** 0 to 3, [Store.AUTOMATIC], or -1 to leave the device's own setting alone. */
     var quality: Int = -1,
     /** The last address typed for waking a computer. */
     var mac: String = "",
@@ -157,6 +157,9 @@ class Store(context: Context) {
         /** Names of the picture shapes, and what they are. The first one keeps the shape as it is sent. */
         val SHAPES = listOf("As sent" to 0f, "16:10" to 1.6f, "16:9" to 16 / 9f, "4:3" to 4 / 3f, "21:9" to 21 / 9f)
         val QUALITIES = listOf("Internet (lowest)", "Streaming", "HD", "Game (highest)")
+
+        /** The app switches between the settings as needed. */
+        const val AUTOMATIC = 4
     }
 }
 

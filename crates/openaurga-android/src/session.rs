@@ -1,5 +1,6 @@
 //! A session whose video, sound and news wait here until the app's threads fetch them.
 
+use openaurga_client::bandwidth::NAMES;
 use openaurga_client::input::{InputEvent, Keyboard};
 use openaurga_client::{is_keyframe, without_reordering, Client, Event, Options, State, Target};
 use std::collections::VecDeque;
@@ -296,6 +297,7 @@ fn describe(e: Event) -> Option<String> {
         Event::State(State::PasscodeNeeded { wrong }) => format!("passcode\t{}", wrong as u8),
         Event::State(State::Failed(why)) => format!("failed\t{why}"),
         Event::Signal(on) => format!("signal\t{}", on as u8),
+        Event::Bandwidth { level, why } => format!("bandwidth\t{}\t{why}", NAMES.get(level as usize).unwrap_or(&"unknown")),
         Event::Stats(s) => format!(
             "stats\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
             s.frames, s.lost_frames, s.network_us, s.input_us, s.repeated_blocks, s.rebuilt_blocks, s.reconnects
