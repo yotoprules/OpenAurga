@@ -215,6 +215,45 @@ Mouse buttons: 1 = left, 2 = right, 4 = middle. Absolute x and y run from 0 to 3
 
 `hid_speed` 0 in the discovery reply is USB 1.1, which AURGA recommends for mouse and pen. 1 is USB 2.0, meant for multi-touch.
 
+## Device settings
+
+Taken from the official clients and tried only on a simulated device. `manage.rs` has test vectors.
+
+Commands are lines of text. Over the network, each one goes over its own TCP connection to port 32465, and the device answers with a line and closes it. An answer is a list of `name="value"` like the one in discovery. `rc` is 0 for success and 2 for a wrong passcode.
+
+Every command carries `key`, the hexadecimal of a 16-byte nonce followed by the passcode encrypted as above (AES-128-CTR, same counter), without padding. The nonce becomes the key like this, counting from 0:
+
+| For | Swapped | Inverted |
+|---|---|---|
+| the passcode in a command | 0 and 4, 7 and 9 | 11 |
+| the passcode in the answer to `get device_info` | 0 and 4, 7 and 9 | 6 |
+| the new passcode in `set device_info` | 7 and 10, 2 and 5 | 3 |
+
+Names, passwords and the WireGuard configuration are the hexadecimal of their UTF-8 text. They aren't encrypted.
+
+| Command | Values |
+|---|---|
+| `get device_info` | answers with `id`, `key`, `name`, `ssid`, `bssid`, `ip`, `apip`, `channel`, `country`, `network_password`, `version`, `build`, `hid_speed`, `wol_mac`, `wol_port`, `auto_disable_hotspot`, `wireguard` |
+| `set device_info` | `name`, `auto_disable_hotspot`, `device_passcode`, `network_password` (of the hotspot), `country`, `channel`, `wol_mac`, `wol_port`, always all of them. It restarts itself after a new name, hotspot password or country |
+| `scan_network` | then, some seconds later, `get wlan_ap_list`, which repeats `ssid`, `bssid`, `secured`, `signal`, `channel` |
+| `set access_point` | `ssid`, `bssid` (zeros for any), `password`, `static`, `ip`, `mask`, `gateway`, `dns` |
+| `remove_access_point` | `bssid`, `ssid` |
+| `set hid_speed` | `speed`, 0 for USB 1.1 and 1 for USB 2.0. It restarts itself |
+| `set wireguard` | `config`, empty to turn it off |
+| `reboot`, `factory_reset`, `update_firmware` | none |
+
+### Bluetooth
+
+The device broadcasts manufacturer data with company number 0x5351 and 23 bytes: 2 unknown, id (8), IP address (4), address on its hotspot (4), 5 unknown. The same commands go to the characteristic whose UUID begins `00009ab0`, and answers come as notifications from it.
+
+Both are cut into pieces of up to 19 bytes. A byte ahead of each holds its length, plus 0x40 for the first piece and 0x80 for the last. An answer begins with 4 more bytes, of which the first is 15.
+
+### Firmware
+
+`https://www.aurga.com/fw/latest.txt` holds the newest build number and the MD5 of the image, separated by `|`. The image is `https://aurga.com/fw/latest.img`.
+
+After `update_firmware` the device listens on TCP port 13579 for a moment. It takes the size (4 bytes, little-endian), the MD5 (16 bytes) and then the image. The official client sends 64 KB at a time with pauses of 20 ms, and then has the user wait 80 seconds. The device doesn't report whether it worked. A mistake here can leave a device that no longer starts.
+
 ## Notes from a real device
 
 Firmware 5.0.0.0 with a 1920 x 1080 signal, over the local network.

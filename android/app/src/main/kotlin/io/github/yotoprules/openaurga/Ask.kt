@@ -73,18 +73,84 @@ class Ask(private val activity: MainActivity, private val look: Look) {
         return d
     }
 
-    fun passcode(device: Device, wrong: Boolean, then: (String, Boolean) -> Unit) {
+    /** A field for something secret, and the box that shows it. */
+    private fun secret(text: String, hint: String, most: Int, name: String): Pair<EditText, CheckBox> {
         val hidden = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
         val shown = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-        val f = field("", "Passcode", hidden, MAX_PASSCODE)
-        val show = CheckBox(activity).apply {
-            text = "Show the passcode"
+        val f = field(text, hint, hidden, most)
+        return f to CheckBox(activity).apply {
+            this.text = "Show the $name"
             minimumHeight = look.dp(48)
             setOnCheckedChangeListener { _, on ->
                 f.inputType = if (on) shown else hidden
                 f.setSelection(f.text.length)
             }
         }
+    }
+
+    /** Asks for one value. */
+    fun value(title: String, about: String, text: String, most: Int, secret: Boolean = false, lines: Boolean = false, then: (String) -> Unit) {
+        val plain = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS or if (lines) InputType.TYPE_TEXT_FLAG_MULTI_LINE else 0
+        val (f, show) = if (secret) secret(text, "", most, if (most == MAX_PASSCODE) "passcode" else "password") else field(text, "", plain, most) to null
+        if (lines) {
+            f.minLines = 4
+            f.imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI or EditorInfo.IME_FLAG_NO_ENTER_ACTION
+        }
+        form(title, "OK", listOfNotNull(look.text(about, 14f, look.p.quiet), f, show), listOf(f), ready = { true }) {
+            then(f.text.toString())
+            null
+        }
+    }
+
+    fun pick(title: String, names: List<String>, chosen: Int, then: (Int) -> Unit) {
+        AlertDialog.Builder(activity).setTitle(title).setNegativeButton("Cancel", null)
+            .setSingleChoiceItems(names.toTypedArray(), chosen) { d, i ->
+                d.dismiss()
+                then(i)
+            }.show()
+    }
+
+    /** Asks for what is needed to have the AURGA join a network. `then` gets it in the form that [Native.manage] takes. */
+    fun join(n: WifiNetwork?, canFix: Boolean, overBluetooth: Boolean, then: (List<String>) -> Unit) {
+        val text = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+        val name = field(n?.name.orEmpty(), "Name of the network", text, 32)
+        val (password, show) = secret("", if (n == null) "Password, empty if it has none" else "Password", 64, "password")
+        val address = listOf("Address, such as 192.168.1.20", "Mask, usually 255.255.255.0", "Gateway, such as 192.168.1.1", "DNS server, may be empty")
+            .map { field("", it, InputType.TYPE_CLASS_PHONE, 15) }
+        val numbers = look.column(look.text("Only for networks that need it. With wrong numbers, the AURGA can't be reached over this network.", 14f, look.p.quiet), *address.toTypedArray())
+        numbers.visibility = View.GONE
+        val fix = CheckBox(activity).apply {
+            this.text = "Give it a fixed address"
+            minimumHeight = look.dp(48)
+            setOnCheckedChangeListener { _, on -> numbers.visibility = if (on) View.VISIBLE else View.GONE }
+        }
+        val about = if (overBluetooth) "This can take half a minute."
+        else "The AURGA leaves the network it is on now, and gets a new address. If the password is wrong, you can only reach it by Bluetooth or through its own hotspot."
+        val secured = n?.secured != false
+        val views = listOfNotNull(name.takeIf { n == null }, password.takeIf { secured }, show.takeIf { secured }, fix.takeIf { canFix }, numbers, look.text(about, 14f, look.p.quiet))
+        val fields = listOfNotNull(name.takeIf { n == null }, password.takeIf { secured })
+        val ready = { name.text.isNotEmpty() && (n == null || !secured || password.text.isNotEmpty()) }
+        form(if (n == null) "Join a hidden network" else "Join ${n.name}", "Join", views, fields, focus = fields.isNotEmpty(), ready = ready) {
+            val what = listOf("join", n?.name ?: name.text.toString(), n?.station.orEmpty(), password.text.toString()) + if (fix.isChecked) address.map { it.text.toString().trim() } else emptyList()
+            val wrong = Native.joinProblem(what.toTypedArray())
+            if (wrong == null) then(what)
+            wrong
+        }
+    }
+
+    fun hotspot(then: (String, String) -> Unit) {
+        val name = field("", "Name, such as AURGA-1A2B3C", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS, 32)
+        val (password, show) = secret("", "Password, empty if it has none", 32, "password")
+        val about = look.text("The hotspot has the same name as the AURGA. Android then asks whether this app may join it.", 14f, look.p.quiet)
+        form("Join the AURGA's hotspot", "Join", listOf(about, name, password, show), listOf(name, password), ready = { name.text.isNotBlank() }) {
+            if (password.text.length in 1..7) return@form "Wi-Fi passwords have at least 8 characters."
+            then(name.text.toString().trim(), password.text.toString())
+            null
+        }
+    }
+
+    fun passcode(title: String, wrong: Boolean, yes: String, then: (String, Boolean) -> Unit) {
+        val (f, show) = secret("", "Passcode", MAX_PASSCODE, "passcode")
         val remember = CheckBox(activity).apply {
             text = "Remember it on this device"
             minimumHeight = look.dp(48)
@@ -93,7 +159,7 @@ class Ask(private val activity: MainActivity, private val look: Look) {
         val views = mutableListOf<View>()
         if (wrong) views += look.text("The AURGA didn't accept that passcode.", 14f, look.p.bad)
         views += listOf(f, show, remember)
-        form("Passcode for ${device.title}", "Connect", views, listOf(f), ready = { f.text.isNotEmpty() }) {
+        form("Passcode for $title", yes, views, listOf(f), ready = { f.text.isNotEmpty() }) {
             then(f.text.toString(), remember.isChecked)
             null
         }
@@ -167,23 +233,76 @@ class Ask(private val activity: MainActivity, private val look: Look) {
         }
     }
 
-    /** Shows the firmware of a device. The returned function fills in what the website answered. */
-    fun firmware(device: Device): (Result<Long>) -> Unit {
+    /**
+     * Shows the firmware of a device, and offers a newer one. `passcode` is null if it isn't known.
+     * The returned function fills in what the website answered.
+     */
+    fun firmware(device: Device, passcode: String?, install: (String) -> Unit): (Result<Long>) -> Unit {
         val build = device.answer["build"]?.toLongOrNull() ?: 0
-        val installed = "Installed: ${device.answer["version"] ?: "unknown"} (build $build)"
+        val installed = if (build > 0) "Installed: build $build" else "The installed build isn't known."
         val d = message("Firmware", "$installed\n\nAsking aurga.com for the newest version")
         return { result ->
             val n = result.getOrNull()
             val answer = when {
                 n == null -> "Couldn't check: ${result.exceptionOrNull()?.message}"
-                n > build -> "Newer firmware is available (build $n).\n\nInstall it with the official AURGA Viewer app. This app can't update firmware."
+                build == 0L -> "The newest is build $n."
+                n > build -> null
                 else -> "Your AURGA is up to date."
             }
-            if (d.isShowing) d.findViewById<TextView>(android.R.id.message)?.text = "$installed\n\n$answer"
+            if (d.isShowing) {
+                if (answer != null) {
+                    d.findViewById<TextView>(android.R.id.message)?.text = "$installed\n\n$answer"
+                } else {
+                    d.dismiss()
+                    newFirmware(device, passcode, "$installed\nNewer: build $n", install)
+                }
+            }
+        }
+    }
+
+    private fun newFirmware(device: Device, passcode: String?, builds: String, install: (String) -> Unit) {
+        val needsPasscode = passcode == null && device.answer["secured"] == "1"
+        val (code, show) = secret("", "The AURGA's passcode", MAX_PASSCODE, "passcode")
+        val sure = CheckBox(activity).apply {
+            text = "I understand that my AURGA could stop working for good"
+            minimumHeight = look.dp(48)
+        }
+        val views = listOfNotNull(
+            look.text(builds, 14f),
+            look.text("This can break your AURGA", 16f, look.p.bad, bold = true).apply { setPadding(0, look.dp(12), 0, look.dp(4)) },
+            look.text(RISK, 14f),
+            look.text(ADVICE, 14f, look.p.quiet).apply { setPadding(0, look.dp(8), 0, look.dp(8)) },
+            code.takeIf { needsPasscode }, show.takeIf { needsPasscode }, sure,
+        )
+        val ready = { sure.isChecked && (!needsPasscode || code.text.isNotEmpty()) }
+        val d = form("New firmware", "Install", views, listOf(code), focus = false, ready = ready) {
+            install(passcode ?: code.text.toString())
+            null
+        }
+        sure.setOnCheckedChangeListener { _, _ -> d.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = ready() }
+    }
+
+    /** Shows how far an update has come. The user can't close it. */
+    fun progress(): Pair<AlertDialog, (Int, Int) -> Unit> {
+        val what = look.text("Downloading it from aurga.com")
+        val bar = android.widget.ProgressBar(activity, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100 }
+        val body = look.column(what, bar, look.text("Keep the AURGA plugged in, and keep this app open.", 14f, look.p.bad))
+        body.setPadding(look.dp(24), look.dp(16), look.dp(24), look.dp(20))
+        val d = AlertDialog.Builder(activity).setTitle("Installing firmware").setView(body).setCancelable(false).show()
+        return d to { kind, percent ->
+            what.text = when {
+                kind == 0 -> "Downloading it from aurga.com"
+                kind == 1 -> "Sending it to your AURGA"
+                percent < 100 -> "Your AURGA is installing it"
+                else -> "Waiting for your AURGA to come back"
+            }
+            bar.progress = percent
         }
     }
 
     private companion object {
         const val MAX_PASSCODE = 16
+        const val RISK = "If the power, the network or this app fails while it installs, the AURGA may never start again, and this app can't repair it. Installing firmware is experimental here: it copies what the official app does, and AURGA doesn't support it."
+        const val ADVICE = "The official app is the safer way. If you go on, plug the AURGA into a steady power supply, not into a computer that may turn off or sleep. Stay close to the router, and don't leave this app until it is done."
     }
 }

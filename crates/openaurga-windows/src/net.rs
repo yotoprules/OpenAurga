@@ -42,9 +42,20 @@ fn no_answer(who: &str, e: &windows::core::Error) -> String {
     format!("{who} didn't answer (error {}).", e.code().0 & 0xffff)
 }
 
+/// Gets a file for the firmware update.
+pub fn fetch_large(host: &str, path: &str, progress: &mut dyn FnMut(u8)) -> std::result::Result<Vec<u8>, String> {
+    let (status, data) = get(host, path, openaurga_client::firmware::MAX_IMAGE, progress).map_err(|e| no_answer("AURGA's website", &e))?;
+    if status == 200 { Ok(data) } else { Err(format!("AURGA's website refused the request (error {status})")) }
+}
+
 /// Gets a small file. Returns the status and the text.
 fn fetch(host: &str, path: &str) -> Result<(u32, String)> {
-    const MOST: usize = 1 << 20;
+    let (status, data) = get(host, path, 1 << 20, &mut |_| {})?;
+    Ok((status, String::from_utf8_lossy(&data).into()))
+}
+
+/// Gets at most `most` bytes, and reports percent.
+fn get(host: &str, path: &str, most: usize, progress: &mut dyn FnMut(u8)) -> Result<(u32, Vec<u8>)> {
     unsafe {
         let (none, agent) = (PCWSTR::null(), w!("OpenAurga"));
         let session = Handle::new(WinHttpOpen(agent, WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, none, none, 0))?;
@@ -59,15 +70,24 @@ fn fetch(host: &str, path: &str) -> Result<(u32, String)> {
         let query = WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER;
         let to = Some((&raw mut status).cast());
         WinHttpQueryHeaders(request.0, query, none, to, &mut size, std::ptr::null_mut())?;
-        let mut text = Vec::new();
-        while text.len() < MOST {
+        // Not every server says how much there is.
+        let (mut size, mut length) = (0u32, 4u32);
+        let query = WINHTTP_QUERY_CONTENT_LENGTH | WINHTTP_QUERY_FLAG_NUMBER;
+        let _ = WinHttpQueryHeaders(request.0, query, none, Some((&raw mut size).cast()), &mut length, std::ptr::null_mut());
+        let (mut data, mut told) = (Vec::new(), 0);
+        while data.len() <= most {
             let (mut part, mut n) = ([0u8; 8192], 0);
             WinHttpReadData(request.0, part.as_mut_ptr().cast(), part.len() as u32, &mut n)?;
             if n == 0 {
                 break;
             }
-            text.extend(&part[..n as usize]);
+            data.extend(&part[..n as usize]);
+            let percent = (data.len() * 100).checked_div(size as usize).unwrap_or(0).min(100) as u8;
+            if percent != told {
+                told = percent;
+                progress(percent);
+            }
         }
-        Ok((status, String::from_utf8_lossy(&text).into()))
+        Ok((status, data))
     }
 }

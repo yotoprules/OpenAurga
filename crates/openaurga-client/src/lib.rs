@@ -2,8 +2,10 @@
 
 pub mod bars;
 pub mod discover;
+pub mod firmware;
 pub mod input;
 pub mod link;
+pub mod manage;
 pub mod measure;
 pub mod scancode;
 mod session;

@@ -25,6 +25,7 @@ class MenuPanel(private val look: Look, private val to: Choices, now: Now) : Fra
         fun quality(q: Int)
         fun changed()
         fun stroke(modifiers: Int, key: Int)
+        fun press(name: String, modifiers: Int, key: Int)
         fun paste()
         fun resetZoom()
         fun wake()
@@ -89,6 +90,10 @@ class MenuPanel(private val look: Look, private val to: Choices, now: Now) : Fra
             val flow = Flow(context, look.dp(8))
             for ((name, m, k) in STROKES) flow.addView(look.button(name) { to.stroke(m, k) })
             list.addView(look.section("Send keys", flow, look.gap(10), look.button("Paste text from this device") { to.close(); to.paste() }))
+            val start = Flow(context, look.dp(8))
+            for ((name, m, k) in START) start.addView(look.button(name) { to.close(); to.press(name, m, k) })
+            val about = "Presses the key over and over until you touch the picture. Restart the computer first, to get into its BIOS or boot menu."
+            list.addView(look.section("Keep pressing", look.text(about, 13f, look.p.quiet), look.gap(10), start))
         }
 
         val picture = look.card(
@@ -164,6 +169,11 @@ class MenuPanel(private val look: Look, private val to: Choices, now: Now) : Fra
             Triple("Alt+F4", Hid.ALT, Hid.F1 + 3), Triple("Ctrl+Shift+Esc", Hid.CTRL or Hid.SHIFT, Hid.ESC), Triple("Win+D", Hid.WIN, 7),
             Triple("Win+L", Hid.WIN, 15),
         ) + (1..6).map { Triple("Ctrl+Alt+F$it", CTRL_ALT, Hid.F1 + it - 1) }
+
+        /** The keys that computers use to open their BIOS, boot menu or recovery. */
+        private val START = listOf(Triple("Del", 0, Hid.DELETE), Triple("Esc", 0, Hid.ESC), Triple("Enter", 0, 0x28)) +
+            listOf(1, 2, 8, 9, 10, 11, 12).map { Triple("F$it", 0, Hid.F1 + it - 1) } +
+            listOf(Triple("Ctrl+Alt+Esc", CTRL_ALT, Hid.ESC), Triple("Option (Mac)", Hid.ALT, 0), Triple("Cmd+R (Mac)", Hid.WIN, 0x15))
 
         /** The slider for how far the pointer moves. */
         fun speed(look: Look, s: Store, changed: () -> Unit): View {

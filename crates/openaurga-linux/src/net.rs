@@ -1,6 +1,7 @@
 //! Asks AURGA's website for the newest firmware and GitHub for the newest version of this program.
 
 use openaurga_ui::update::{self, Release};
+use std::io::Read;
 use std::time::Duration;
 
 /// The build number of the newest firmware.
@@ -23,20 +24,49 @@ fn no_answer(who: &str, e: &ureq::Error) -> String {
     format!("{who} didn't answer ({e}).")
 }
 
+/// Gets a file for the firmware update.
+pub fn fetch_large(host: &str, path: &str, progress: &mut dyn FnMut(u8)) -> Result<Vec<u8>, String> {
+    let (status, data) = get(host, path, openaurga_client::firmware::MAX_IMAGE, progress).map_err(|e| no_answer("AURGA's website", &e))?;
+    if status == 200 { Ok(data) } else { Err(format!("AURGA's website refused the request (error {status})")) }
+}
+
 /// Gets a small file. Returns the status and the text.
 fn fetch(host: &str, path: &str) -> Result<(u16, String), ureq::Error> {
+    let (status, data) = get(host, path, 1 << 20, &mut |_| {})?;
+    Ok((status, String::from_utf8_lossy(&data).into()))
+}
+
+/// Gets at most `most` bytes, and reports percent.
+fn get(host: &str, path: &str, most: usize, progress: &mut dyn FnMut(u8)) -> Result<(u16, Vec<u8>), ureq::Error> {
     // Fails if it was done before, which is fine. It's marked as deprecated for lacking protection against
     // future quantum computers, which public version numbers don't need.
     #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
     let agent = ureq::Agent::config_builder()
-        .timeout_global(Some(Duration::from_secs(15)))
+        .timeout_connect(Some(Duration::from_secs(10)))
+        .timeout_recv_response(Some(Duration::from_secs(15)))
+        // Enough for firmware over a slow connection.
+        .timeout_recv_body(Some(Duration::from_secs(if most > 1 << 20 { 1200 } else { 15 })))
         .http_status_as_error(false)
         .https_only(true)
         .user_agent("OpenAurga")
         .build()
         .new_agent();
     let mut answer = agent.get(format!("https://{host}{path}")).call()?;
-    let text = answer.body_mut().with_config().limit(1 << 20).lossy_utf8(true).read_to_string()?;
-    Ok((answer.status().as_u16(), text))
+    let size = answer.body().content_length().unwrap_or(0) as usize;
+    let mut reader = answer.body_mut().as_reader();
+    let (mut data, mut part, mut told) = (Vec::new(), [0; 16384], 0);
+    while data.len() <= most {
+        let n = reader.read(&mut part)?;
+        if n == 0 {
+            break;
+        }
+        data.extend(&part[..n]);
+        let percent = (data.len() * 100).checked_div(size).unwrap_or(0).min(100) as u8;
+        if percent != told {
+            told = percent;
+            progress(percent);
+        }
+    }
+    Ok((answer.status().as_u16(), data))
 }

@@ -1,15 +1,17 @@
 //! The functions of `Native.kt`.
 
+mod manage;
 mod session;
 mod typing;
 
-use jni::objects::{JByteArray, JByteBuffer, JClass, JString};
-use jni::sys::{jboolean, jbyteArray, jint, jlong, jstring};
+use jni::objects::{JByteArray, JByteBuffer, JClass, JObject, JObjectArray, JString};
+use jni::sys::{jboolean, jbyteArray, jint, jlong, jobjectArray, jstring};
 use jni::JNIEnv;
 use openaurga_client::bars::{Area, BarFinder, Luma};
 use openaurga_client::discover::{discover, parse_place};
 use openaurga_client::input::{InputEvent, Report};
 use openaurga_client::link::Link;
+use openaurga_client::manage::*;
 use openaurga_client::{parse_mac, wake_computer, Options, Target};
 use session::{Next, Session};
 use std::collections::HashMap;
@@ -41,6 +43,21 @@ fn text(env: &mut JNIEnv, s: &JString) -> String {
 
 fn new_text(env: &mut JNIEnv, s: &str) -> jstring {
     env.new_string(s).map_or(null_mut(), |s| s.into_raw())
+}
+
+fn texts(env: &mut JNIEnv, all: &JObjectArray) -> Vec<String> {
+    let count = env.get_array_length(all).unwrap_or(0);
+    (0..count).map(|i| env.get_object_array_element(all, i).map(|t| text(env, &t.into())).unwrap_or_default()).collect()
+}
+
+fn new_texts(env: &mut JNIEnv, all: &[String]) -> jobjectArray {
+    let Ok(array) = env.new_object_array(all.len() as jint, "java/lang/String", JObject::null()) else { return null_mut() };
+    for (i, t) in all.iter().enumerate() {
+        let Ok(t) = env.new_string(t) else { return null_mut() };
+        let _ = env.set_object_array_element(&array, i as jint, &t);
+        let _ = env.delete_local_ref(t);
+    }
+    array.into_raw()
 }
 
 fn millis(n: jint) -> Duration {
@@ -93,6 +110,73 @@ native!(Java_io_github_yotoprules_openaurga_Native_wake(env, ip: JString<'a>, id
         Err(_) => Err("its address isn't known".into()),
     };
     result.map_or_else(|e| new_text(&mut env, &e), |()| null_mut())
+});
+
+// Does something with the AURGA's own settings, over Bluetooth if there is a `link`, and takes up to a minute.
+// What `what` and the result hold is in manage.rs.
+native!(Java_io_github_yotoprules_openaurga_Native_manage(env, ip: JString<'a>, link: JObject<'a>, passcode: JString<'a>, what: JObjectArray<'a>) -> jobjectArray {
+    let mut passcode = text(&mut env, &passcode);
+    let what = texts(&mut env, &what);
+    let ip = text(&mut env, &ip).parse();
+    let result = match (manage::operation(&what), ip, link.is_null()) {
+        (Some(op), _, false) => {
+            // Used on this thread only, and gone before this returns.
+            let mut to = Bluetooth(manage::Link { env: unsafe { env.unsafe_clone() }, object: &link });
+            run(&mut to, &mut passcode, &op)
+        }
+        (Some(op), Ok(ip), true) => run(&mut Direct(ip), &mut passcode, &op),
+        _ => Err(Problem::Other("this AURGA's address isn't valid".into())),
+    };
+    new_texts(&mut env, &manage::answer(result, passcode))
+});
+
+// Returns what is wrong with settings that are about to be saved, or null.
+native!(Java_io_github_yotoprules_openaurga_Native_problem(env, settings: JObjectArray<'a>) -> jstring {
+    let all = texts(&mut env, &settings);
+    let wrong = manage::settings(&all).map_or(Some("The port needs to be a number up to 65535."), |s| problem(&s));
+    wrong.map_or(null_mut(), |p| new_text(&mut env, p))
+});
+
+// What is wrong with a network to join, given like for `manage`, or null.
+native!(Java_io_github_yotoprules_openaurga_Native_joinProblem(env, what: JObjectArray<'a>) -> jstring {
+    let all = texts(&mut env, &what);
+    let wrong = match manage::operation(&all) {
+        Some(Op::Join(j)) => join_problem(&j),
+        _ => None,
+    };
+    wrong.map_or(null_mut(), |p| new_text(&mut env, p))
+});
+
+native!(Java_io_github_yotoprules_openaurga_Native_tidyMac(env, mac: JString<'a>) -> jstring {
+    let mac = tidy_mac(&text(&mut env, &mac));
+    new_text(&mut env, &mac)
+});
+
+// Countries: code, name and channels for each, the channels split by spaces.
+native!(Java_io_github_yotoprules_openaurga_Native_regions(env) -> jobjectArray {
+    let channels = |r: &Region| r.channels.iter().map(u32::to_string).collect::<Vec<_>>().join(" ");
+    let all: Vec<String> = REGIONS.iter().flat_map(|r| [r.code.into(), r.name.into(), channels(r)]).collect();
+    new_texts(&mut env, &all)
+});
+
+// The id of a device from what it broadcasts under its Bluetooth company number, or null if it's something else.
+native!(Java_io_github_yotoprules_openaurga_Native_advert(env, data: JByteArray<'a>) -> jstring {
+    let data = env.convert_byte_array(&data).unwrap_or_default();
+    Advert::parse(&data).map_or(null_mut(), |a| new_text(&mut env, &a.id))
+});
+
+native!(Java_io_github_yotoprules_openaurga_Native_isCommandCharacteristic(env, uuid: JString<'a>) -> jboolean {
+    is_command_characteristic(&text(&mut env, &uuid)).into()
+});
+
+// Installs the newest firmware, which takes minutes. Returns "done", "before" or "unclear", and the build or a reason.
+native!(Java_io_github_yotoprules_openaurga_Native_updateFirmware(env, ip: JString<'a>, passcode: JString<'a>, source: JObject<'a>) -> jobjectArray {
+    let passcode = text(&mut env, &passcode);
+    let result = match text(&mut env, &ip).parse() {
+        Ok(ip) => manage::update(&mut env, ip, &passcode, &source),
+        Err(_) => ["before".into(), "this AURGA's address isn't valid".into()],
+    };
+    new_texts(&mut env, &result)
 });
 
 // Returns the session's number, or 0 if there is no network connection to use.

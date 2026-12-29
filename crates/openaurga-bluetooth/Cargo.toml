@@ -1,0 +1,30 @@
+[package]
+name = "openaurga-bluetooth"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Finds an AURGA Viewer over Bluetooth on Windows and Linux and connects to it"
+
+[dependencies]
+openaurga-client = { path = "../openaurga-client" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
+serde = { version = "1", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+windows-future = "0.2"
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.61"
+features = [
+    "Devices_Bluetooth",
+    "Devices_Bluetooth_Advertisement",
+    "Devices_Bluetooth_GenericAttributeProfile",
+    "Devices_Radios",
+    "Foundation",
+    "Foundation_Collections",
+    "Storage_Streams",
+    "Win32_System_WinRT",
+]

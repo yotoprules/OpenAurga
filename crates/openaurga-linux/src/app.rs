@@ -9,12 +9,14 @@ use crate::{net, sdl_error, settings, text_of, window_size};
 use egui_glow::glow::{self, HasContext};
 use openaurga_client::discover::{discover, nearby, parse_place};
 use openaurga_client::input::{InputEvent, Keyboard};
+use openaurga_client::manage::Problem;
 use openaurga_client::link::Link;
+use openaurga_client::firmware;
 use openaurga_client::{wake_computer, Client, Event, Options, State, Stats, Target};
-use openaurga_ui::menu::{Choice, MouseMode, Now, CTRL_ALT_DEL};
+use openaurga_ui::menu::{stroke, Choice, MouseMode, Now, CTRL_ALT_DEL, PRESS_TIME};
 use openaurga_ui::settings::{SavedDevice, Settings};
 use openaurga_ui::shape::{fit, shape};
-use openaurga_ui::{over, Action, Screens};
+use openaurga_ui::{over, Action, Host, Screens};
 use sdl3_sys::everything::*;
 use std::collections::HashSet;
 use std::ffi::{CStr, CString};
@@ -78,6 +80,14 @@ impl Waker {
     }
 }
 
+/// Keys that are pressed over and over.
+struct Pressing {
+    name: &'static str,
+    keys: (u8, u8),
+    down: bool,
+    next: Instant,
+}
+
 /// A message or question over the picture.
 struct Question {
     heading: &'static str,
@@ -137,6 +147,7 @@ struct App {
     /// A message that goes away by itself.
     note: Option<(String, Instant)>,
     measuring: bool,
+    pressing: Option<Pressing>,
     swap_interval: Option<i32>,
     closing: bool,
 }
@@ -246,9 +257,12 @@ pub fn run() -> Result<(), String> {
             full: false,
             note: None,
             measuring: false,
+            pressing: None,
             swap_interval: None,
             closing: false,
         };
+        let poster = app.poster.clone();
+        app.screens.set_host(Host { wake: Arc::new(move || poster.post(|app| app.stale = true)), log: log::line });
         app.apply_settings();
         app.limit_size();
         SDL_StartTextInput(window);
@@ -341,7 +355,8 @@ impl App {
     fn turn(&mut self) {
         let now = Instant::now();
         let mut next = self.search_at;
-        for at in [self.note.as_ref().map(|n| n.1), self.panel.again.filter(|_| self.panel_visible())].into_iter().flatten() {
+        let press = self.pressing.as_ref().map(|p| p.next);
+        for at in [press, self.note.as_ref().map(|n| n.1), self.panel.again.filter(|_| self.panel_visible())].into_iter().flatten() {
             next = next.min(at);
         }
         let wait = if self.stale { Duration::ZERO } else { next.saturating_duration_since(now) };
@@ -363,6 +378,7 @@ impl App {
             self.search_at = now + SEARCH_TIME;
             self.search_tick();
         }
+        self.press(now);
         if self.note.as_ref().is_some_and(|n| now >= n.1) {
             self.note = None;
             self.stale = true;
@@ -557,6 +573,7 @@ impl App {
                     app.stale = true;
                 });
             }
+            Action::InstallFirmware { device, passcode } => self.install_firmware(device, passcode),
             Action::CheckUpdate => self.check_update(),
             Action::OpenUpdate(version) => open_address(&openaurga_ui::update::page(&version)),
             Action::OpenLog => {
@@ -565,6 +582,27 @@ impl App {
                 }
             }
         }
+    }
+
+    fn install_firmware(&mut self, device: usize, passcode: String) {
+        let ip = self.screens.settings.devices.get(device).and_then(|d| d.ip.parse::<IpAddr>().ok());
+        let poster = self.poster.clone();
+        let work = move || {
+            let ip = ip.ok_or(firmware::Failure::Before(Problem::Other("this AURGA's address isn't valid".into())))?;
+            firmware::update(ip, &passcode, &net::fetch_large, &mut |step| {
+                poster.post(|app| {
+                    app.screens.firmware_step(step);
+                    app.stale = true;
+                });
+            })
+        };
+        log!("installing firmware");
+        self.in_background(work, |app, result| {
+            log!("installing firmware: {result:?}");
+            app.screens.firmware_done(result);
+            app.stale = true;
+            app.search(true);
+        });
     }
 
     fn check_update(&mut self) {
@@ -757,6 +795,7 @@ impl App {
         self.set_full(false);
         self.end_session();
         self.measuring = false;
+        self.pressing = None;
         self.show_video(false);
         let _ = self.video.send(VideoMsg::Clear);
         self.search(false);
@@ -862,6 +901,8 @@ impl App {
             return None;
         } else if self.state == State::Reconnecting {
             "Connection lost. Reconnecting..."
+        } else if let Some(p) = &self.pressing {
+            return Some(format!("Pressing {} over and over. Press any key to stop.", p.name));
         } else if !self.signal {
             "No picture from the connected computer"
         } else if self.measuring {
@@ -921,7 +962,8 @@ impl App {
             return self.poster.waker.pending.store(false, Relaxed);
         }
         match kind {
-            SDL_EVENT_QUIT | SDL_EVENT_WINDOW_CLOSE_REQUESTED => self.closing = true,
+            // Closing now could break the device. The dialog says to keep the window open.
+            SDL_EVENT_QUIT | SDL_EVENT_WINDOW_CLOSE_REQUESTED => self.closing = !self.screens.installing(),
             SDL_EVENT_WINDOW_EXPOSED
             | SDL_EVENT_WINDOW_RESIZED
             | SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED
@@ -1011,6 +1053,9 @@ impl App {
     }
 
     fn key(&mut self, key: u8, down: bool) {
+        if down {
+            self.stop_pressing();
+        }
         let m = self.modifiers;
         if down && m & CTRL != 0 && m & ALT != 0 && (key == HID_ENTER || key == HID_END) {
             if key == HID_ENTER {
@@ -1071,8 +1116,25 @@ impl App {
         self.stale = true;
     }
 
+    /// Presses keys over and over, so that one press comes at the moment a starting computer looks for it.
+    fn press(&mut self, now: Instant) {
+        let Some(p) = self.pressing.as_mut().filter(|p| now >= p.next) else { return };
+        p.next = now + PRESS_TIME;
+        p.down = !p.down;
+        let e = stroke(p.keys, p.down);
+        self.input(e);
+    }
+
+    fn stop_pressing(&mut self) {
+        if self.pressing.take().is_some() {
+            self.input(stroke((0, 0), false));
+            self.stale = true;
+        }
+    }
+
     /// Presses keys together, one after the other, then lets them all go.
     fn send_keys(&mut self, (modifiers, key): (u8, u8)) {
+        self.stop_pressing();
         self.release_keys();
         let mut held = 0;
         for bit in (0..8).map(|b| 1 << b).filter(|b| modifiers & b != 0) {
@@ -1087,6 +1149,7 @@ impl App {
 
     fn paste(&mut self) {
         let Some(text) = panel::clipboard() else { return self.say("There's no text on the clipboard.") };
+        self.stop_pressing();
         self.release_keys();
         let left_out = self.client.as_ref().map_or(0, |c| c.paste(&text));
         log!("pasted text, {left_out} characters left out");
@@ -1201,6 +1264,7 @@ impl App {
                 _ => MouseMode::Absolute,
             },
             quality: self.options.quality,
+            pressing: self.pressing.is_some(),
             can_wake: flags & 4 != 0,
             can_tear: self.screens.can_tear,
             settings: self.screens.settings.clone(),
@@ -1212,6 +1276,7 @@ impl App {
             Choice::Full => self.set_full(!self.full),
             Choice::Sound => self.change_options(|o| o.sound = !o.sound),
             Choice::Mouse(mode) => {
+                self.stop_pressing();
                 self.change_options(|o| o.input = mode != MouseMode::Off);
                 self.relative = mode == MouseMode::Relative;
                 self.update_grab();
@@ -1223,6 +1288,11 @@ impl App {
                 }
             }
             Choice::Keys(k) => self.send_keys(k),
+            Choice::Press(name, keys) => {
+                self.release_keys();
+                self.pressing = Some(Pressing { name, keys, down: false, next: Instant::now() });
+            }
+            Choice::StopPressing => self.stop_pressing(),
             Choice::Paste => self.paste(),
             Choice::Quality(q) => {
                 self.change_options(|o| o.quality = Some(q));

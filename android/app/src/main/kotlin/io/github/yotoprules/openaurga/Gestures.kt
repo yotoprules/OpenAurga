@@ -21,6 +21,9 @@ class Gestures(private val to: Target, private val later: Later, density: Float)
         fun touched(x: Float, y: Float)
         fun moved(x: Float, y: Float, dx: Float, dy: Float, seconds: Float)
         fun click(button: Int)
+
+        /** A tap with one finger while [controls] is false. */
+        fun tapped()
         fun hold(down: Boolean)
         /** Turns of a mouse wheel. Up is positive. */
         fun scroll(steps: Int)
@@ -167,7 +170,7 @@ class Gestures(private val to: Target, private val later: Later, density: Float)
         stop()
         if (!tap || was == Doing.HOLDING) return
         when (count) {
-            1 -> if (to.controls) to.click(LEFT)
+            1 -> if (to.controls) to.click(LEFT) else to.tapped()
             2 -> if (waiting != null) {
                 waiting()
                 rightClick = null

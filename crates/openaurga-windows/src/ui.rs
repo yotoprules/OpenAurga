@@ -7,6 +7,8 @@ use crate::panel::{self, Panel};
 use crate::screen::client_size;
 use crate::video::{self, Shared, VideoMsg};
 use crate::{net, settings};
+use openaurga_client::firmware;
+use openaurga_client::manage::Problem;
 use openaurga_client::discover::{discover, nearby, parse_place};
 use openaurga_client::input::{InputEvent, Keyboard};
 use openaurga_client::link::Link;
@@ -14,7 +16,7 @@ use openaurga_client::scancode::to_hid;
 use openaurga_client::{wake_computer, Client, Event, Options, State, Stats, Target};
 use openaurga_ui::settings::{SavedDevice, Settings};
 use openaurga_ui::shape::{fit, shape};
-use openaurga_ui::{Action, Screens};
+use openaurga_ui::{Action, Host, Screens};
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashSet;
 use std::net::IpAddr;
@@ -40,6 +42,7 @@ const WM_FULL: u32 = WM_APP + 1;
 
 const TIMER_NOTE: usize = 1;
 const TIMER_SEARCH: usize = 2;
+const TIMER_PRESS: usize = 3;
 /// While a device answers, only every so many turns of the timer search again.
 const SEARCH_EVERY: u32 = 6;
 
@@ -100,6 +103,8 @@ struct App {
     note: RefCell<String>,
     overlay_text: RefCell<String>,
     measuring: Cell<bool>,
+    /// Keys that are pressed over and over, with their name, and whether they are down.
+    pressing: Cell<Option<(&'static str, (u8, u8), bool)>>,
 }
 
 #[derive(Default)]
@@ -200,8 +205,12 @@ pub fn run() -> Result<()> {
             note: RefCell::default(),
             overlay_text: RefCell::default(),
             measuring: Cell::new(false),
+            pressing: Cell::new(None),
         }));
         APP.with(|a| a.set(app).ok());
+        let (posted, window) = (app.posted.clone(), main.0 as usize);
+        let wake = Arc::new(move || post(&posted, window, |app| app.screens(|_| {})));
+        app.screens(|s| s.set_host(Host { wake, log: log::line }));
         app.apply_settings();
         app.new_font();
         let mouse =
@@ -374,6 +383,7 @@ impl App {
                     app.screens(|s| s.firmware_checked(result));
                 });
             }
+            Action::InstallFirmware { device, passcode } => self.install_firmware(device, passcode),
             Action::CheckUpdate => self.check_update(),
             Action::OpenUpdate(version) => panel::open_page(&openaurga_ui::update::page(&version)),
             Action::OpenLog => {
@@ -382,6 +392,23 @@ impl App {
                 }
             }
         }
+    }
+
+    fn install_firmware(&self, device: usize, passcode: String) {
+        let ip = self.panel.borrow().screens.settings.devices.get(device).and_then(|d| d.ip.parse::<IpAddr>().ok());
+        let (posted, main) = (self.posted.clone(), self.main.0 as usize);
+        let work = move || {
+            let ip = ip.ok_or(firmware::Failure::Before(Problem::Other("this AURGA's address isn't valid".into())))?;
+            firmware::update(ip, &passcode, &net::fetch_large, &mut |step| {
+                post(&posted, main, |app| app.screens(|s| s.firmware_step(step)));
+            })
+        };
+        log!("installing firmware");
+        self.in_background(work, |app, result| {
+            log!("installing firmware: {result:?}");
+            app.screens(|s| s.firmware_done(result));
+            app.search(true);
+        });
     }
 
     fn check_update(&self) {
@@ -577,6 +604,7 @@ impl App {
         self.set_full(false);
         self.end_session();
         self.measuring.set(false);
+        self.pressing.set(None);
         self.show_video(false);
         let _ = self.video.send(VideoMsg::Clear);
         self.search(false);
@@ -657,10 +685,13 @@ impl App {
 
     fn update_overlay(&self) {
         let note = self.note.borrow().clone();
+        let pressing = self.pressing.get().map(|p| format!("Pressing {} over and over. Press any key to stop.", p.0));
         let text = if !self.connected.get() {
             ""
         } else if *self.state.borrow() == State::Reconnecting {
             "Connection lost. Reconnecting..."
+        } else if let Some(text) = &pressing {
+            text
         } else if !self.signal.get() {
             "No picture from the connected computer"
         } else if self.measuring.get() {
@@ -782,6 +813,9 @@ impl App {
     }
 
     fn key(&self, code: u8, extended: bool, down: bool) {
+        if down {
+            self.stop_pressing();
+        }
         let Some(key) = to_hid(code, extended) else { return };
         let m = self.modifiers.get();
         if down && m & CTRL != 0 && m & ALT != 0 && (key == HID_ENTER || key == HID_END) {
@@ -855,8 +889,28 @@ impl App {
         unsafe { MessageBoxW(Some(self.main), &HSTRING::from(text), &HSTRING::from(title), style) == IDOK }
     }
 
+    /// Presses keys over and over, so that one press comes at the moment a starting computer looks for it.
+    fn press(&self) {
+        let Some((name, keys, down)) = self.pressing.get() else {
+            unsafe {
+                let _ = KillTimer(Some(self.main), TIMER_PRESS);
+            }
+            return;
+        };
+        self.pressing.set(Some((name, keys, !down)));
+        self.input(menu::stroke(keys, !down));
+    }
+
+    fn stop_pressing(&self) {
+        if self.pressing.take().is_some() {
+            self.input(menu::stroke((0, 0), false));
+            self.update_overlay();
+        }
+    }
+
     /// Presses keys together, one after the other, then lets them all go.
     fn send_keys(&self, (modifiers, key): (u8, u8)) {
+        self.stop_pressing();
         self.release_keys();
         let mut held = 0;
         for bit in (0..8).map(|b| 1 << b).filter(|b| modifiers & b != 0) {
@@ -871,6 +925,7 @@ impl App {
 
     fn paste(&self) {
         let Some(text) = panel::clipboard(self.main) else { return self.say("There's no text on the clipboard.") };
+        self.stop_pressing();
         self.release_keys();
         let left_out = self.client.borrow().as_ref().map_or(0, |c| c.paste(&text));
         log!("pasted text, {left_out} characters left out");
@@ -1023,6 +1078,7 @@ impl App {
                         _ => MouseMode::Absolute,
                     },
                     quality: o.quality,
+                    pressing: self.pressing.get().is_some(),
                     can_wake: flags & 4 != 0,
                     can_tear: screens.can_tear,
                     settings: screens.settings.clone(),
@@ -1043,6 +1099,7 @@ impl App {
             Choice::Full => self.set_full(self.full.get().is_none()),
             Choice::Sound => self.change_options(|o| o.sound = !o.sound),
             Choice::Mouse(mode) => {
+                self.stop_pressing();
                 self.change_options(|o| o.input = mode != MouseMode::Off);
                 self.relative.set(mode == MouseMode::Relative);
                 self.update_hook();
@@ -1053,6 +1110,15 @@ impl App {
                 self.update_overlay();
             }
             Choice::Keys(k) => self.send_keys(k),
+            Choice::Press(name, keys) => {
+                self.release_keys();
+                self.pressing.set(Some((name, keys, false)));
+                unsafe {
+                    SetTimer(Some(self.main), TIMER_PRESS, menu::PRESS_TIME.as_millis() as u32, None);
+                }
+                self.update_overlay();
+            }
+            Choice::StopPressing => self.stop_pressing(),
             Choice::Paste => self.paste(),
             Choice::Quality(q) => {
                 self.change_options(|o| o.quality = Some(q));
@@ -1112,6 +1178,7 @@ unsafe extern "system" fn main_proc(window: HWND, msg: u32, wp: WPARAM, lp: LPAR
                 app.update_overlay();
             }
             TIMER_SEARCH => app.search_tick(),
+            TIMER_PRESS => app.press(),
             _ => {}
         },
         WM_SETTINGCHANGE => {
@@ -1133,6 +1200,8 @@ unsafe extern "system" fn main_proc(window: HWND, msg: u32, wp: WPARAM, lp: LPAR
             }
             app.layout();
         }
+        // Closing now could break the device. The dialog says to keep the window open.
+        WM_CLOSE if app.panel.try_borrow().is_ok_and(|p| p.screens.installing()) => {}
         WM_CLOSE => {
             app.let_pointer_go();
             app.set_full(false);

@@ -70,9 +70,9 @@ class MainActivity : Activity() {
         window.setBackgroundDrawable(ColorDrawable(look.p.page))
     }
 
-    private fun showHome(page: Home.Page, scroll: Int = 0) {
+    private fun showHome(page: Home.Page, scroll: Int = 0, setup: Setup? = null) {
         home?.stop()
-        val h = Home(this, look, page, scroll)
+        val h = Home(this, look, page, scroll, setup)
         home = h
         setContentView(h)
         showBars(true)
@@ -83,7 +83,7 @@ class MainActivity : Activity() {
     fun redraw() {
         val h = home ?: return
         useLook()
-        showHome(h.page, h.scrolled)
+        showHome(h.page, h.scrolled, h.setup)
     }
 
     private var started = false
@@ -111,6 +111,7 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         end()
+        home?.setup?.close()
         super.onDestroy()
     }
 
@@ -165,7 +166,7 @@ class MainActivity : Activity() {
                     a.device.passcode = null
                     store.save()
                 }
-                Ask(this, look).passcode(a.device, wrong) { text, remember -> connect(a.device, text, remember) }
+                Ask(this, look).passcode(a.device.title, wrong, "Connect") { text, remember -> connect(a.device, text, remember) }
             }
             "failed" -> {
                 end()
@@ -223,6 +224,56 @@ class MainActivity : Activity() {
     fun disconnect() {
         Log.line("disconnected by the user")
         end()
+    }
+
+    // Firmware
+
+    fun installFirmware(d: Device, passcode: String) {
+        net.useLocal()
+        val (dialog, show) = Ask(this, look).progress()
+        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        // Also goes on if the user turns the screen off.
+        val awake = (getSystemService(Context.POWER_SERVICE) as android.os.PowerManager).newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "OpenAurga:firmware")
+        awake.acquire(30 * 60_000L)
+        Log.line("installing firmware")
+        val source = object : Native.Firmware {
+            override fun fetch(host: String, path: String): ByteArray? =
+                runCatching { net.fetchLarge("https://$host$path") { step(0, it) } }.onFailure { Log.line("firmware download: $it") }.getOrNull()
+
+            override fun step(kind: Int, percent: Int) {
+                main.post { show(kind, percent) }
+            }
+        }
+        thread(name = "firmware") {
+            val (word, text) = Native.updateFirmware(d.ip, passcode, source)
+            Log.line("installing firmware: $word, $text")
+            main.post {
+                if (awake.isHeld) awake.release()
+                window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                if (isDestroyed) return@post
+                dialog.dismiss()
+                when (word) {
+                    "done" -> Ask(this, look).message("Firmware installed", "Your AURGA is back and runs build $text.")
+                    "before" -> Ask(this, look).message("The firmware wasn't installed", "It stopped before anything was sent: $text. Nothing was changed on your AURGA.")
+                    else -> Ask(this, look).message("It isn't certain what happened", text)
+                }
+            }
+        }
+    }
+
+    // Permissions
+
+    private var permitted: (() -> Unit)? = null
+
+    /** Asks for permissions. `then` comes whatever the user answers. */
+    fun permit(which: Array<String>, then: () -> Unit) {
+        permitted = then
+        requestPermissions(which, PERMISSIONS)
+    }
+
+    override fun onRequestPermissionsResult(request: Int, which: Array<String>, results: IntArray) {
+        if (request == PERMISSIONS) permitted?.invoke()
+        permitted = null
     }
 
     // Turning the device
@@ -283,7 +334,7 @@ class MainActivity : Activity() {
         if (s != null) return s.back()
         val h = home
         @Suppress("DEPRECATION")
-        if (h == null || h.page == Home.Page.DEVICES) super.onBackPressed() else h.show(Home.Page.DEVICES)
+        if (h == null || !h.back()) super.onBackPressed()
     }
 
     // Other apps
@@ -291,6 +342,14 @@ class MainActivity : Activity() {
     fun browse(address: String) {
         runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address))) }
             .onFailure { Ask(this, look).message("No browser found", address) }
+    }
+
+    fun systemSettings(page: String) {
+        runCatching { startActivity(Intent(page)) }.onFailure { Ask(this, look).message("Couldn't open the settings", "Open them from Android's own settings.") }
+    }
+
+    fun appSettings() {
+        runCatching { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))) }
     }
 
     fun saveLog() {
@@ -310,5 +369,6 @@ class MainActivity : Activity() {
 
     private companion object {
         const val SAVE_LOG = 1
+        const val PERMISSIONS = 2
     }
 }
