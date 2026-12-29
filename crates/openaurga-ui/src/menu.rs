@@ -2,6 +2,7 @@
 
 use crate::settings::Settings;
 use crate::{QUALITIES, SHAPES};
+use openaurga_client::bandwidth::AUTOMATIC;
 use openaurga_client::input::InputEvent;
 use std::time::Duration;
 
@@ -102,7 +103,7 @@ pub fn items(now: &Now) -> Vec<Item> {
     ];
     keys.extend((0..6).map(|i| pick(&format!("Ctrl+Alt+F{}", i + 1), false, Choice::Keys((CTRL_ALT, F1 + i)))));
     keys.push(pick("Alt+F7", false, Choice::Keys((0b100, F1 + 6))));
-    let quality = QUALITIES.iter().zip(0u8..);
+    let quality = std::iter::once((AUTOMATIC, "Automatic (HD or Streaming)")).chain((0u8..).zip(QUALITIES));
     let shapes = SHAPES.iter().zip(0u32..);
 
     let mut all = vec![
@@ -142,7 +143,7 @@ pub fn items(now: &Now) -> Vec<Item> {
         Item::Menu("Picture", picture),
         Item::Menu(
             "Network bandwidth",
-            quality.map(|(name, i)| pick(name, now.quality == Some(i), Choice::Quality(i))).collect(),
+            quality.map(|(i, name)| pick(name, now.quality == Some(i), Choice::Quality(i))).collect(),
         ),
         Item::Menu("Advanced", device),
         Item::Line,

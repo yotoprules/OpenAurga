@@ -1,3 +1,4 @@
+use crate::bandwidth::{Automatic, AUTOMATIC};
 use crate::discover::{discover, nearby};
 use crate::input::{InputEvent, InputQueue};
 use crate::link::{Datagram, Incoming, Link};
@@ -53,6 +54,8 @@ pub(crate) struct Worker {
 
     input: InputQueue,
     last_keys: Option<InputEvent>,
+    /// Set while the bandwidth is chosen here.
+    automatic: Option<Automatic>,
     video: Assembler,
     hevc: bool,
     parameter_sets: Vec<u8>,
@@ -89,6 +92,7 @@ impl Worker {
             flight: None,
             input: InputQueue::default(),
             last_keys: None,
+            automatic: None,
             video: Assembler::default(),
             hevc: false,
             parameter_sets: Vec::new(),
@@ -241,9 +245,25 @@ impl Worker {
         if new.input != old.input {
             self.command(Command::Input(new.input));
         }
-        if let Some(q) = new.quality.filter(|_| new.quality != old.quality) {
-            self.command(Command::Quality(q));
+        if new.quality != old.quality {
+            self.choose_bandwidth(Instant::now());
         }
+    }
+
+    /// Passes on the bandwidth setting in the options.
+    fn choose_bandwidth(&mut self, now: Instant) {
+        let automatic = self.options.quality == Some(AUTOMATIC);
+        self.automatic = automatic.then(|| self.automatic.take().unwrap_or_else(|| Automatic::new(now)));
+        let level = self.automatic.as_ref().map(Automatic::level).or(self.options.quality);
+        if let Some(q) = level {
+            self.bandwidth(q, if automatic { "automatic" } else { "chosen" }.into());
+        }
+    }
+
+    fn bandwidth(&mut self, level: u8, why: String) {
+        self.stats.bandwidth = Some(level);
+        self.command(Command::Quality(level));
+        (self.on_event)(Event::Bandwidth { level, why });
     }
 
     fn command(&mut self, c: Command) {
@@ -295,6 +315,9 @@ impl Worker {
         self.deliver_video(now);
         if self.need_keyframe.is_some_and(|asked| now.duration_since(asked) >= KEYFRAME_WAIT) {
             self.ask_for_keyframe(now);
+        }
+        if let Some(s) = self.automatic.as_mut().and_then(|a| a.poll(now)) {
+            self.bandwidth(s.level, s.why);
         }
         if now.duration_since(self.stats_sent) >= Duration::from_secs(1) {
             self.stats_sent = now;
@@ -414,9 +437,10 @@ impl Worker {
         for c in [Command::Wake, Command::Audio(self.options.sound), Command::Input(self.options.input)] {
             self.command(c);
         }
-        if let Some(q) = self.options.quality {
-            self.command(Command::Quality(q));
+        if let Some(a) = &mut self.automatic {
+            a.restarted(at);
         }
+        self.choose_bandwidth(at);
         self.ask_for_keyframe(at);
         // Keys may have been pressed or let go while the connection was down.
         if let Some(e) = self.last_keys {
@@ -437,12 +461,23 @@ impl Worker {
             return;
         }
         let signal = p.id == 1;
+        // The device also reports this after a new bandwidth setting. A decoder can go on with the next
+        // keyframe then, and the picture stays as it is.
+        let same = signal && self.signal && p.payload == self.parameter_sets;
         self.signal = signal;
-        (self.on_event)(Event::Signal(signal));
+        if !same {
+            (self.on_event)(Event::Signal(signal));
+        }
         if signal {
             self.video.reset();
-            self.parameter_sets = p.payload;
-            self.new_stream();
+            self.last_frame = None;
+            if !same {
+                self.parameter_sets = p.payload;
+                self.new_stream();
+            }
+            if let Some(a) = &mut self.automatic {
+                a.restarted(at);
+            }
             self.ask_for_keyframe(at);
         }
     }
@@ -476,6 +511,9 @@ impl Worker {
             }
             self.stats.frames += 1;
             self.count_arrival(&f, now);
+            if let Some(a) = &mut self.automatic {
+                a.frame(f.data.len(), now);
+            }
             if self.need_keyframe.is_none() {
                 (self.on_event)(Event::Video { data: f.data, at: now });
             }

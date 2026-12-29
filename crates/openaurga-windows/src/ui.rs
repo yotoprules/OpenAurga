@@ -7,6 +7,7 @@ use crate::panel::{self, Panel};
 use crate::screen::client_size;
 use crate::video::{self, Shared, VideoMsg};
 use crate::{net, settings, update};
+use openaurga_client::bandwidth::NAMES;
 use openaurga_client::firmware;
 use openaurga_client::manage::Problem;
 use openaurga_client::discover::{discover, nearby, parse_place};
@@ -583,6 +584,7 @@ impl App {
                 self.update_overlay();
             }
             Event::Stats(s) => self.show_stats(s),
+            Event::Bandwidth { level, why } => log!("bandwidth: {} ({why})", NAMES.get(level as usize).unwrap_or(&"unknown")),
             _ => {}
         }
     }

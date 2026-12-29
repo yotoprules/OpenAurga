@@ -1,5 +1,6 @@
 //! What the client remembers, and the text file it is kept in.
 
+use openaurga_client::bandwidth::AUTOMATIC;
 use std::fmt::Write;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -99,7 +100,7 @@ impl Settings {
                     "name" => d.name = value.into(),
                     "nickname" => d.nickname = value.into(),
                     "passcode" => d.passcode = reveal(value),
-                    "quality" => d.quality = value.parse().ok().filter(|q| *q < 4),
+                    "quality" => d.quality = value.parse().ok().filter(|q| *q <= AUTOMATIC),
                     "mac" => d.mac = value.into(),
                     _ => {}
                 }
@@ -204,7 +205,7 @@ mod tests {
                     quality: Some(2),
                     mac: "00:11:22:33:44:55".into(),
                 },
-                SavedDevice { ip: "10.0.0.9".into(), ..Default::default() },
+                SavedDevice { ip: "10.0.0.9".into(), quality: Some(AUTOMATIC), ..Default::default() },
             ],
             places: vec!["10.0.0.*".into()],
             theme: Theme::Dark,

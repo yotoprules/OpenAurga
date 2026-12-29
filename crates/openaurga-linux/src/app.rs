@@ -7,6 +7,7 @@ use crate::screen::Screen;
 use crate::video::{self, Shared, Show, VideoMsg};
 use crate::{net, sdl_error, settings, text_of, window_size, update};
 use egui_glow::glow::{self, HasContext};
+use openaurga_client::bandwidth::NAMES;
 use openaurga_client::discover::{discover, nearby, parse_place};
 use openaurga_client::input::{InputEvent, Keyboard};
 use openaurga_client::manage::Problem;
@@ -780,6 +781,7 @@ impl App {
                 }
             }
             Event::Stats(s) => self.show_stats(s),
+            Event::Bandwidth { level, why } => log!("bandwidth: {} ({why})", NAMES.get(level as usize).unwrap_or(&"unknown")),
             _ => {}
         }
     }
