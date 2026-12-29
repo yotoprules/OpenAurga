@@ -24,7 +24,8 @@ macro_rules! languages {
 }
 
 /// English comes first, because the texts in the code are English.
-pub const LANGUAGES: &[Language] = languages!(
+// Not a constant, which would put all the files into the program once for every use.
+pub static LANGUAGES: &[Language] = languages!(
     "de" "Deutsch",
     "es" "Español",
     "fr" "Français",
