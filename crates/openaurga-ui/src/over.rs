@@ -2,6 +2,7 @@
 
 use crate::menu::{items, Choice, Item, Now};
 use crate::{close_button, look, of, title};
+use openaurga_text::right_to_left;
 use egui::containers::menu::SubMenu;
 use egui::{vec2, Align2, Color32, Context, FontId, Id, LayerId, Popup, PopupAnchor, PopupKind, Pos2, Response, Sense, Shape, Stroke, Ui};
 
@@ -13,6 +14,7 @@ pub fn note(ctx: &Context, text: &str) {
             ui.add(egui::Label::new(egui::RichText::new(text).color(Color32::WHITE)).extend());
         });
     });
+    look::turn_lines(ctx);
 }
 
 /// The menu at `at`. Returns what the user chose. Clears `open` once it closes.
@@ -23,6 +25,7 @@ pub fn menu(ctx: &Context, at: Pos2, now: &Now, open: &mut bool) -> Option<Choic
         .gap(0.0)
         .open_bool(open)
         .show(|ui| entries(ui, items(now), &mut choice));
+    look::turn_lines(ctx);
     choice
 }
 
@@ -60,12 +63,12 @@ fn entries(ui: &mut Ui, items: Vec<Item>, choice: &mut Option<Choice>) {
                 let (name, keys) = split(&name);
                 let r = entry(ui, width, &name, false);
                 if on {
-                    let p = r.rect.left_center() + vec2(9.0, 0.0);
+                    let p = look::along(r.rect, if right_to_left() { 19.0 } else { 9.0 });
                     let line = vec![p + vec2(0.0, 0.5), p + vec2(3.5, 4.0), p + vec2(10.0, -4.0)];
                     ui.painter().add(Shape::line(line, Stroke::new(2.0, of(ui).accent_text)));
                 }
-                let end = r.rect.right_center() - vec2(10.0, 0.0);
-                ui.painter().text(end, Align2::RIGHT_CENTER, keys, font.clone(), of(ui).quiet);
+                let end = look::along(r.rect, width - 10.0);
+                ui.painter().text(end, look::side(true), keys, font.clone(), of(ui).quiet);
                 if r.clicked() {
                     *choice = Some(c);
                     ui.close();
@@ -87,10 +90,11 @@ fn entry(ui: &mut Ui, width: f32, name: &str, arrow: bool) -> Response {
     if response.hovered() || response.has_focus() || open {
         ui.painter().rect_filled(r, 6.0, p.tint);
     }
-    ui.painter().text(r.left_center() + vec2(MARK, 0.0), Align2::LEFT_CENTER, name, FontId::proportional(14.0), p.text);
+    ui.painter().text(look::along(r, MARK), look::side(false), name, FontId::proportional(14.0), p.text);
     if arrow {
-        let at = r.right_center() - vec2(14.0, 0.0);
-        let line = vec![at + vec2(-2.0, -4.0), at + vec2(2.0, 0.0), at + vec2(-2.0, 4.0)];
+        let at = look::along(r, width - 14.0);
+        let tip = if right_to_left() { -2.0 } else { 2.0 };
+        let line = vec![at + vec2(-tip, -4.0), at + vec2(tip, 0.0), at + vec2(-tip, 4.0)];
         ui.painter().add(Shape::line(line, Stroke::new(1.5, p.quiet)));
     }
     response
@@ -103,18 +107,22 @@ pub fn ask(ctx: &Context, heading: &str, text: &str, yes: Option<&str>) -> Optio
     let frame = egui::Frame::popup(&ctx.global_style()).inner_margin(24.0).corner_radius(14.0);
     let shown = modal.frame(frame).show(ctx, |ui| {
         ui.set_width(380.0);
-        title(ui, heading);
-        ui.add(egui::Label::new(text).wrap());
-        let enter = ui.input(|i| i.key_pressed(egui::Key::Enter));
-        match yes {
+        ui.with_layout(look::down(), |ui| {
+            title(ui, heading);
+            ui.add(egui::Label::new(text).wrap());
+            let enter = ui.input(|i| i.key_pressed(egui::Key::Enter));
+            match yes {
             Some(yes) => match crate::buttons(ui, yes, true, enter) {
                 crate::Choice::Yes => Some(true),
                 crate::Choice::No => Some(false),
                 crate::Choice::None => None,
             },
             None => close_button(ui, enter).then_some(false),
-        }
+            }
+        })
+        .inner
     });
+    look::turn_lines(ctx);
     shown.inner.or_else(|| shown.should_close().then_some(false))
 }
 

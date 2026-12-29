@@ -94,6 +94,9 @@ class SessionScreen(
     private var explained = false
 
     init {
+        // The picture, the keys and the pointer are the same in every language. Only the words turn around.
+        layoutDirection = LAYOUT_DIRECTION_LTR
+        for (v in listOf(note, bar, hint)) v.layoutDirection = resources.configuration.layoutDirection
         setBackgroundColor(Color.BLACK)
         sound.muted = !soundOn
         surface.holder.addCallback(object : SurfaceHolder.Callback {
@@ -113,22 +116,22 @@ class SessionScreen(
         }
         picture.add(note, WRAP_CONTENT, WRAP_CONTENT, Gravity.TOP or Gravity.CENTER_HORIZONTAL)
         (note.layoutParams as LayoutParams).setMargins(look.dp(12), look.dp(12), look.dp(12), 0)
-        picture.contentDescription = "Picture of the connected computer"
+        picture.contentDescription = t("Picture of the connected computer")
 
         val words = look.column(title, status)
         bar.addView(words, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        bar.addView(look.icon(R.drawable.ic_keyboard, "Keyboard") { toggleKeyboard() })
-        bar.addView(look.icon(R.drawable.ic_full, "Full screen") { toggleFull() })
-        bar.addView(look.icon(R.drawable.ic_menu, "Menu") { openMenu() })
-        bar.setPadding(look.dp(16), look.dp(4), look.dp(4), look.dp(4))
+        bar.addView(look.icon(R.drawable.ic_keyboard, t("Keyboard")) { toggleKeyboard() })
+        bar.addView(look.icon(R.drawable.ic_full, t("Full screen")) { toggleFull() })
+        bar.addView(look.icon(R.drawable.ic_menu, t("Menu")) { openMenu() })
+        bar.setPaddingRelative(look.dp(16), look.dp(4), look.dp(4), look.dp(4))
 
         pad.background = look.shape(look.p.card, 16, look.p.edge)
         hint.gravity = Gravity.CENTER
         hint.setLineSpacing(0f, 1.35f)
         hint.setPadding(look.dp(16), look.dp(12), look.dp(16), look.dp(12))
         pad.add(hint, MATCH_PARENT, MATCH_PARENT)
-        pad.contentDescription = "Trackpad"
-        for ((name, bit) in listOf("Left button" to Gestures.LEFT, "Right button" to Gestures.RIGHT)) {
+        pad.contentDescription = t("Trackpad")
+        for ((name, bit) in listOf(t("Left button") to Gestures.LEFT, t("Right button") to Gestures.RIGHT)) {
             val b = look.button(name) { click(bit) }
             b.setOnTouchListener { v, e ->
                 when (e.actionMasked) {
@@ -248,7 +251,7 @@ class SessionScreen(
             zoomedBefore = view.zoom > 1
             if (inputOn && !store.relative && store.touch != Touch.TRACKPAD && !explained) {
                 explained = true
-                say("Move the picture with one finger. A tap still goes to the computer.")
+                say(t("Move the picture with one finger. A tap still goes to the computer."))
             }
         } else if (asTouchscreen && !zoomedBefore) {
             // In these modes, fingers couldn't bring it back to its normal size.
@@ -423,9 +426,9 @@ class SessionScreen(
 
     private fun showNote() {
         val text = when {
-            !connected -> "Connection lost. Reconnecting..."
-            pressing != null -> "Pressing ${pressing?.first} over and over. Touch the picture to stop."
-            !signal -> "No picture from the connected computer"
+            !connected -> t("Connection lost. Reconnecting...")
+            pressing != null -> t("Pressing {key} over and over. Touch the picture to stop.", "key" to pressing?.first)
+            !signal -> t("No picture from the connected computer")
             else -> passing
         }
         note.text = text
@@ -443,7 +446,7 @@ class SessionScreen(
         val fps = (now.first - before.first).coerceAtLeast(0)
         val decode = if (fps > 0) (now.second - before.second) / fps / 1000.0 else 0.0
         before = now
-        status.text = "${size.first} x ${size.second}   $fps fps   network ${network / 1000} ms"
+        status.text = t("{width} x {height}   {fps} fps   network {delay} ms", "width" to size.first, "height" to size.second, "fps" to fps, "delay" to network / 1000)
         if (second++ % 10 == 0) {
             Log.line("received $frames, showed ${now.first}, $fps fps, decoding %.1f ms, network %.1f ms, input %.1f ms, lost $lost, repeated ${fields[4]}, rebuilt ${fields[5]}, reconnects ${fields[6]}"
                 .format(java.util.Locale.US, decode, network / 1000.0, input / 1000.0))
@@ -732,7 +735,7 @@ class SessionScreen(
     // Keyboard
 
     private fun toggleKeyboard() {
-        if (!inputOn) return say("Input is off. Choose a kind of touch in the menu first.")
+        if (!inputOn) return say(t("Input is off. Choose a kind of touch in the menu first."))
         if (keyboardOpen) hideKeyboard() else typing.show()
     }
 
@@ -749,7 +752,7 @@ class SessionScreen(
             val s = Native.strokeFor(c)
             if (s < 0) missing = true else keyBar.stroke(s shr 8, s and 0xff)
         }
-        if (missing) say("The AURGA can only type plain English characters.")
+        if (missing) say(t("The AURGA can only type plain English characters."))
     }
 
     override fun deleted(count: Int) = repeat(min(count, 200)) { if (inputOn) keyBar.stroke(0, Hid.BACKSPACE) }
@@ -772,11 +775,11 @@ class SessionScreen(
     override fun paste() {
         val clip = activity.getSystemService(ClipboardManager::class.java).primaryClip
         val text = clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(activity)?.toString()
-        if (text.isNullOrEmpty()) return say("There's no text on the clipboard.")
+        if (text.isNullOrEmpty()) return say(t("There's no text on the clipboard."))
         when (val left = Native.paste(session, text)) {
-            0 -> say("Pasted.")
-            1 -> say("The AURGA can't type 1 of the characters.")
-            else -> say("The AURGA can't type $left of the characters.")
+            0 -> say(t("Pasted."))
+            1 -> say(t("The AURGA can't type 1 of the characters."))
+            else -> say(t("The AURGA can't type {n} of the characters.", "n" to left))
         }
     }
 
@@ -818,7 +821,7 @@ class SessionScreen(
         sound.muted = !on
         options()
         closeMenu()
-        say(if (on) "Sound is on" else "Sound is off")
+        say(if (on) t("Sound is on") else t("Sound is off"))
     }
 
     override fun input(on: Boolean) {
@@ -847,9 +850,9 @@ class SessionScreen(
 
     private fun describeTouch() {
         hint.text = if (store.touch.ordinal > Touch.DIRECT.ordinal) {
-            "Trackpad\n\nTouches on the picture go to the computer as they are.\nWhile the keyboard is open, they move the picture.\nTap with 3 fingers for the menu."
+            t("Trackpad") + "\n\n" + t("Touches on the picture go to the computer as they are.\nWhile the keyboard is open, they move the picture.\nTap with 3 fingers for the menu.")
         } else {
-            "Tap to click, with 2 fingers to right-click\nMove 2 fingers to scroll, pinch to zoom\nHold, then move to drag\nTap twice with 2 fingers for the keyboard\nTap with 3 fingers for the menu"
+            t("Tap to click, with 2 fingers to right-click\nMove 2 fingers to scroll, pinch to zoom\nHold, then move to drag\nTap twice with 2 fingers for the keyboard\nTap with 3 fingers for the menu")
         }
     }
 
@@ -862,19 +865,19 @@ class SessionScreen(
         val (ip, id) = device.ip to device.id
         thread {
             val problem = Native.wake(ip, id, "")
-            main.post { say(if (problem == null) "Asked your AURGA to wake the computer." else "Couldn't send the wake request: $problem.") }
+            main.post { say(if (problem == null) t("Asked your AURGA to wake the computer.") else t("Couldn't send the wake request: {reason}.", "reason" to problem)) }
         }
     }
 
     override fun restart() {
         AlertDialog.Builder(activity)
-            .setTitle("Restart AURGA")
-            .setMessage("Restart your AURGA? The picture stops for a while, then comes back by itself.")
-            .setPositiveButton("Restart") { _, _ ->
+            .setTitle(t("Restart AURGA"))
+            .setMessage(t("Restart your AURGA? The picture stops for a while, then comes back by itself."))
+            .setPositiveButton(t("Restart")) { _, _ ->
                 Log.line("restarting the AURGA")
                 Native.restartDevice(session)
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(t("Cancel"), null)
             .show()
     }
 

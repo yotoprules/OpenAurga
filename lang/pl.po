@@ -1,0 +1,2896 @@
+msgid ""
+msgstr ""
+"Language: pl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: lib.rs app.rs ui.rs
+msgid "its address isn't known"
+msgstr "adres jest nieznany"
+
+#: lib.rs app.rs ui.rs
+msgid "this AURGA's address isn't valid"
+msgstr "adres tej AURGI jest nieprawidłowy"
+
+#: lib.rs device.rs
+msgid "The port needs to be a number up to 65535."
+msgstr "Port musi być liczbą do 65535."
+
+#: manage.rs linux.rs windows.rs Bluetooth.kt
+msgid "the Bluetooth connection was lost"
+msgstr "połączenie Bluetooth zostało przerwane"
+
+#: manage.rs
+msgid "AURGA's website didn't answer"
+msgstr "Strona AURGA nie odpowiedziała"
+
+#: manage.rs lib.rs
+msgid "the passcode wasn't accepted"
+msgstr "kod dostępu nie został przyjęty"
+
+#: linux.rs
+msgid "This computer's Bluetooth service isn't running."
+msgstr "Usługa Bluetooth tego komputera nie działa."
+
+#: linux.rs windows.rs
+msgid "This computer has no Bluetooth adapter."
+msgstr "Ten komputer nie ma adaptera Bluetooth."
+
+#: linux.rs windows.rs Bluetooth.kt
+msgid "Bluetooth is turned off."
+msgstr "Bluetooth jest wyłączony."
+
+#: linux.rs windows.rs
+msgid "The Bluetooth search didn't start: {reason}."
+msgstr "Nie udało się rozpocząć wyszukiwania Bluetooth: {reason}."
+
+#: linux.rs windows.rs Bluetooth.kt Management.kt
+msgid "the Bluetooth connection failed: {reason}"
+msgstr "połączenie Bluetooth nie powiodło się: {reason}"
+
+#: linux.rs windows.rs Bluetooth.kt
+msgid "the device doesn't offer its settings over Bluetooth"
+msgstr "urządzenie nie udostępnia ustawień przez Bluetooth"
+
+#: linux.rs
+msgid "the device doesn't send answers over Bluetooth ({reason})"
+msgstr "urządzenie nie wysyła odpowiedzi przez Bluetooth ({reason})"
+
+#: linux.rs windows.rs
+msgid "the Bluetooth connection was lost ({reason})"
+msgstr "połączenie Bluetooth zostało przerwane ({reason})"
+
+#: none.rs
+msgid "Bluetooth isn't supported on this system."
+msgstr "Bluetooth nie jest obsługiwany w tym systemie."
+
+#: windows.rs
+msgid "This version of Windows doesn't offer Bluetooth to programs."
+msgstr "Ta wersja systemu Windows nie udostępnia programom Bluetooth."
+
+#: windows.rs Bluetooth.kt
+msgid "it took too long"
+msgstr "to trwało zbyt długo"
+
+#: windows.rs
+msgid "This computer's Bluetooth adapter is too old for the AURGA. It needs Bluetooth 4 or newer."
+msgstr "Adapter Bluetooth tego komputera jest za stary dla AURGI. Potrzebny jest Bluetooth 4 lub nowszy."
+
+#: windows.rs
+msgid "The Bluetooth search stopped. Check that Bluetooth is turned on."
+msgstr "Wyszukiwanie Bluetooth zostało zatrzymane. Sprawdź, czy Bluetooth jest włączony."
+
+#: windows.rs
+msgid "the device's address isn't valid"
+msgstr "urządzenie ma nieprawidłowy adres"
+
+#: windows.rs
+msgid "it can't be reached"
+msgstr "nie można się połączyć"
+
+#: windows.rs net.rs
+msgid "error {n}"
+msgstr "błąd {n}"
+
+#: firmware.rs
+msgid "The AURGA is back but doesn't accept its passcode any more. Connect to see whether it was reset."
+msgstr "AURGA znów działa, ale nie przyjmuje już swojego kodu dostępu. Połącz się, aby sprawdzić, czy została zresetowana."
+
+#: firmware.rs
+msgid "The AURGA is back, but still has build {b}. The update didn't take."
+msgstr "AURGA znów działa, ale nadal ma kompilację {b}. Aktualizacja się nie przyjęła."
+
+#: firmware.rs
+msgid "The AURGA hasn't come back yet. Leave it plugged in for ten more minutes, then search again. Its address may also have changed."
+msgstr "AURGA jeszcze nie wróciła. Pozostaw ją podłączoną do zasilania na kolejne dziesięć minut, a potem wyszukaj ponownie. Jej adres też mógł się zmienić."
+
+#: firmware.rs
+msgid "the AURGA sent an unexpected answer"
+msgstr "AURGA wysłała nieoczekiwaną odpowiedź"
+
+#: firmware.rs net.rs update.rs
+msgid "{who} sent something unexpected."
+msgstr "{who}: otrzymano coś nieoczekiwanego."
+
+#: firmware.rs net.rs
+msgid "AURGA's website"
+msgstr "Strona AURGA"
+
+#: firmware.rs
+msgid "AURGA's website gave no checksum for the firmware"
+msgstr "Strona AURGA nie podała sumy kontrolnej oprogramowania"
+
+#: firmware.rs
+msgid "this AURGA already has the newest firmware"
+msgstr "ta AURGA ma już najnowsze oprogramowanie"
+
+#: firmware.rs update.rs Net.kt
+msgid "the download was damaged. Try again."
+msgstr "pobrany plik jest uszkodzony. Spróbuj ponownie."
+
+#: firmware.rs
+msgid "the AURGA didn't get ready for the firmware ({reason}). Restart it before you try again"
+msgstr "AURGA nie przygotowała się na przyjęcie oprogramowania ({reason}). Uruchom ją ponownie, zanim spróbujesz jeszcze raz"
+
+#: firmware.rs
+msgid "The connection broke while the firmware was being sent ({reason}). Leave the AURGA plugged in for ten minutes before you do anything else, then search for it again."
+msgstr "Połączenie zostało przerwane podczas wysyłania oprogramowania ({reason}). Pozostaw AURGĘ podłączoną do zasilania na dziesięć minut i nic nie rób, a potem wyszukaj ją ponownie."
+
+#: lib.rs
+msgid "the AURGA's id isn't known"
+msgstr "identyfikator AURGI jest nieznany"
+
+#: manage.rs
+msgid "the AURGA didn't answer over the network ({reason})"
+msgstr "AURGA nie odpowiedziała przez sieć ({reason})"
+
+#: manage.rs
+msgid "the AURGA didn't answer in time"
+msgstr "AURGA nie odpowiedziała na czas"
+
+#: manage.rs
+msgid "the settings were changed from somewhere else meanwhile. Open them again"
+msgstr "ustawienia zostały w międzyczasie zmienione gdzie indziej. Otwórz je ponownie"
+
+#: manage.rs
+msgid "the AURGA didn't take the new passcode. The old one still counts"
+msgstr "AURGA nie przyjęła nowego kodu dostępu. Stary nadal obowiązuje"
+
+#: measure.rs
+msgid "The middle of the screen is moving."
+msgstr "Środek ekranu się porusza."
+
+#: measure.rs
+msgid "I couldn't see the pointer move."
+msgstr "Nie zauważono ruchu wskaźnika."
+
+#: measure.rs
+msgid "{p}\nShow something still, such as an empty desktop, and try again."
+msgstr "{p}\nWyświetl coś nieruchomego, na przykład pusty pulpit, i spróbuj ponownie."
+
+#: measure.rs
+msgid "A mouse movement took {ms} ms to show up ({least} to {most} ms, {n} tries).\nThis is the whole round trip, apart from the time your own screen needs."
+msgstr "Ruch myszy pojawił się po {ms} ms ({least} do {most} ms, {n} prób).\nTo cała droga w obie strony, bez czasu, którego potrzebuje sam Twój ekran."
+
+#: measure.rs
+msgid "The measurement was interrupted."
+msgstr "Pomiar został przerwany."
+
+#: session.rs
+msgid "The system did not provide random numbers."
+msgstr "System nie dostarczył liczb losowych."
+
+#: session.rs
+msgid "The AURGA did not answer. Check that it is on and on this network."
+msgstr "AURGA nie odpowiedziała. Sprawdź, czy jest włączona i w tej sieci."
+
+#: session.rs
+msgid "This AURGA only accepts its owner's AURGA account, which isn't supported."
+msgstr "Ta AURGA przyjmuje tylko konto AURGA właściciela, a to nie jest obsługiwane."
+
+#: session.rs
+msgid "The AURGA refused the login (status {n})."
+msgstr "AURGA odrzuciła logowanie (stan {n})."
+
+#: app.rs ui.rs Home.kt SessionScreen.kt
+msgid "Asked your AURGA to wake the computer."
+msgstr "Poproszono AURGĘ o wybudzenie komputera."
+
+#: app.rs ui.rs Home.kt SessionScreen.kt
+msgid "Couldn't send the wake request: {reason}."
+msgstr "Nie udało się wysłać prośby o wybudzenie: {reason}."
+
+#: app.rs ui.rs
+msgid "This AURGA's firmware is too old for this program. Update it with the official app."
+msgstr "Oprogramowanie tej AURGI jest za stare dla tego programu. Zaktualizuj je w oficjalnej aplikacji."
+
+#: app.rs device.rs ui.rs
+msgid "This AURGA's address isn't valid."
+msgstr "Adres tej AURGI jest nieprawidłowy."
+
+#: app.rs ui.rs
+msgid "Could not open a network connection: {reason}"
+msgstr "Nie udało się otworzyć połączenia sieciowego: {reason}"
+
+#: app.rs ui.rs
+msgid "Ctrl + right-click opens the menu"
+msgstr "Ctrl + prawy przycisk myszy otwiera menu"
+
+#: app.rs ui.rs
+msgid "This AURGA's passcode has changed."
+msgstr "Kod dostępu tej AURGI został zmieniony."
+
+#: app.rs ui.rs
+msgid "{name}   {w} x {h}, {fps} fps, network {ms} ms   (Ctrl + right-click for the menu)"
+msgstr "{name}   {w} x {h}, {fps} fps, sieć {ms} ms   (Ctrl + prawy przycisk myszy otwiera menu)"
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "Connection lost. Reconnecting..."
+msgstr "Połączenie zostało przerwane. Ponowne łączenie..."
+
+#: app.rs ui.rs
+msgid "Pressing {key} over and over. Press any key to stop."
+msgstr "Wielokrotne naciskanie klawisza {key}. Naciśnij dowolny klawisz, aby zatrzymać."
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "No picture from the connected computer"
+msgstr "Brak obrazu z podłączonego komputera"
+
+#: app.rs ui.rs
+msgid "Measuring. Please don't touch the mouse."
+msgstr "Trwa pomiar. Nie dotykaj myszy."
+
+#: app.rs ui.rs
+msgid "Click the picture to use the mouse in it"
+msgstr "Kliknij obraz, aby używać w nim myszy"
+
+#: app.rs ui.rs
+msgid "Ctrl+Alt+Enter leaves full screen. Ctrl + right-click opens the menu."
+msgstr "Ctrl+Alt+Enter zamyka pełny ekran. Ctrl + prawy przycisk myszy otwiera menu."
+
+#: app.rs menu.rs ui.rs
+msgid "Measure delay"
+msgstr "Zmierz opóźnienie"
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "There's no text on the clipboard."
+msgstr "W schowku nie ma tekstu."
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "The AURGA can't type 1 of the characters."
+msgstr "AURGA nie może wpisać 1 znaku."
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "The AURGA can't type {n} of the characters."
+msgstr "Liczba znaków, których AURGA nie może wpisać: {n}."
+
+#: app.rs
+msgid "This desktop doesn't support the relative mouse mode."
+msgstr "Ten pulpit nie obsługuje trybu myszy względnej."
+
+#: app.rs ui.rs
+msgid "Ctrl + right-click frees the mouse"
+msgstr "Ctrl + prawy przycisk myszy uwalnia mysz"
+
+#: app.rs ui.rs MenuPanel.kt SessionScreen.kt
+msgid "Restart AURGA"
+msgstr "Uruchom AURGĘ ponownie"
+
+#: app.rs ui.rs SessionScreen.kt
+msgid "Restart your AURGA? The picture stops for a while, then comes back by itself."
+msgstr "Uruchomić AURGĘ ponownie? Obraz na chwilę się zatrzyma, a potem sam wróci."
+
+#: app.rs device.rs SessionScreen.kt Setup.kt
+msgid "Restart"
+msgstr "Uruchom ponownie"
+
+#: net.rs Net.kt
+msgid "{who} refused the request (error {status})"
+msgstr "{who}: prośba została odrzucona (błąd {status})"
+
+#: net.rs
+msgid "{who} didn't answer ({reason})."
+msgstr "{who}: brak odpowiedzi ({reason})."
+
+#: update.rs
+msgid "this program isn't running from an AppImage."
+msgstr "ten program nie działa z pliku AppImage."
+
+#: update.rs
+msgid "the new version couldn't be saved in {folder} ({reason})."
+msgstr "nie udało się zapisać nowej wersji w {folder} ({reason})."
+
+#: update.rs
+msgid "{file} couldn't be replaced ({reason})."
+msgstr "Nie udało się zastąpić pliku {file} ({reason})."
+
+#: update.rs
+msgid "the new version doesn't run on this computer."
+msgstr "nowa wersja nie działa na tym komputerze."
+
+#: update.rs
+msgid "it is installed but couldn't be started ({reason}). Close OpenAurga and start it again."
+msgstr "zainstalowano, ale nie udało się uruchomić ({reason}). Zamknij OpenAurga i uruchom ponownie."
+
+#: manage.rs
+msgid "the passcode is wrong"
+msgstr "kod dostępu jest błędny"
+
+#: manage.rs
+msgid "the AURGA refused (error {n})"
+msgstr "AURGA odmówiła (błąd {n})"
+
+#: manage.rs
+msgid "the AURGA sent an answer this program doesn't understand"
+msgstr "AURGA wysłała odpowiedź, której ten program nie rozumie"
+
+#: manage.rs
+msgid "The AURGA needs a name."
+msgstr "AURGA musi mieć nazwę."
+
+#: manage.rs
+msgid "The name is too long. It can have 32 characters, or fewer with accents or symbols."
+msgstr "Nazwa jest za długa. Może mieć najwyżej 32 znaki, a z literami ze znakami diakrytycznymi lub symbolami mniej."
+
+#: manage.rs
+msgid "Use only plain English letters, digits and symbols in the passcode and the password."
+msgstr "W kodach dostępu i hasłach używaj tylko zwykłych angielskich liter, cyfr i znaków."
+
+#: manage.rs
+msgid "The passcode and the password can't begin or end with a space."
+msgstr "Kody dostępu i hasła nie mogą zaczynać się ani kończyć spacją."
+
+#: manage.rs
+msgid "The passcode needs 4 to 16 characters."
+msgstr "Kod dostępu musi mieć od 4 do 16 znaków."
+
+#: manage.rs
+msgid "The hotspot's password needs 8 to 32 characters."
+msgstr "Hasło hotspotu musi mieć od 8 do 32 znaków."
+
+#: manage.rs lib.rs
+msgid "A MAC address has twelve digits, 0 to 9 and A to F."
+msgstr "Adres MAC ma dwanaście cyfr, od 0 do 9 i od A do F."
+
+#: manage.rs
+msgid "The network's name needs 1 to 32 characters."
+msgstr "Nazwa sieci musi mieć od 1 do 32 znaków."
+
+#: manage.rs Ask.kt
+msgid "Wi-Fi passwords have at least 8 characters."
+msgstr "Hasło Wi-Fi ma co najmniej 8 znaków."
+
+#: manage.rs
+msgid "Type the address, mask and gateway as four numbers each, such as 192.168.1.20."
+msgstr "Wpisz adres, maskę i bramę jako cztery liczby, na przykład 192.168.1.20."
+
+#: manage.rs
+msgid "Type the DNS server as four numbers, or leave it empty."
+msgstr "Wpisz serwer DNS jako cztery liczby lub pozostaw pole puste."
+
+#: manage.rs
+msgid "That isn't a valid mask. Most home networks use 255.255.255.0."
+msgstr "Ta maska jest nieprawidłowa. Większość sieci domowych używa 255.255.255.0."
+
+#: manage.rs
+msgid "The address and the gateway aren't on the same network, so the AURGA couldn't be reached."
+msgstr "Adres i brama nie są w tej samej sieci, więc AURGA byłaby nieosiągalna."
+
+#: regions.rs
+msgid "American Samoa"
+msgstr "Samoa Amerykańskie"
+
+#: regions.rs
+msgid "Antigua and Barbuda"
+msgstr "Antigua i Barbuda"
+
+#: regions.rs
+msgid "Argentina"
+msgstr "Argentyna"
+
+#: regions.rs
+msgid "Aruba"
+msgstr "Aruba"
+
+#: regions.rs
+msgid "Australia"
+msgstr "Australia"
+
+#: regions.rs
+msgid "Austria"
+msgstr "Austria"
+
+#: regions.rs
+msgid "Azerbaijan"
+msgstr "Azerbejdżan"
+
+#: regions.rs
+msgid "Bahamas"
+msgstr "Bahamy"
+
+#: regions.rs
+msgid "Bahrain"
+msgstr "Bahrajn"
+
+#: regions.rs
+msgid "Bangladesh"
+msgstr "Bangladesz"
+
+#: regions.rs
+msgid "Barbados"
+msgstr "Barbados"
+
+#: regions.rs
+msgid "Belarus"
+msgstr "Białoruś"
+
+#: regions.rs
+msgid "Belgium"
+msgstr "Belgia"
+
+#: regions.rs
+msgid "Bermuda"
+msgstr "Bermudy"
+
+#: regions.rs
+msgid "Bosnia and Herzegovina"
+msgstr "Bośnia i Hercegowina"
+
+#: regions.rs
+msgid "Brazil"
+msgstr "Brazylia"
+
+#: regions.rs
+msgid "British Virgin Islands"
+msgstr "Brytyjskie Wyspy Dziewicze"
+
+#: regions.rs
+msgid "Bulgaria"
+msgstr "Bułgaria"
+
+#: regions.rs
+msgid "Canada"
+msgstr "Kanada"
+
+#: regions.rs
+msgid "Cayman Islands"
+msgstr "Kajmany"
+
+#: regions.rs
+msgid "Chile"
+msgstr "Chile"
+
+#: regions.rs
+msgid "China"
+msgstr "Chiny"
+
+#: regions.rs
+msgid "Colombia"
+msgstr "Kolumbia"
+
+#: regions.rs
+msgid "Costa Rica"
+msgstr "Kostaryka"
+
+#: regions.rs
+msgid "Croatia"
+msgstr "Chorwacja"
+
+#: regions.rs
+msgid "Cuba"
+msgstr "Kuba"
+
+#: regions.rs
+msgid "Cyprus"
+msgstr "Cypr"
+
+#: regions.rs
+msgid "Czech Republic"
+msgstr "Czechy"
+
+#: regions.rs
+msgid "Denmark"
+msgstr "Dania"
+
+#: regions.rs
+msgid "Dominica"
+msgstr "Dominika"
+
+#: regions.rs
+msgid "Dominican Republic"
+msgstr "Dominikana"
+
+#: regions.rs
+msgid "Ecuador"
+msgstr "Ekwador"
+
+#: regions.rs
+msgid "Egypt"
+msgstr "Egipt"
+
+#: regions.rs
+msgid "El Salvador"
+msgstr "Salwador"
+
+#: regions.rs
+msgid "Estonia"
+msgstr "Estonia"
+
+#: regions.rs
+msgid "Falkland Islands"
+msgstr "Falklandy"
+
+#: regions.rs
+msgid "Finland"
+msgstr "Finlandia"
+
+#: regions.rs
+msgid "France"
+msgstr "Francja"
+
+#: regions.rs
+msgid "French Guiana"
+msgstr "Gujana Francuska"
+
+#: regions.rs
+msgid "Germany"
+msgstr "Niemcy"
+
+#: regions.rs
+msgid "Gibraltar"
+msgstr "Gibraltar"
+
+#: regions.rs
+msgid "Greece"
+msgstr "Grecja"
+
+#: regions.rs
+msgid "Guadeloupe"
+msgstr "Gwadelupa"
+
+#: regions.rs
+msgid "Guam"
+msgstr "Guam"
+
+#: regions.rs
+msgid "Guatemala"
+msgstr "Gwatemala"
+
+#: regions.rs
+msgid "Guernsey"
+msgstr "Guernsey"
+
+#: regions.rs
+msgid "Haiti"
+msgstr "Haiti"
+
+#: regions.rs
+msgid "Honduras"
+msgstr "Honduras"
+
+#: regions.rs
+msgid "Hong Kong"
+msgstr "Hongkong"
+
+#: regions.rs
+msgid "Hungary"
+msgstr "Węgry"
+
+#: regions.rs
+msgid "Iceland"
+msgstr "Islandia"
+
+#: regions.rs
+msgid "India"
+msgstr "Indie"
+
+#: regions.rs
+msgid "Iran"
+msgstr "Iran"
+
+#: regions.rs
+msgid "Ireland"
+msgstr "Irlandia"
+
+#: regions.rs
+msgid "Isle of Man"
+msgstr "Wyspa Man"
+
+#: regions.rs
+msgid "Israel"
+msgstr "Izrael"
+
+#: regions.rs
+msgid "Italy"
+msgstr "Włochy"
+
+#: regions.rs
+msgid "Jamaica"
+msgstr "Jamajka"
+
+#: regions.rs
+msgid "Japan"
+msgstr "Japonia"
+
+#: regions.rs
+msgid "Jersey"
+msgstr "Jersey"
+
+#: regions.rs
+msgid "Jordan"
+msgstr "Jordania"
+
+#: regions.rs
+msgid "Kenya"
+msgstr "Kenia"
+
+#: regions.rs
+msgid "Kiribati"
+msgstr "Kiribati"
+
+#: regions.rs
+msgid "Laos"
+msgstr "Laos"
+
+#: regions.rs
+msgid "Latvia"
+msgstr "Łotwa"
+
+#: regions.rs
+msgid "Lebanon"
+msgstr "Liban"
+
+#: regions.rs
+msgid "Lesotho"
+msgstr "Lesotho"
+
+#: regions.rs
+msgid "Liechtenstein"
+msgstr "Liechtenstein"
+
+#: regions.rs
+msgid "Lithuania"
+msgstr "Litwa"
+
+#: regions.rs
+msgid "Luxembourg"
+msgstr "Luksemburg"
+
+#: regions.rs
+msgid "Macau"
+msgstr "Makau"
+
+#: regions.rs
+msgid "Malawi"
+msgstr "Malawi"
+
+#: regions.rs
+msgid "Malaysia"
+msgstr "Malezja"
+
+#: regions.rs
+msgid "Maldives"
+msgstr "Malediwy"
+
+#: regions.rs
+msgid "Malta"
+msgstr "Malta"
+
+#: regions.rs
+msgid "Martinique"
+msgstr "Martynika"
+
+#: regions.rs
+msgid "Mauritania"
+msgstr "Mauretania"
+
+#: regions.rs
+msgid "Mauritius"
+msgstr "Mauritius"
+
+#: regions.rs
+msgid "Mayotte"
+msgstr "Majotta"
+
+#: regions.rs
+msgid "Mexico"
+msgstr "Meksyk"
+
+#: regions.rs
+msgid "Micronesia"
+msgstr "Mikronezja"
+
+#: regions.rs
+msgid "Monaco"
+msgstr "Monako"
+
+#: regions.rs
+msgid "Morocco"
+msgstr "Maroko"
+
+#: regions.rs
+msgid "Netherlands"
+msgstr "Holandia"
+
+#: regions.rs
+msgid "Netherlands Antilles"
+msgstr "Antyle Holenderskie"
+
+#: regions.rs
+msgid "New Zealand"
+msgstr "Nowa Zelandia"
+
+#: regions.rs
+msgid "Nicaragua"
+msgstr "Nikaragua"
+
+#: regions.rs
+msgid "North Macedonia"
+msgstr "Macedonia Północna"
+
+#: regions.rs
+msgid "Northern Mariana Islands"
+msgstr "Mariany Północne"
+
+#: regions.rs
+msgid "Norway"
+msgstr "Norwegia"
+
+#: regions.rs
+msgid "Oman"
+msgstr "Oman"
+
+#: regions.rs
+msgid "Pakistan"
+msgstr "Pakistan"
+
+#: regions.rs
+msgid "Panama"
+msgstr "Panama"
+
+#: regions.rs
+msgid "Papua New Guinea"
+msgstr "Papua-Nowa Gwinea"
+
+#: regions.rs
+msgid "Peru"
+msgstr "Peru"
+
+#: regions.rs
+msgid "Philippines"
+msgstr "Filipiny"
+
+#: regions.rs
+msgid "Poland"
+msgstr "Polska"
+
+#: regions.rs
+msgid "Portugal"
+msgstr "Portugalia"
+
+#: regions.rs
+msgid "Puerto Rico"
+msgstr "Portoryko"
+
+#: regions.rs
+msgid "Réunion"
+msgstr "Reunion"
+
+#: regions.rs
+msgid "Romania"
+msgstr "Rumunia"
+
+#: regions.rs
+msgid "Saint Pierre and Miquelon"
+msgstr "Saint-Pierre i Miquelon"
+
+#: regions.rs
+msgid "Saudi Arabia"
+msgstr "Arabia Saudyjska"
+
+#: regions.rs
+msgid "Singapore"
+msgstr "Singapur"
+
+#: regions.rs
+msgid "Slovakia"
+msgstr "Słowacja"
+
+#: regions.rs
+msgid "Slovenia"
+msgstr "Słowenia"
+
+#: regions.rs
+msgid "South Africa"
+msgstr "Republika Południowej Afryki"
+
+#: regions.rs
+msgid "South Korea"
+msgstr "Korea Południowa"
+
+#: regions.rs
+msgid "Spain"
+msgstr "Hiszpania"
+
+#: regions.rs
+msgid "Sri Lanka"
+msgstr "Sri Lanka"
+
+#: regions.rs
+msgid "Sweden"
+msgstr "Szwecja"
+
+#: regions.rs
+msgid "Switzerland"
+msgstr "Szwajcaria"
+
+#: regions.rs
+msgid "Syria"
+msgstr "Syria"
+
+#: regions.rs
+msgid "Taiwan"
+msgstr "Tajwan"
+
+#: regions.rs
+msgid "Tanzania"
+msgstr "Tanzania"
+
+#: regions.rs
+msgid "Thailand"
+msgstr "Tajlandia"
+
+#: regions.rs
+msgid "Trinidad and Tobago"
+msgstr "Trynidad i Tobago"
+
+#: regions.rs
+msgid "Turkey"
+msgstr "Turcja"
+
+#: regions.rs
+msgid "US Minor Outlying Islands"
+msgstr "Dalekie Wyspy Mniejsze Stanów Zjednoczonych"
+
+#: regions.rs
+msgid "US Virgin Islands"
+msgstr "Wyspy Dziewicze Stanów Zjednoczonych"
+
+#: regions.rs
+msgid "United Kingdom"
+msgstr "Wielka Brytania"
+
+#: regions.rs
+msgid "United States"
+msgstr "Stany Zjednoczone"
+
+#: regions.rs
+msgid "Uruguay"
+msgstr "Urugwaj"
+
+#: regions.rs
+msgid "Venezuela"
+msgstr "Wenezuela"
+
+#: regions.rs
+msgid "Vietnam"
+msgstr "Wietnam"
+
+#: regions.rs
+msgid "Zambia"
+msgstr "Zambia"
+
+#: device.rs Management.kt
+msgid "The passcode is removed. Everyone on the same network can then see and control the connected computer."
+msgstr "Kod dostępu zostanie usunięty. Każdy w tej samej sieci będzie mógł widzieć podłączony komputer i nim sterować."
+
+#: device.rs Management.kt
+msgid "The new passcode counts from now on, for every app and device that connects. Make a note of it, because this app can't recover a forgotten one."
+msgstr "Nowy kod dostępu od razu obowiązuje dla każdej aplikacji i urządzenia, które się łączy. Zapisz go, bo ta aplikacja nie potrafi odzyskać zapomnianego kodu."
+
+#: device.rs Management.kt
+msgid "The hotspot is open, so anyone nearby can join it."
+msgstr "Hotspot jest otwarty, więc każdy w pobliżu może dołączyć."
+
+#: device.rs Management.kt
+msgid "Everything that uses the AURGA's hotspot needs its new password."
+msgstr "Każde urządzenie korzystające z hotspotu AURGI będzie potrzebować nowego hasła."
+
+#: device.rs Management.kt
+msgid "The AURGA's hotspot is then called \"{name}\"."
+msgstr "Hotspot AURGI będzie się nazywać „{name}”."
+
+#: device.rs Management.kt
+msgid "The hotspot turns off while the AURGA is on your Wi-Fi, so only Wi-Fi and Bluetooth are left to reach it."
+msgstr "Hotspot wyłącza się, gdy AURGA jest w Twojej sieci Wi-Fi, więc połączysz się z nią tylko przez Wi-Fi i Bluetooth."
+
+#: device.rs Management.kt Setup.kt
+msgid "The AURGA restarts, which takes about a minute."
+msgstr "AURGA uruchomi się ponownie, co trwa około minuty."
+
+#: device.rs Home.kt
+msgid "Back"
+msgstr "Wstecz"
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Set up by Bluetooth"
+msgstr "Skonfiguruj przez Bluetooth"
+
+#: device.rs Setup.kt
+msgid "Use this for a new AURGA, or for one that isn't on your Wi-Fi. It needs power and has to be in the same room."
+msgstr "Dla nowej AURGI lub takiej, której nie ma w Twojej sieci Wi-Fi. Musi mieć zasilanie i być w tym samym pokoju."
+
+#: device.rs Setup.kt
+msgid "Strong signal"
+msgstr "Silny sygnał"
+
+#: device.rs Setup.kt
+msgid "Good signal"
+msgstr "Dobry sygnał"
+
+#: device.rs Setup.kt
+msgid "Weak signal, move closer"
+msgstr "Słaby sygnał, podejdź bliżej"
+
+#: device.rs Setup.kt
+msgid "In your list as {name}"
+msgstr "{name} na Twojej liście"
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Settings"
+msgstr "Ustawienia"
+
+#: device.rs lib.rs Setup.kt Update.kt
+msgid "Try again"
+msgstr "Spróbuj ponownie"
+
+#: device.rs Setup.kt
+msgid "Looking for an AURGA nearby"
+msgstr "Szukanie AURGI w pobliżu"
+
+#: device.rs Setup.kt
+msgid "If none appears, unplug the AURGA, plug it in again and wait a minute. Close the official app, because only one app can be connected at a time."
+msgstr "Jeśli się nie pojawia, odłącz AURGĘ od zasilania, podłącz ponownie i odczekaj minutę. Zamknij oficjalną aplikację, bo naraz może się połączyć tylko jedna."
+
+#: device.rs Setup.kt
+msgid "Saved on your AURGA."
+msgstr "Zapisano w Twojej AURDZE."
+
+#: device.rs
+msgid "WireGuard is off."
+msgstr "WireGuard jest wyłączony."
+
+#: device.rs
+msgid "WireGuard is set up."
+msgstr "WireGuard jest skonfigurowany."
+
+#: device.rs Setup.kt
+msgid "{title} is on \"{name}\" now, with the address {ip}. If you are on the same network, you can connect."
+msgstr "{title} jest teraz w sieci „{name}” pod adresem {ip}. Możesz się połączyć, jeśli jesteś w tej samej sieci."
+
+#: device.rs Setup.kt
+msgid "Connected to your Wi-Fi"
+msgstr "Połączono z Twoją siecią Wi-Fi"
+
+#: device.rs Setup.kt
+msgid "the AURGA hasn't got onto \"{name}\". The password may be wrong, or the signal too weak"
+msgstr "AURGA nie dołączyła do „{name}”. Hasło może być błędne lub sygnał zbyt słaby"
+
+#: device.rs Setup.kt
+msgid "{title} is switching to \"{name}\" and gets a new address there. It appears in the list again if you are on the same network."
+msgstr "{title} przechodzi do „{name}” i otrzyma tam nowy adres. Pojawi się znów na liście, jeśli jesteś w tej samej sieci."
+
+#: device.rs Setup.kt
+msgid "If it doesn't come back in two minutes, the password may be wrong: use \"Set up by Bluetooth\" or join the AURGA's own hotspot to try again."
+msgstr "Jeśli nie wróci w ciągu dwóch minut, hasło mogło być błędne: użyj opcji „Skonfiguruj przez Bluetooth” lub dołącz do własnego hotspotu AURGI i spróbuj ponownie."
+
+#: device.rs Setup.kt
+msgid "Switching networks"
+msgstr "Zmiana sieci"
+
+#: device.rs
+msgid "Reading the settings"
+msgstr "Odczytywanie ustawień"
+
+#: device.rs Setup.kt
+msgid "{title} leaves \"{name}\". You can still reach it by Bluetooth, or through its own hotspot."
+msgstr "{title} opuszcza „{name}”. Nadal połączysz się przez Bluetooth lub własny hotspot urządzenia."
+
+#: device.rs Setup.kt
+msgid "Network forgotten"
+msgstr "Sieć zapomniana"
+
+#: device.rs Setup.kt
+msgid "{title} restarts with its factory settings. In about two minutes, use \"Set up by Bluetooth\" to connect it to your Wi-Fi again."
+msgstr "{title} uruchamia się ponownie z ustawieniami fabrycznymi. Za około dwie minuty użyj opcji „Skonfiguruj przez Bluetooth”, aby ponownie połączyć urządzenie z Wi-Fi."
+
+#: device.rs Setup.kt
+msgid "Resetting your AURGA"
+msgstr "Resetowanie Twojej AURGI"
+
+#: device.rs Setup.kt
+msgid "{title} is restarting. It appears in the list again in about a minute."
+msgstr "{title} uruchamia się ponownie. Pojawi się znów na liście za około minutę."
+
+#: device.rs Setup.kt
+msgid "Restarting your AURGA"
+msgstr "Ponowne uruchamianie Twojej AURGI"
+
+#: device.rs Setup.kt
+msgid "Connected over the network"
+msgstr "Połączono przez sieć"
+
+#: device.rs Setup.kt
+msgid "Connected by Bluetooth"
+msgstr "Połączono przez Bluetooth"
+
+#: device.rs Setup.kt
+msgid "Connecting"
+msgstr "Łączenie"
+
+#: device.rs Setup.kt
+msgid "Couldn't open the settings: {reason}."
+msgstr "Nie udało się otworzyć ustawień: {reason}."
+
+#: device.rs lib.rs Ask.kt
+msgid "That passcode wasn't accepted."
+msgstr "Ten kod dostępu nie został przyjęty."
+
+#: device.rs Setup.kt
+msgid "This AURGA asks for its passcode."
+msgstr "Ta AURGA prosi o kod dostępu."
+
+#: device.rs lib.rs Ask.kt
+msgid "Show the passcode"
+msgstr "Pokaż kod dostępu"
+
+#: device.rs lib.rs Ask.kt
+msgid "Remember it on this device"
+msgstr "Zapamiętaj na tym urządzeniu"
+
+#: device.rs Setup.kt
+msgid "Continue"
+msgstr "Dalej"
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Firmware {build}"
+msgstr "Oprogramowanie {build}"
+
+#: device.rs Setup.kt
+msgid "Unsaved changes"
+msgstr "Niezapisane zmiany"
+
+#: device.rs Setup.kt
+msgid "Nothing changes until you save."
+msgstr "Nic się nie zmieni, dopóki nie zapiszesz."
+
+#: device.rs Home.kt Setup.kt
+msgid "Save"
+msgstr "Zapisz"
+
+#: device.rs Setup.kt
+msgid "Undo"
+msgstr "Cofnij"
+
+#: device.rs Setup.kt
+msgid "Saving"
+msgstr "Zapisywanie"
+
+#: device.rs Setup.kt
+msgid "Save these changes?"
+msgstr "Zapisać te zmiany?"
+
+#: device.rs Setup.kt
+msgid "That didn't work: {reason}."
+msgstr "Nie udało się: {reason}."
+
+#: device.rs Setup.kt
+msgid "Wi-Fi network"
+msgstr "Sieć Wi-Fi"
+
+#: device.rs Setup.kt
+msgid "Connected, with the address {ip}"
+msgstr "Połączono, adres {ip}"
+
+#: device.rs Setup.kt
+msgid "Not connected at the moment"
+msgstr "Obecnie brak połączenia"
+
+#: device.rs Setup.kt
+msgid "Not on a Wi-Fi network"
+msgstr "Brak sieci Wi-Fi"
+
+#: device.rs Setup.kt
+msgid "Choose yours to use the AURGA from every room."
+msgstr "Wybierz swoją sieć, a będziesz używać AURGI w każdym pokoju."
+
+#: device.rs Setup.kt
+msgid "Forget"
+msgstr "Zapomnij"
+
+#: device.rs Setup.kt
+msgid "The AURGA leaves this network. After that, you can only reach it by Bluetooth or through its own hotspot."
+msgstr "AURGA opuści tę sieć. Potem połączysz się tylko przez Bluetooth lub jej własny hotspot."
+
+#: device.rs Setup.kt
+msgid "Forget this network?"
+msgstr "Zapomnieć tę sieć?"
+
+#: device.rs Setup.kt
+msgid "Forgetting the network"
+msgstr "Zapominanie sieci"
+
+#: device.rs Setup.kt
+msgid "Look again"
+msgstr "Szukaj ponownie"
+
+#: device.rs Setup.kt
+msgid "Choose a network"
+msgstr "Wybierz sieć"
+
+#: device.rs Setup.kt
+msgid "Looking for Wi-Fi networks, which takes a few seconds"
+msgstr "Szukanie sieci Wi-Fi, trwa to kilka sekund"
+
+#: device.rs Setup.kt
+msgid "Hidden network"
+msgstr "Ukryta sieć"
+
+#: device.rs Setup.kt
+msgid "The AURGA sees no networks. Try again, or move it closer to the router."
+msgstr "AURGA nie widzi żadnej sieci. Spróbuj ponownie lub przenieś ją bliżej routera."
+
+#: device.rs Setup.kt
+msgid "Signal {percent}%, {band}"
+msgstr "Sygnał {percent}%, {band}"
+
+#: device.rs Setup.kt
+msgid "Signal {percent}%, {band}, no password"
+msgstr "Sygnał {percent}%, {band}, bez hasła"
+
+#: device.rs Ask.kt Setup.kt
+msgid "Join"
+msgstr "Dołącz"
+
+#: device.rs Setup.kt
+msgid "Name and passcode"
+msgstr "Nazwa i kod dostępu"
+
+#: device.rs Setup.kt
+msgid "Name"
+msgstr "Nazwa"
+
+#: device.rs Setup.kt
+msgid "Also the name of its hotspot."
+msgstr "Także nazwa hotspotu urządzenia."
+
+#: device.rs Ask.kt Setup.kt
+msgid "Passcode"
+msgstr "Kod dostępu"
+
+#: device.rs Setup.kt
+msgid "4 to 16 characters. Leave it empty for no passcode."
+msgstr "Od 4 do 16 znaków. Pozostaw puste, aby nie używać kodu."
+
+#: device.rs
+msgid "Show"
+msgstr "Pokaż"
+
+#: device.rs Setup.kt
+msgid "The AURGA's own hotspot"
+msgstr "Własny hotspot AURGI"
+
+#: device.rs Ask.kt Setup.kt
+msgid "Password"
+msgstr "Hasło"
+
+#: device.rs Setup.kt
+msgid "8 to 32 characters. Leave it empty for an open hotspot."
+msgstr "Od 8 do 32 znaków. Pozostaw puste, aby hotspot był otwarty."
+
+#: device.rs Setup.kt
+msgid "Country"
+msgstr "Kraj lub region"
+
+#: device.rs
+msgid "Decides which channels it may use."
+msgstr "Decyduje o tym, których kanałów można używać."
+
+#: device.rs Setup.kt
+msgid "Channel"
+msgstr "Kanał"
+
+#: device.rs
+msgid "Another one can help if the picture stutters."
+msgstr "Inny może pomóc, jeśli obraz się zacina."
+
+#: device.rs Setup.kt
+msgid "Turn off while on Wi-Fi"
+msgstr "Wyłączony przy połączeniu z Wi-Fi"
+
+#: device.rs Setup.kt
+msgid "Turns the hotspot off while the AURGA is on your network."
+msgstr "Wyłącza hotspot, gdy AURGA jest w Twojej sieci."
+
+#: device.rs
+msgid "Wake on LAN"
+msgstr "Wake on LAN"
+
+#: device.rs Setup.kt
+msgid "MAC address"
+msgstr "Adres MAC"
+
+#: device.rs
+msgid "The computer that \"Wake a computer\" starts."
+msgstr "Komputer uruchamiany opcją „Wybudź komputer”."
+
+#: device.rs Setup.kt
+msgid "Port"
+msgstr "Port"
+
+#: device.rs Setup.kt
+msgid "Leave it empty for the usual one."
+msgstr "Puste oznacza zwykły port."
+
+#: device.rs Setup.kt
+msgid "Keyboard and mouse connection"
+msgstr "Połączenie klawiatury i myszy"
+
+#: device.rs Setup.kt
+msgid "USB 2.0 is smoother. USB 1.1 helps if the computer or its BIOS doesn't react to the keyboard."
+msgstr "USB 2.0 działa płynniej. USB 1.1 pomaga, gdy komputer lub jego BIOS nie reaguje na klawiaturę."
+
+#: device.rs Setup.kt
+msgid "USB mode"
+msgstr "Tryb USB"
+
+#: device.rs Setup.kt
+msgid "Change the USB mode?"
+msgstr "Zmienić tryb USB?"
+
+#: device.rs Home.kt Setup.kt
+msgid "Change"
+msgstr "Zmień"
+
+#: device.rs Setup.kt
+msgid "Changing the USB mode"
+msgstr "Zmienianie trybu USB"
+
+#: device.rs
+msgid "WireGuard"
+msgstr "WireGuard"
+
+#: device.rs
+msgid "It is on."
+msgstr "Włączony."
+
+#: device.rs
+msgid "It is off. Paste a configuration to have the AURGA join a WireGuard network of your own."
+msgstr "Wyłączony. Wklej konfigurację, aby AURGA dołączyła do Twojej sieci WireGuard."
+
+#: device.rs
+msgid "Turn on with this"
+msgstr "Włącz z tą konfiguracją"
+
+#: device.rs Setup.kt
+msgid "Setting up WireGuard"
+msgstr "Konfigurowanie WireGuard"
+
+#: device.rs Setup.kt
+msgid "Turn off"
+msgstr "Wyłącz"
+
+#: device.rs Setup.kt
+msgid "Turning WireGuard off"
+msgstr "Wyłączanie WireGuard"
+
+#: device.rs Setup.kt
+msgid "Maintenance"
+msgstr "Konserwacja"
+
+#: device.rs lib.rs Ask.kt Setup.kt
+msgid "Firmware"
+msgstr "Oprogramowanie urządzenia"
+
+#: device.rs Setup.kt
+msgid "Build {build}"
+msgstr "Kompilacja {build}"
+
+#: device.rs
+msgid "Check for updates"
+msgstr "Sprawdź aktualizacje"
+
+#: device.rs Setup.kt
+msgid "Restart the AURGA"
+msgstr "Uruchom AURGĘ ponownie"
+
+#: device.rs Setup.kt
+msgid "Takes about a minute."
+msgstr "Trwa to około minuty."
+
+#: device.rs Setup.kt
+msgid "Nobody can use it for about a minute. Its settings stay."
+msgstr "Przez około minutę nikt nie będzie mógł z niej korzystać. Ustawienia zostają."
+
+#: device.rs Setup.kt
+msgid "Restart your AURGA?"
+msgstr "Uruchomić AURGĘ ponownie?"
+
+#: device.rs Setup.kt
+msgid "Restarting"
+msgstr "Ponowne uruchamianie"
+
+#: device.rs Setup.kt
+msgid "Factory settings"
+msgstr "Ustawienia fabryczne"
+
+#: device.rs Setup.kt
+msgid "Erases the AURGA's name, passcode and Wi-Fi network."
+msgstr "Usuwa nazwę, kod dostępu i sieć Wi-Fi AURGI."
+
+#: device.rs lib.rs Home.kt Setup.kt
+msgid "Reset"
+msgstr "Resetuj"
+
+#: device.rs Setup.kt
+msgid "The AURGA forgets its name, its passcode, your Wi-Fi and everything else on this page. This can't be undone."
+msgstr "AURGA zapomni nazwę, kod dostępu, Twoją sieć Wi-Fi i wszystko inne z tej strony. Tego nie można cofnąć."
+
+#: device.rs Setup.kt
+msgid "You then have to set it up again, by Bluetooth or through its hotspot."
+msgstr "Potem trzeba ją ponownie skonfigurować przez Bluetooth lub jej hotspot."
+
+#: device.rs Setup.kt
+msgid "Erase all of the AURGA's settings?"
+msgstr "Usunąć wszystkie ustawienia AURGI?"
+
+#: device.rs Setup.kt
+msgid "Erase"
+msgstr "Usuń"
+
+#: device.rs Setup.kt
+msgid "Resetting"
+msgstr "Resetowanie"
+
+#: device.rs Ask.kt
+msgid "Join a hidden network"
+msgstr "Dołącz do ukrytej sieci"
+
+#: device.rs Ask.kt
+msgid "Join {name}"
+msgstr "Dołącz do {name}"
+
+#: device.rs Ask.kt
+msgid "Name of the network"
+msgstr "Nazwa sieci"
+
+#: device.rs Ask.kt
+msgid "Password, empty if it has none"
+msgstr "Hasło, puste jeśli brak"
+
+#: device.rs Ask.kt
+msgid "Show the password"
+msgstr "Pokaż hasło"
+
+#: device.rs Ask.kt
+msgid "Give it a fixed address"
+msgstr "Nadaj stały adres"
+
+#: device.rs Ask.kt
+msgid "Only for networks that need it. With wrong numbers, the AURGA can't be reached over this network."
+msgstr "Tylko dla sieci, które tego wymagają. Przy błędnych liczbach AURGA jest nieosiągalna przez tę sieć."
+
+#: device.rs Ask.kt
+msgid "Address, such as 192.168.1.20"
+msgstr "Adres, na przykład 192.168.1.20"
+
+#: device.rs Ask.kt
+msgid "Mask, usually 255.255.255.0"
+msgstr "Maska, zwykle 255.255.255.0"
+
+#: device.rs Ask.kt
+msgid "Gateway, such as 192.168.1.1"
+msgstr "Brama, na przykład 192.168.1.1"
+
+#: device.rs Ask.kt
+msgid "DNS server, may be empty"
+msgstr "Serwer DNS, może być pusty"
+
+#: device.rs Ask.kt
+msgid "The AURGA leaves the network it is on now, and gets a new address. If the password is wrong, you can only reach it by Bluetooth or through its own hotspot."
+msgstr "AURGA opuści obecną sieć i otrzyma nowy adres. Jeśli hasło jest błędne, połączysz się tylko przez Bluetooth lub jej własny hotspot."
+
+#: device.rs Ask.kt
+msgid "This can take half a minute."
+msgstr "Może to potrwać pół minuty."
+
+#: lib.rs Store.kt
+msgid "As sent"
+msgstr "Tak jak wysłano"
+
+#: lib.rs Store.kt
+msgid "Internet (lowest)"
+msgstr "Internet (najniższa)"
+
+#: lib.rs Store.kt
+msgid "Streaming"
+msgstr "Streaming"
+
+#: lib.rs Store.kt
+msgid "Game (highest)"
+msgstr "Gry (najwyższa)"
+
+#: lib.rs Home.kt
+msgid "Same as the system"
+msgstr "Jak w systemie"
+
+#: lib.rs Ask.kt
+msgid "If the power, the network or this app fails while it installs, the AURGA may never start again, and this app can't repair it. Installing firmware is experimental here: it copies what the official app does, and AURGA doesn't support it."
+msgstr "Jeśli podczas instalacji zawiedzie zasilanie, sieć lub ta aplikacja, AURGA może już nigdy się nie uruchomić, a ta aplikacja jej nie naprawi. Instalowanie oprogramowania tutaj jest eksperymentalne: naśladuje oficjalną aplikację i nie jest wspierane przez AURGA."
+
+#: lib.rs Ask.kt
+msgid "The official app is the safer way. If you go on, plug the AURGA into a steady power supply, not into a computer that may turn off or sleep."
+msgstr "Oficjalna aplikacja jest bezpieczniejszą drogą. Jeśli chcesz kontynuować, podłącz AURGĘ do stałego zasilania, a nie do komputera, który może się wyłączyć lub uśpić."
+
+#: lib.rs
+msgid "Couldn't connect"
+msgstr "Nie udało się połączyć"
+
+#: lib.rs
+msgid "Unofficial"
+msgstr "Nieoficjalna"
+
+#: lib.rs Home.kt
+msgid "Devices"
+msgstr "Urządzenia"
+
+#: lib.rs Home.kt
+msgid "Help"
+msgstr "Pomoc"
+
+#: lib.rs
+msgid "Version {version}"
+msgstr "Wersja {version}"
+
+#: lib.rs Home.kt
+msgid "Searching"
+msgstr "Wyszukiwanie"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Add by address"
+msgstr "Dodaj według adresu"
+
+#: lib.rs
+msgid "Search again"
+msgstr "Szukaj ponownie"
+
+#: lib.rs Home.kt
+msgid "Looking for your AURGA"
+msgstr "Szukanie Twojej AURGI"
+
+#: lib.rs Home.kt
+msgid "No AURGA found"
+msgstr "Nie znaleziono AURGI"
+
+#: lib.rs Home.kt
+msgid "Check that it has power and is on your network. If it's new, or not on your Wi-Fi yet, set it up by Bluetooth."
+msgstr "Sprawdź, czy ma zasilanie i jest w Twojej sieci. Jeśli jest nowa lub nie ma jej jeszcze w Twojej sieci Wi-Fi, skonfiguruj ją przez Bluetooth."
+
+#: lib.rs Home.kt
+msgid "Online"
+msgstr "Online"
+
+#: lib.rs Home.kt
+msgid "Looking for it"
+msgstr "Szukanie"
+
+#: lib.rs Home.kt
+msgid "Not answering"
+msgstr "Brak odpowiedzi"
+
+#: lib.rs
+msgid "More"
+msgstr "Więcej"
+
+#: lib.rs Home.kt MainActivity.kt
+msgid "Connect"
+msgstr "Połącz"
+
+#: lib.rs Home.kt
+msgid "AURGA settings"
+msgstr "Ustawienia AURGI"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Rename"
+msgstr "Zmień nazwę"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Wake a computer"
+msgstr "Wybudź komputer"
+
+#: lib.rs Home.kt
+msgid "Check for new firmware"
+msgstr "Sprawdź nowe oprogramowanie"
+
+#: lib.rs Home.kt
+msgid "Forget passcode"
+msgstr "Usuń zapisany kod dostępu"
+
+#: lib.rs Home.kt
+msgid "Passcode forgotten."
+msgstr "Kod dostępu usunięto."
+
+#: lib.rs Home.kt
+msgid "Remove from the list"
+msgstr "Usuń z listy"
+
+#: lib.rs
+msgid "Appearance"
+msgstr "Wygląd"
+
+#: lib.rs Home.kt
+msgid "Theme"
+msgstr "Motyw"
+
+#: lib.rs Home.kt
+msgid "Dark"
+msgstr "Ciemny"
+
+#: lib.rs Home.kt
+msgid "Light"
+msgstr "Jasny"
+
+#: lib.rs Home.kt
+msgid "Language"
+msgstr "Język"
+
+#: lib.rs Home.kt
+msgid "When connecting"
+msgstr "Podczas łączenia"
+
+#: lib.rs Home.kt
+msgid "Play sound"
+msgstr "Odtwarzaj dźwięk"
+
+#: lib.rs Home.kt
+msgid "Turning it off also saves bandwidth."
+msgstr "Wyłączenie oszczędza też przepustowość."
+
+#: lib.rs
+msgid "Send keyboard and mouse"
+msgstr "Wysyłaj klawiaturę i mysz"
+
+#: lib.rs Home.kt
+msgid "Turn it off to only watch."
+msgstr "Wyłącz, aby tylko oglądać."
+
+#: lib.rs
+msgid "Start in full screen"
+msgstr "Uruchamiaj na pełnym ekranie"
+
+#: lib.rs
+msgid "Mouse"
+msgstr "Mysz"
+
+#: lib.rs
+msgid "Mode"
+msgstr "Tryb"
+
+#: lib.rs
+msgid "Games that turn the view with the mouse need relative."
+msgstr "Gry, które obracają widok myszą, wymagają trybu względnego."
+
+#: lib.rs
+msgid "Relative"
+msgstr "Względny"
+
+#: lib.rs
+msgid "Absolute"
+msgstr "Bezwzględny"
+
+#: lib.rs menu.rs
+msgid "Show this PC's pointer"
+msgstr "Pokaż wskaźnik tego komputera"
+
+#: lib.rs
+msgid "Next to the connected computer's own pointer."
+msgstr "Oprócz wskaźnika podłączonego komputera."
+
+#: lib.rs menu.rs Home.kt MenuPanel.kt
+msgid "Picture"
+msgstr "Obraz"
+
+#: lib.rs MenuPanel.kt
+msgid "Shape"
+msgstr "Proporcje"
+
+#: lib.rs menu.rs Home.kt MenuPanel.kt
+msgid "Cut off black bars"
+msgstr "Przytnij czarne pasy"
+
+#: lib.rs Home.kt
+msgid "Keeps the pointer in line when the computer adds bars around its desktop. Turn it off while watching a full-screen film."
+msgstr "Utrzymuje wskaźnik na miejscu, gdy komputer dodaje pasy wokół pulpitu. Wyłącz przy filmach na pełnym ekranie."
+
+#: lib.rs menu.rs
+msgid "Lowest delay in full screen"
+msgstr "Najmniejsze opóźnienie na pełnym ekranie"
+
+#: lib.rs
+msgid "Shows each picture at once. Fast movement may show a tear."
+msgstr "Od razu pokazuje każdy obraz. Szybki ruch może być poszarpany."
+
+#: lib.rs
+msgid "Decode video on"
+msgstr "Dekoduj wideo za pomocą"
+
+#: lib.rs
+msgid "Use the processor if the picture is broken."
+msgstr "Użyj procesora, jeśli obraz jest uszkodzony."
+
+#: lib.rs
+msgid "Processor"
+msgstr "Procesor"
+
+#: lib.rs
+msgid "Graphics card"
+msgstr "Karta graficzna"
+
+#: lib.rs Home.kt
+msgid "Where to search"
+msgstr "Gdzie szukać"
+
+#: lib.rs Home.kt
+msgid "Your own networks are always searched. Add others here, such as 192.168.2.* or 10.0.0.7."
+msgstr "Twoja własna sieć jest zawsze przeszukiwana. Dodaj tu inne miejsca, na przykład 192.168.2.* lub 10.0.0.7."
+
+#: lib.rs Home.kt
+msgid "Remove"
+msgstr "Usuń"
+
+#: lib.rs
+msgid "Address or network"
+msgstr "Adres lub sieć"
+
+#: lib.rs Ask.kt Home.kt
+msgid "Add"
+msgstr "Dodaj"
+
+#: lib.rs Ask.kt
+msgid "Type four numbers, or three and a star."
+msgstr "Wpisz cztery liczby albo trzy liczby i gwiazdkę."
+
+#: lib.rs Home.kt
+msgid "Updates"
+msgstr "Aktualizacje"
+
+#: lib.rs Home.kt
+msgid "Check when starting"
+msgstr "Sprawdzaj przy uruchomieniu"
+
+#: lib.rs Home.kt
+msgid "Asks GitHub for the newest version of OpenAurga."
+msgstr "Pyta GitHub o najnowszą wersję OpenAurga."
+
+#: lib.rs Home.kt
+msgid "Checking"
+msgstr "Sprawdzanie"
+
+#: lib.rs Home.kt
+msgid "Version {version} is available."
+msgstr "Dostępna jest wersja {version}."
+
+#: lib.rs Home.kt
+msgid "This is the newest version."
+msgstr "To najnowsza wersja."
+
+#: lib.rs
+msgid "No version has been published yet."
+msgstr "Nie opublikowano jeszcze żadnej wersji."
+
+#: lib.rs Ask.kt Home.kt
+msgid "Couldn't check: {reason}"
+msgstr "Nie udało się sprawdzić: {reason}"
+
+#: lib.rs Home.kt
+msgid "Check now"
+msgstr "Sprawdź teraz"
+
+#: lib.rs Home.kt Update.kt
+msgid "Update"
+msgstr "Aktualizuj"
+
+#: lib.rs Home.kt
+msgid "Troubleshooting"
+msgstr "Rozwiązywanie problemów"
+
+#: lib.rs Home.kt
+msgid "Keep a log"
+msgstr "Prowadź dziennik"
+
+#: lib.rs Home.kt
+msgid "Never holds passcodes, typed text or pictures."
+msgstr "Nigdy nie zawiera kodów dostępu, wpisanego tekstu ani obrazów."
+
+#: lib.rs Home.kt
+msgid "Log file"
+msgstr "Plik dziennika"
+
+#: lib.rs
+msgid "Show in folder"
+msgstr "Pokaż w folderze"
+
+#: lib.rs Home.kt
+msgid "Reset all settings"
+msgstr "Zresetuj wszystkie ustawienia"
+
+#: lib.rs Home.kt
+msgid "Your devices and their passcodes stay."
+msgstr "Twoje urządzenia i ich kody dostępu zostają."
+
+#: lib.rs
+msgid "While connected"
+msgstr "Podczas połączenia"
+
+#: lib.rs
+msgid "Ctrl + right-click"
+msgstr "Ctrl + prawy przycisk myszy"
+
+#: lib.rs
+msgid "Open the menu. In relative mouse mode this also frees your pointer."
+msgstr "Otwiera menu. W trybie myszy względnej uwalnia też wskaźnik."
+
+#: lib.rs
+msgid "Ctrl + Alt + Enter"
+msgstr "Ctrl + Alt + Enter"
+
+#: lib.rs
+msgid "Full screen on or off"
+msgstr "Włącza lub wyłącza pełny ekran"
+
+#: lib.rs
+msgid "Ctrl + Alt + End"
+msgstr "Ctrl + Alt + End"
+
+#: lib.rs
+msgid "Send Ctrl+Alt+Del"
+msgstr "Wysyła Ctrl+Alt+Del"
+
+#: lib.rs
+msgid "In full screen, the Windows key and Alt+Tab go to the connected computer."
+msgstr "Na pełnym ekranie klawisze Windows i Alt+Tab trafiają do podłączonego komputera."
+
+#: lib.rs Home.kt
+msgid "If something isn't right"
+msgstr "Gdy coś nie działa"
+
+#: lib.rs Home.kt
+msgid "The AURGA isn't found"
+msgstr "Nie znaleziono AURGI"
+
+#: lib.rs Home.kt
+msgid "Check that it has power and is on your network, then add it by its address. If it's new, or not on your Wi-Fi yet, choose \"Set up by Bluetooth\"."
+msgstr "Sprawdź, czy ma zasilanie i jest w Twojej sieci, a potem dodaj ją według adresu. Jeśli jest nowa lub nie ma jej jeszcze w Twojej sieci Wi-Fi, wybierz „Skonfiguruj przez Bluetooth”."
+
+#: lib.rs Home.kt
+msgid "Getting into the BIOS"
+msgstr "Aby wejść do BIOS"
+
+#: lib.rs Home.kt
+msgid "Restart the computer, then choose its key under \"Keep pressing\" in the menu."
+msgstr "Uruchom komputer ponownie, a potem wybierz jego klawisz w menu, w pozycji „Naciskaj ciągle”."
+
+#: lib.rs Home.kt
+msgid "The pointer stops short of the edges"
+msgstr "Wskaźnik nie dochodzi do krawędzi"
+
+#: lib.rs Home.kt
+msgid "Turn on \"Cut off black bars\". If a film is playing, turn it off instead."
+msgstr "Włącz „Przytnij czarne pasy”. Jeśli trwa film, wyłącz tę opcję."
+
+#: lib.rs Home.kt
+msgid "The picture is slow or breaks up"
+msgstr "Obraz jest wolny lub uszkodzony"
+
+#: lib.rs Home.kt
+msgid "Choose a lower network bandwidth in the menu, or move the AURGA closer to the router."
+msgstr "Wybierz w menu mniejszą przepustowość sieci albo przenieś AURGĘ bliżej routera."
+
+#: lib.rs Home.kt
+msgid "Typed text is missing letters"
+msgstr "We wpisanym tekście brakuje liter"
+
+#: lib.rs Home.kt
+msgid "The AURGA types text on the connected computer and only knows plain English characters."
+msgstr "AURGA wpisuje tekst na podłączonym komputerze i zna tylko zwykłe angielskie znaki."
+
+#: lib.rs Home.kt
+msgid "About"
+msgstr "Informacje"
+
+#: lib.rs Home.kt
+msgid "OpenAurga {version}. An independent client for AURGA Viewer, not made or supported by AURGA. It works on your local network and doesn't use an AURGA account."
+msgstr "OpenAurga {version}. Niezależny klient dla AURGA Viewer, który nie jest tworzony ani wspierany przez AURGA. Działa w Twojej sieci lokalnej, bez konta AURGA."
+
+#: lib.rs Home.kt
+msgid "Copyright © 2026 the OpenAurga contributors. This is free software under the GNU General Public License version 3, and comes with no warranty. You may share and change it under that licence if you credit OpenAurga."
+msgstr "Copyright © 2026 współtwórcy OpenAurga. To wolne oprogramowanie na licencji GNU General Public License w wersji 3, bez żadnej gwarancji. Możesz je udostępniać i zmieniać na jej warunkach, pod warunkiem podania OpenAurga jako źródła."
+
+#: lib.rs
+msgid "The files that come with the program have the details."
+msgstr "Szczegóły znajdują się w plikach dołączonych do programu."
+
+#: lib.rs
+msgid "Source code: {address}"
+msgstr "Kod źródłowy: {address}"
+
+#: lib.rs Ask.kt
+msgid "Passcode for {name}"
+msgstr "Kod dostępu do {name}"
+
+#: lib.rs MainActivity.kt
+msgid "Connecting to {name}"
+msgstr "Łączenie z {name}"
+
+#: lib.rs MainActivity.kt
+msgid "This usually takes a second."
+msgstr "Zwykle trwa to sekundę."
+
+#: lib.rs Ask.kt MainActivity.kt SessionScreen.kt Update.kt
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: lib.rs Ask.kt
+msgid "Your router's list of devices shows the AURGA's address."
+msgstr "Adres AURGI znajdziesz na liście urządzeń w routerze."
+
+#: lib.rs Ask.kt
+msgid "Type the address as four numbers, such as 192.168.1.20."
+msgstr "Wpisz adres jako cztery liczby, na przykład 192.168.1.20."
+
+#: lib.rs Ask.kt
+msgid "That address is already in the list."
+msgstr "Ten adres jest już na liście."
+
+#: lib.rs Ask.kt
+msgid "The name is only used in this app."
+msgstr "Nazwa jest używana tylko w tej aplikacji."
+
+#: lib.rs Ask.kt
+msgid "The AURGA sends a Wake on LAN signal to a computer on its network. That computer must have Wake on LAN turned on."
+msgstr "AURGA wysyła sygnał Wake on LAN do komputera w swojej sieci. Komputer musi mieć włączoną funkcję Wake on LAN."
+
+#: lib.rs Ask.kt
+msgid "The computer set up in the AURGA's settings"
+msgstr "Komputer ustawiony w AURDZE"
+
+#: lib.rs Ask.kt
+msgid "Another computer, by its MAC address"
+msgstr "Inny komputer, według adresu MAC"
+
+#: lib.rs Ask.kt
+msgid "Wake"
+msgstr "Wybudź"
+
+#: lib.rs Ask.kt
+msgid "Installing firmware"
+msgstr "Instalowanie oprogramowania"
+
+#: lib.rs Ask.kt
+msgid "Downloading it from aurga.com"
+msgstr "Pobieranie z aurga.com"
+
+#: lib.rs Ask.kt
+msgid "Sending it to your AURGA"
+msgstr "Wysyłanie do Twojej AURGI"
+
+#: lib.rs Ask.kt
+msgid "Waiting for your AURGA to come back"
+msgstr "Oczekiwanie na powrót AURGI"
+
+#: lib.rs Ask.kt
+msgid "Your AURGA is installing it"
+msgstr "Twoja AURGA przeprowadza instalację"
+
+#: lib.rs Ask.kt
+msgid "Keep the AURGA plugged in, and keep this app open."
+msgstr "Pozostaw AURGĘ podłączoną do zasilania, a tę aplikację otwartą."
+
+#: lib.rs MainActivity.kt
+msgid "Firmware installed"
+msgstr "Oprogramowanie zainstalowane"
+
+#: lib.rs MainActivity.kt
+msgid "The firmware wasn't installed"
+msgstr "Oprogramowania nie zainstalowano"
+
+#: lib.rs MainActivity.kt
+msgid "Your AURGA is back and runs build {n}."
+msgstr "Twoja AURGA znów działa, z kompilacją {n}."
+
+#: lib.rs MainActivity.kt
+msgid "It stopped before anything was sent: {reason}. Nothing was changed on your AURGA."
+msgstr "Zatrzymano, zanim cokolwiek wysłano: {reason}. W Twojej AURDZE nic się nie zmieniło."
+
+#: lib.rs MainActivity.kt
+msgid "It isn't certain what happened"
+msgstr "Nie wiadomo, co się stało"
+
+#: lib.rs Ask.kt
+msgid "Installed: build {build}"
+msgstr "Zainstalowano: kompilacja {build}"
+
+#: lib.rs Ask.kt
+msgid "The installed build isn't known."
+msgstr "Zainstalowana kompilacja jest nieznana."
+
+#: lib.rs Ask.kt
+msgid "Asking aurga.com for the newest version"
+msgstr "Sprawdzanie najnowszej wersji na aurga.com"
+
+#: lib.rs
+msgid "Newer firmware is available: build {n}"
+msgstr "Jest nowsze oprogramowanie: kompilacja {n}"
+
+#: lib.rs Ask.kt
+msgid "The newest is build {n}."
+msgstr "Najnowsza to kompilacja {n}."
+
+#: lib.rs Ask.kt
+msgid "Your AURGA is up to date."
+msgstr "Twoja AURGA jest aktualna."
+
+#: lib.rs Ask.kt
+msgid "This can break your AURGA"
+msgstr "To może uszkodzić Twoją AURGĘ"
+
+#: lib.rs Ask.kt
+msgid "Passcode, if it has one"
+msgstr "Kod dostępu, jeśli jest"
+
+#: lib.rs Ask.kt
+msgid "I understand that my AURGA could stop working for good"
+msgstr "Rozumiem, że moja AURGA może przestać działać na zawsze"
+
+#: lib.rs Ask.kt
+msgid "Install"
+msgstr "Zainstaluj"
+
+#: lib.rs Setup.kt
+msgid "Joining {name}, which can take half a minute"
+msgstr "Dołączanie do {name}, może to potrwać pół minuty"
+
+#: lib.rs Home.kt
+msgid "Remove {name}?"
+msgstr "Usunąć {name}?"
+
+#: lib.rs Home.kt
+msgid "Its name and passcode are forgotten. It appears again when a search finds it."
+msgstr "Nazwa i kod dostępu zostaną usunięte. Urządzenie pojawi się znów, gdy wyszukiwanie je znajdzie."
+
+#: lib.rs Home.kt
+msgid "Reset all settings?"
+msgstr "Zresetować wszystkie ustawienia?"
+
+#: lib.rs Home.kt
+msgid "All settings of this app go back to how they started, including the places to search."
+msgstr "Wszystkie ustawienia tej aplikacji wrócą do stanu początkowego, także miejsca wyszukiwania."
+
+#: lib.rs Home.kt
+msgid "Settings reset."
+msgstr "Ustawienia zresetowano."
+
+#: lib.rs Update.kt
+msgid "OpenAurga {version} is available"
+msgstr "Dostępna jest wersja OpenAurga {version}"
+
+#: lib.rs
+msgid "It is downloaded from GitHub and installed, and then OpenAurga starts again. Your devices and settings stay."
+msgstr "Zostanie pobrana z GitHub i zainstalowana, a potem OpenAurga uruchomi się ponownie. Twoje urządzenia i ustawienia zostają."
+
+#: lib.rs
+msgid "This copy can't update itself, so the page with the downloads opens in your browser."
+msgstr "Ta kopia nie może zaktualizować się sama, więc strona pobierania otworzy się w przeglądarce."
+
+#: lib.rs Update.kt
+msgid "You have {version}."
+msgstr "Masz wersję {version}."
+
+#: lib.rs Update.kt
+msgid "What's new"
+msgstr "Co nowego"
+
+#: lib.rs Update.kt
+msgid "Skip this version"
+msgstr "Pomiń tę wersję"
+
+#: lib.rs
+msgid "Download"
+msgstr "Pobierz"
+
+#: lib.rs Update.kt
+msgid "Later"
+msgstr "Później"
+
+#: lib.rs Update.kt
+msgid "Updating to {version}"
+msgstr "Aktualizowanie do {version}"
+
+#: lib.rs Update.kt
+msgid "Downloading it from GitHub"
+msgstr "Pobieranie z GitHub"
+
+#: lib.rs
+msgid "Installing it. OpenAurga then starts again."
+msgstr "Instalowanie. Potem OpenAurga uruchomi się ponownie."
+
+#: lib.rs Update.kt
+msgid "The update wasn't installed"
+msgstr "Aktualizacji nie zainstalowano"
+
+#: lib.rs Update.kt
+msgid "It stopped: {reason}"
+msgstr "Zatrzymano: {reason}"
+
+#: lib.rs Update.kt
+msgid "You still have version {version}. You can also download the new one yourself."
+msgstr "Nadal masz wersję {version}. Nową możesz też pobrać samodzielnie."
+
+#: lib.rs Update.kt
+msgid "Open the download page"
+msgstr "Otwórz stronę pobierania"
+
+#: lib.rs Ask.kt Home.kt MenuPanel.kt Update.kt
+msgid "Close"
+msgstr "Zamknij"
+
+#: menu.rs KeyBar.kt MenuPanel.kt
+msgid "Del"
+msgstr "Del"
+
+#: menu.rs KeyBar.kt MenuPanel.kt
+msgid "Esc"
+msgstr "Esc"
+
+#: menu.rs MenuPanel.kt
+msgid "Enter"
+msgstr "Enter"
+
+#: menu.rs MenuPanel.kt
+msgid "Ctrl+Alt+Esc"
+msgstr "Ctrl+Alt+Esc"
+
+#: menu.rs MenuPanel.kt
+msgid "Option (Mac)"
+msgstr "Option (Mac)"
+
+#: menu.rs MenuPanel.kt
+msgid "Cmd+R (Mac)"
+msgstr "Cmd+R (Mac)"
+
+#: menu.rs
+msgid "Absolute mouse (recommended)"
+msgstr "Mysz bezwzględna (zalecane)"
+
+#: menu.rs
+msgid "Relative mouse (for games)"
+msgstr "Mysz względna (do gier)"
+
+#: menu.rs
+msgid "Off, only watch"
+msgstr "Wyłączone, tylko oglądanie"
+
+#: menu.rs
+msgid "Ctrl+Alt+Del\tCtrl+Alt+End"
+msgstr "Ctrl+Alt+Del\tCtrl+Alt+End"
+
+#: menu.rs MenuPanel.kt
+msgid "Windows key"
+msgstr "Klawisz Windows"
+
+#: menu.rs
+msgid "Full screen\tCtrl+Alt+Enter"
+msgstr "Pełny ekran\tCtrl+Alt+Enter"
+
+#: menu.rs
+msgid "Sound"
+msgstr "Dźwięk"
+
+#: menu.rs
+msgid "Input"
+msgstr "Sterowanie"
+
+#: menu.rs MenuPanel.kt
+msgid "Send keys"
+msgstr "Wyślij klawisze"
+
+#: menu.rs
+msgid "Stop pressing"
+msgstr "Przestań naciskać"
+
+#: menu.rs
+msgid "Keep pressing (for the BIOS)"
+msgstr "Naciskaj ciągle (dla BIOS)"
+
+#: menu.rs KeyBar.kt
+msgid "Paste text"
+msgstr "Wklej tekst"
+
+#: menu.rs
+msgid "Shape: {name}"
+msgstr "Proporcje: {name}"
+
+#: menu.rs MenuPanel.kt
+msgid "Wake its computer"
+msgstr "Wybudź jego komputer"
+
+#: menu.rs
+msgid "Restart AURGA..."
+msgstr "Uruchom AURGĘ ponownie..."
+
+#: menu.rs MenuPanel.kt
+msgid "Network bandwidth"
+msgstr "Przepustowość sieci"
+
+#: menu.rs
+msgid "Advanced"
+msgstr "Zaawansowane"
+
+#: menu.rs MenuPanel.kt
+msgid "Disconnect"
+msgstr "Rozłącz"
+
+#: update.rs Net.kt
+msgid "version {version} has no checksum for {file}."
+msgstr "wersja {version} nie ma sumy kontrolnej dla {file}."
+
+#: update.rs
+msgid "this program's file wasn't found ({reason})."
+msgstr "nie znaleziono pliku tego programu ({reason})."
+
+#: update.rs
+msgid "this program's folder wasn't found."
+msgstr "nie znaleziono folderu tego programu."
+
+#: update.rs
+msgid "the downloaded zip file couldn't be read."
+msgstr "nie udało się odczytać pobranego pliku zip."
+
+#: update.rs
+msgid "the running program couldn't be replaced ({reason}). Close other windows of OpenAurga and try again."
+msgstr "nie udało się zastąpić działającego programu ({reason}). Zamknij inne okna OpenAurga i spróbuj ponownie."
+
+#: update.rs
+msgid "the new version couldn't be started ({reason})."
+msgstr "nie udało się uruchomić nowej wersji ({reason})."
+
+#: update.rs
+msgid "the installer couldn't be saved ({reason})."
+msgstr "nie udało się zapisać instalatora ({reason})."
+
+#: update.rs
+msgid "the installer couldn't be started ({reason})."
+msgstr "nie udało się uruchomić instalatora ({reason})."
+
+#: update.rs
+msgid "the installer failed ({reason})."
+msgstr "instalator nie zadziałał ({reason})."
+
+#: update.rs
+msgid "the download holds no program."
+msgstr "pobrany plik nie zawiera programu."
+
+#: update.rs
+msgid "the new program couldn't be saved ({reason})."
+msgstr "nie udało się zapisać nowego programu ({reason})."
+
+#: Ask.kt
+msgid "OK"
+msgstr "OK"
+
+#: Ask.kt
+msgid "Name, such as AURGA-1A2B3C"
+msgstr "Nazwa, na przykład AURGA-1A2B3C"
+
+#: Ask.kt
+msgid "The hotspot has the same name as the AURGA. Android then asks whether this app may join it."
+msgstr "Hotspot nazywa się tak jak AURGA. Android zapyta potem, czy ta aplikacja może dołączyć."
+
+#: Ask.kt
+msgid "Join the AURGA's hotspot"
+msgstr "Dołącz do hotspotu AURGI"
+
+#: Ask.kt
+msgid "Search another network"
+msgstr "Przeszukaj inną sieć"
+
+#: Ask.kt
+msgid "Newer: build {n}"
+msgstr "Nowsza: kompilacja {n}"
+
+#: Ask.kt
+msgid "New firmware"
+msgstr "Nowe oprogramowanie"
+
+#: Ask.kt
+msgid "Stay close to the router, and don't leave this app until it is done."
+msgstr "Pozostań blisko routera i nie opuszczaj tej aplikacji do zakończenia."
+
+#: Bluetooth.kt
+msgid "This device has no Bluetooth that fits the AURGA."
+msgstr "To urządzenie nie ma Bluetooth odpowiedniego dla AURGI."
+
+#: Bluetooth.kt
+msgid "Allow OpenAurga to find nearby devices. If Android no longer asks, do it in the app's permissions."
+msgstr "Zezwól OpenAurga na znajdowanie urządzeń w pobliżu. Jeśli Android już nie pyta, zrób to w uprawnieniach aplikacji."
+
+#: Bluetooth.kt
+msgid "Allow OpenAurga to use the location. This version of Android demands it for any Bluetooth search. OpenAurga doesn't look at where you are."
+msgstr "Zezwól OpenAurga na używanie lokalizacji. Ta wersja Androida wymaga tego przy każdym wyszukiwaniu Bluetooth. OpenAurga nie sprawdza, gdzie jesteś."
+
+#: Bluetooth.kt
+msgid "Turn on the location in Android's settings. This version of Android demands it for any Bluetooth search."
+msgstr "Włącz lokalizację w ustawieniach Androida. Ta wersja wymaga tego przy każdym wyszukiwaniu Bluetooth."
+
+#: Bluetooth.kt
+msgid "The Bluetooth search didn't start (error {code}). Turn Bluetooth off and on again."
+msgstr "Nie udało się rozpocząć wyszukiwania Bluetooth (błąd {code}). Wyłącz Bluetooth i włącz go ponownie."
+
+#: Bluetooth.kt
+msgid "The Bluetooth search didn't start."
+msgstr "Nie udało się rozpocząć wyszukiwania Bluetooth."
+
+#: Bluetooth.kt
+msgid "Bluetooth is turned off"
+msgstr "Bluetooth jest wyłączony"
+
+#: Bluetooth.kt
+msgid "the AURGA refused it"
+msgstr "AURGA odmówiła"
+
+#: Home.kt
+msgid "On the AURGA's hotspot"
+msgstr "Połączono z hotspotem AURGI"
+
+#: Home.kt
+msgid "This app uses it while the rest of the device stays as it was."
+msgstr "Używa go tylko ta aplikacja. Reszta urządzenia działa jak dotąd."
+
+#: Home.kt
+msgid "Leave"
+msgstr "Opuść"
+
+#: Home.kt
+msgid "This device isn't on Wi-Fi"
+msgstr "To urządzenie nie jest w sieci Wi-Fi"
+
+#: Home.kt
+msgid "OpenAurga works on your local network. Join the Wi-Fi that your AURGA is on."
+msgstr "OpenAurga działa w Twojej sieci lokalnej. Dołącz do sieci Wi-Fi, w której jest AURGA."
+
+#: Home.kt
+msgid "New AURGA, or not on this Wi-Fi"
+msgstr "Nowa AURGA lub spoza tej sieci Wi-Fi"
+
+#: Home.kt
+msgid "Join its hotspot"
+msgstr "Dołącz do jej hotspotu"
+
+#: Home.kt
+msgid "More for {name}"
+msgstr "Więcej dla {name}"
+
+#: Home.kt
+msgid "Send touch and keyboard"
+msgstr "Wysyłaj dotyk i klawiaturę"
+
+#: Home.kt MenuPanel.kt
+msgid "Touch"
+msgstr "Dotyk"
+
+#: Home.kt MenuPanel.kt
+msgid "Relative mouse"
+msgstr "Mysz względna"
+
+#: Home.kt MenuPanel.kt
+msgid "For games that turn the view with the mouse."
+msgstr "Do gier, które obracają widok myszą."
+
+#: Home.kt MenuPanel.kt
+msgid "Floating buttons"
+msgstr "Pływające przyciski"
+
+#: Home.kt
+msgid "In full screen, for the menu and the keyboard."
+msgstr "Do otwierania menu i klawiatury na pełnym ekranie."
+
+#: Home.kt
+msgid "Decode video on the processor"
+msgstr "Dekoduj wideo procesorem"
+
+#: Home.kt
+msgid "Use it if the picture is broken. It is slower."
+msgstr "Gdy obraz jest uszkodzony. Działa wolniej."
+
+#: Home.kt
+msgid "Remove {name}"
+msgstr "Usuń {name}"
+
+#: Home.kt
+msgid "Save it to send it with a problem report."
+msgstr "Zapisz go, aby wysłać wraz ze zgłoszeniem problemu."
+
+#: Home.kt
+msgid "no answer"
+msgstr "brak odpowiedzi"
+
+#: Home.kt
+msgid "Tap"
+msgstr "Dotknij"
+
+#: Home.kt
+msgid "Click. Tap twice to double-click."
+msgstr "Klika. Dwa dotknięcia to podwójne kliknięcie."
+
+#: Home.kt
+msgid "Tap with two fingers"
+msgstr "Dotknij dwoma palcami"
+
+#: Home.kt
+msgid "Right-click"
+msgstr "Klika prawym przyciskiem"
+
+#: Home.kt
+msgid "Move one finger"
+msgstr "Przesuń palcem"
+
+#: Home.kt
+msgid "Move the pointer"
+msgstr "Porusza wskaźnikiem"
+
+#: Home.kt
+msgid "Move two fingers"
+msgstr "Przesuń dwoma palcami"
+
+#: Home.kt
+msgid "Scroll"
+msgstr "Przewija"
+
+#: Home.kt
+msgid "Hold, then move"
+msgstr "Przytrzymaj, potem przesuń"
+
+#: Home.kt
+msgid "Drag"
+msgstr "Przeciąga"
+
+#: Home.kt
+msgid "Pinch"
+msgstr "Zsuń lub rozsuń palce"
+
+#: Home.kt
+msgid "Zoom the picture"
+msgstr "Powiększa obraz"
+
+#: Home.kt
+msgid "Tap twice with two fingers"
+msgstr "Dotknij dwa razy dwoma palcami"
+
+#: Home.kt
+msgid "Show or hide the keyboard"
+msgstr "Pokazuje lub ukrywa klawiaturę"
+
+#: Home.kt
+msgid "Tap with three fingers"
+msgstr "Dotknij trzema palcami"
+
+#: Home.kt
+msgid "Open the menu"
+msgstr "Otwiera menu"
+
+#: Home.kt
+msgid "Typing"
+msgstr "Pisanie"
+
+#: Home.kt
+msgid "The keyboard covers something"
+msgstr "Klawiatura coś zasłania"
+
+#: Home.kt
+msgid "In direct and touchscreen mode, one finger moves the picture while the keyboard is open, and two fingers zoom it. A tap still goes to the computer."
+msgstr "W trybie bezpośrednim i trybach ekranu dotykowego jeden palec przesuwa obraz, a dwa go powiększają, gdy klawiatura jest otwarta. Dotknięcie nadal trafia do komputera."
+
+#: Home.kt MenuPanel.kt SessionScreen.kt
+msgid "Full screen"
+msgstr "Pełny ekran"
+
+#: Home.kt
+msgid "Turn the device on its side"
+msgstr "Obróć urządzenie na bok"
+
+#: Home.kt
+msgid "The picture fills the screen. Turn it back to leave full screen."
+msgstr "Obraz wypełni ekran. Obrócenie z powrotem zamyka pełny ekran."
+
+#: Home.kt
+msgid "Automatic rotation is off"
+msgstr "Automatyczne obracanie jest wyłączone"
+
+#: Home.kt
+msgid "Use the full screen button above the picture, or the one in the menu."
+msgstr "Użyj przycisku pełnego ekranu nad obrazem lub tego w menu."
+
+#: Home.kt
+msgid "Mouse, pen and keyboard"
+msgstr "Mysz, rysik i klawiatura"
+
+#: Home.kt
+msgid "Connected to this device"
+msgstr "Podłączone do tego urządzenia"
+
+#: Home.kt
+msgid "They work as on a computer. Ctrl + right-click opens the menu."
+msgstr "Działają jak na komputerze. Ctrl + prawy przycisk myszy otwiera menu."
+
+#: Home.kt
+msgid "Three fingers take a screenshot"
+msgstr "Trzy palce robią zrzut ekranu"
+
+#: Home.kt
+msgid "Some phones use three fingers for that. Turn it off in the phone's settings, or use the menu button."
+msgstr "Niektóre telefony robią zrzut ekranu trzema palcami. Wyłącz to w ustawieniach telefonu lub użyj przycisku menu."
+
+#: Home.kt
+msgid "Touchscreen mode does nothing"
+msgstr "Tryb ekranu dotykowego nic nie robi"
+
+#: Home.kt
+msgid "Some computers need the AURGA set to USB 2.0, which you change in \"AURGA settings\"."
+msgstr "Niektóre komputery wymagają AURGI ustawionej na USB 2.0. Zmienisz to w „Ustawienia AURGI”."
+
+#: Home.kt
+msgid "Licences"
+msgstr "Licencja"
+
+#: Home.kt
+msgid "Source code"
+msgstr "Kod źródłowy"
+
+#: Home.kt
+msgid "Credit"
+msgstr "Podziękowania"
+
+#: Home.kt
+msgid "Libraries in this app"
+msgstr "Biblioteki w tej aplikacji"
+
+#: Home.kt
+msgid "The text is missing from this app."
+msgstr "W tej aplikacji brakuje tego tekstu."
+
+#: KeyBar.kt
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: KeyBar.kt
+msgid "Shift"
+msgstr "Shift"
+
+#: KeyBar.kt
+msgid "Alt"
+msgstr "Alt"
+
+#: KeyBar.kt
+msgid "{name} for the next key"
+msgstr "{name}, dla następnego klawisza"
+
+#: KeyBar.kt
+msgid "Win"
+msgstr "Win"
+
+#: KeyBar.kt
+msgid "Tab"
+msgstr "Tab"
+
+#: KeyBar.kt
+msgid "Home"
+msgstr "Home"
+
+#: KeyBar.kt
+msgid "End"
+msgstr "End"
+
+#: KeyBar.kt
+msgid "PgUp"
+msgstr "PgUp"
+
+#: KeyBar.kt
+msgid "PgDn"
+msgstr "PgDn"
+
+#: KeyBar.kt
+msgid "Ins"
+msgstr "Ins"
+
+#: KeyBar.kt
+msgid "PrtSc"
+msgstr "PrtSc"
+
+#: KeyBar.kt
+msgid "Pause"
+msgstr "Pause"
+
+#: KeyBar.kt
+msgid "ScrLk"
+msgstr "ScrLk"
+
+#: KeyBar.kt
+msgid "Caps"
+msgstr "Caps"
+
+#: KeyBar.kt
+msgid "NumLk"
+msgstr "NumLk"
+
+#: KeyBar.kt SessionScreen.kt
+msgid "Menu"
+msgstr "Menu"
+
+#: KeyBar.kt
+msgid "Hide the keyboard"
+msgstr "Ukryj klawiaturę"
+
+#: KeyBar.kt MenuPanel.kt SessionScreen.kt
+msgid "Keyboard"
+msgstr "Klawiatura"
+
+#: MainActivity.kt
+msgid "This device isn't on Wi-Fi. The AURGA has to be on the same network."
+msgstr "To urządzenie nie jest w sieci Wi-Fi. AURGA musi być w tej samej sieci."
+
+#: MainActivity.kt
+msgid "Couldn't connect to {name}"
+msgstr "Nie udało się połączyć z {name}"
+
+#: MainActivity.kt
+msgid "The connection ended."
+msgstr "Połączenie zostało zakończone."
+
+#: MainActivity.kt
+msgid "No browser found"
+msgstr "Nie znaleziono przeglądarki"
+
+#: MainActivity.kt
+msgid "Couldn't open the settings"
+msgstr "Nie udało się otworzyć ustawień"
+
+#: MainActivity.kt
+msgid "Open them from Android's own settings."
+msgstr "Otwórz je w ustawieniach samego Androida."
+
+#: MainActivity.kt
+msgid "Couldn't save the log"
+msgstr "Nie udało się zapisać dziennika"
+
+#: MainActivity.kt
+msgid "This device has no app that saves files."
+msgstr "Na tym urządzeniu nie ma aplikacji do zapisywania plików."
+
+#: MainActivity.kt
+msgid "Log saved"
+msgstr "Dziennik zapisany"
+
+#: MainActivity.kt
+msgid "It holds no passcodes, typed text or pictures."
+msgstr "Nie zawiera kodów dostępu, wpisanego tekstu ani obrazów."
+
+#: MenuPanel.kt
+msgid "Close the menu"
+msgstr "Zamknij menu"
+
+#: MenuPanel.kt
+msgid "Leave full screen"
+msgstr "Zamknij pełny ekran"
+
+#: MenuPanel.kt
+msgid "Sound on"
+msgstr "Dźwięk włączony"
+
+#: MenuPanel.kt
+msgid "Sound off"
+msgstr "Dźwięk wyłączony"
+
+#: MenuPanel.kt
+msgid "Only watch"
+msgstr "Tylko oglądanie"
+
+#: MenuPanel.kt
+msgid "Sends no input. One finger moves the zoomed picture."
+msgstr "Nic nie jest wysyłane. Palec przesuwa powiększony obraz."
+
+#: MenuPanel.kt
+msgid "Paste text from this device"
+msgstr "Wklej tekst z tego urządzenia"
+
+#: MenuPanel.kt
+msgid "Presses the key over and over until you touch the picture. Restart the computer first, to get into its BIOS or boot menu."
+msgstr "Naciska klawisz raz za razem, aż dotkniesz obrazu. Najpierw uruchom komputer ponownie, aby wejść do BIOS lub menu startowego."
+
+#: MenuPanel.kt
+msgid "Keep pressing"
+msgstr "Naciskaj ciągle"
+
+#: MenuPanel.kt
+msgid "Turn it off while watching a full-screen film."
+msgstr "Wyłącz przy filmach na pełnym ekranie."
+
+#: MenuPanel.kt
+msgid "In full screen. A tap with three fingers always opens this menu."
+msgstr "Widoczne na pełnym ekranie. Dotknięcie trzema palcami zawsze otwiera to menu."
+
+#: MenuPanel.kt
+msgid "Back to normal size"
+msgstr "Wróć do zwykłego rozmiaru"
+
+#: MenuPanel.kt SessionScreen.kt
+msgid "Trackpad"
+msgstr "Trackpad"
+
+#: MenuPanel.kt
+msgid "Move the pointer from anywhere. Tap to click."
+msgstr "Przesuwaj wskaźnik z dowolnego miejsca. Dotknij, aby kliknąć."
+
+#: MenuPanel.kt
+msgid "Direct"
+msgstr "Bezpośrednio"
+
+#: MenuPanel.kt
+msgid "The pointer goes where you touch."
+msgstr "Wskaźnik trafia tam, gdzie dotkniesz."
+
+#: MenuPanel.kt
+msgid "Touchscreen for Windows"
+msgstr "Ekran dotykowy dla Windows"
+
+#: MenuPanel.kt
+msgid "For touch gestures. The AURGA may need to be set to USB 2.0."
+msgstr "Do gestów dotykowych. Może wymagać AURGI ustawionej na USB 2.0."
+
+#: MenuPanel.kt
+msgid "Touchscreen for Linux and Android"
+msgstr "Ekran dotykowy dla Linux i Android"
+
+#: MenuPanel.kt
+msgid "One finger at a time."
+msgstr "Jeden palec naraz."
+
+#: MenuPanel.kt
+msgid "Ctrl+Alt+Del"
+msgstr "Ctrl+Alt+Del"
+
+#: MenuPanel.kt
+msgid "Ctrl+Shift+Esc"
+msgstr "Ctrl+Shift+Esc"
+
+#: MenuPanel.kt
+msgid "Pointer speed"
+msgstr "Szybkość wskaźnika"
+
+#: Net.kt
+msgid "no internet connection"
+msgstr "brak połączenia z internetem"
+
+#: Net.kt
+msgid "the file is too large"
+msgstr "plik jest za duży"
+
+#: SessionScreen.kt
+msgid "Picture of the connected computer"
+msgstr "Obraz podłączonego komputera"
+
+#: SessionScreen.kt
+msgid "Left button"
+msgstr "Lewy przycisk"
+
+#: SessionScreen.kt
+msgid "Right button"
+msgstr "Prawy przycisk"
+
+#: SessionScreen.kt
+msgid "Move the picture with one finger. A tap still goes to the computer."
+msgstr "Przesuwaj obraz jednym palcem. Dotknięcie nadal trafia do komputera."
+
+#: SessionScreen.kt
+msgid "Pressing {key} over and over. Touch the picture to stop."
+msgstr "Wielokrotne naciskanie klawisza {key}. Dotknij obrazu, aby zatrzymać."
+
+#: SessionScreen.kt
+msgid "{width} x {height}   {fps} fps   network {delay} ms"
+msgstr "{width} x {height}   {fps} fps   sieć {delay} ms"
+
+#: SessionScreen.kt
+msgid "Input is off. Choose a kind of touch in the menu first."
+msgstr "Sterowanie jest wyłączone. Wybierz najpierw w menu rodzaj dotyku."
+
+#: SessionScreen.kt
+msgid "The AURGA can only type plain English characters."
+msgstr "AURGA może wpisywać tylko zwykłe angielskie znaki."
+
+#: SessionScreen.kt
+msgid "Pasted."
+msgstr "Wklejono."
+
+#: SessionScreen.kt
+msgid "Sound is on"
+msgstr "Dźwięk jest włączony"
+
+#: SessionScreen.kt
+msgid "Sound is off"
+msgstr "Dźwięk jest wyłączony"
+
+#: SessionScreen.kt
+msgid "Touches on the picture go to the computer as they are.\nWhile the keyboard is open, they move the picture.\nTap with 3 fingers for the menu."
+msgstr "Dotknięcia obrazu trafiają bez zmian do komputera.\nGdy klawiatura jest otwarta, przesuwają obraz.\nDotknij trzema palcami, aby otworzyć menu."
+
+#: SessionScreen.kt
+msgid "Tap to click, with 2 fingers to right-click\nMove 2 fingers to scroll, pinch to zoom\nHold, then move to drag\nTap twice with 2 fingers for the keyboard\nTap with 3 fingers for the menu"
+msgstr "Dotknij, aby kliknąć, a dwoma palcami, aby kliknąć prawym przyciskiem\nDwa palce przewijają, a zsuwane lub rozsuwane powiększają obraz\nPrzytrzymaj i przesuń, aby przeciągnąć\nDotknij dwa razy dwoma palcami, aby otworzyć klawiaturę\nDotknij trzema palcami, aby otworzyć menu"
+
+#: Setup.kt
+msgid "App permissions"
+msgstr "Uprawnienia aplikacji"
+
+#: Setup.kt
+msgid "Bluetooth settings"
+msgstr "Ustawienia Bluetooth"
+
+#: Setup.kt
+msgid "Location settings"
+msgstr "Ustawienia lokalizacji"
+
+#: Setup.kt
+msgid "Nothing was changed."
+msgstr "Nic nie zostało zmienione."
+
+#: Setup.kt
+msgid "None"
+msgstr "Brak"
+
+#: Setup.kt
+msgid "Set"
+msgstr "Ustawiono"
+
+#: Setup.kt
+msgid "None, so anyone can join"
+msgstr "Brak, każdy może dołączyć"
+
+#: Setup.kt
+msgid "Hotspot password"
+msgstr "Hasło hotspotu"
+
+#: Setup.kt
+msgid "Join it with this device"
+msgstr "Dołącz tym urządzeniem"
+
+#: Setup.kt
+msgid "Of the computer that \"Wake a computer\" starts, such as 00:11:22:33:44:55. Leave it empty for none."
+msgstr "Adres komputera uruchamianego opcją „Wybudź komputer”, na przykład 00:11:22:33:44:55. Puste oznacza brak."
+
+#: Setup.kt
+msgid "The usual one"
+msgstr "Zwykły"
+
+#: Setup.kt
+msgid "\"Touchscreen for Windows\" needs USB 2.0."
+msgstr "„Ekran dotykowy dla Windows” wymaga USB 2.0."
+
+#: Setup.kt
+msgid "Use 1.1"
+msgstr "Użyj 1.1"
+
+#: Setup.kt
+msgid "Use 2.0"
+msgstr "Użyj 2.0"
+
+#: Setup.kt
+msgid "Replace"
+msgstr "Zastąp"
+
+#: Setup.kt
+msgid "Set up"
+msgstr "Skonfiguruj"
+
+#: Setup.kt
+msgid "Paste the configuration, which begins with [Interface]."
+msgstr "Wklej konfigurację, która zaczyna się od [Interface]."
+
+#: Setup.kt
+msgid "That isn't a configuration"
+msgstr "To nie jest konfiguracja"
+
+#: Setup.kt
+msgid "It needs a part that begins with [Interface] and one that begins with [Peer]."
+msgstr "Potrzebna jest część zaczynająca się od [Interface] i część zaczynająca się od [Peer]."
+
+#: Setup.kt
+msgid "On"
+msgstr "Włączone"
+
+#: Setup.kt
+msgid "Off"
+msgstr "Wyłączone"
+
+#: Setup.kt
+msgid "Has the AURGA join a WireGuard network of your own."
+msgstr "Sprawia, że AURGA dołącza do Twojej własnej sieci WireGuard."
+
+#: Setup.kt
+msgid "Check"
+msgstr "Sprawdź"
+
+#: Setup.kt
+msgid "Saved"
+msgstr "Zapisano"
+
+#: Setup.kt
+msgid "{title} appears in the list again in about a minute."
+msgstr "{title} pojawi się znów na liście za około minutę."
+
+#: Setup.kt
+msgid "Joined the AURGA's hotspot."
+msgstr "Połączono z hotspotem AURGI."
+
+#: Setup.kt
+msgid "Couldn't join the hotspot"
+msgstr "Nie udało się dołączyć do hotspotu"
+
+#: Setup.kt
+msgid "Check that the AURGA has power and is near. The hotspot is off if \"Turn off while on Wi-Fi\" is on in its settings."
+msgstr "Sprawdź, czy AURGA ma zasilanie i jest blisko. Hotspot jest wyłączony, jeśli w jej ustawieniach włączono „Wyłączony przy połączeniu z Wi-Fi”."
+
+#: Update.kt
+msgid "It is downloaded from GitHub, and then Android asks whether to install it. The app closes for that, so open it again afterwards. Your devices and settings stay."
+msgstr "Zostanie pobrana z GitHub, a potem Android zapyta, czy ją zainstalować. Aplikacja się wtedy zamknie, więc otwórz ją potem ponownie. Twoje urządzenia i ustawienia zostają."
+
+#: Update.kt
+msgid "Allow OpenAurga to install updates"
+msgstr "Zezwól OpenAurga na instalowanie aktualizacji"
+
+#: Update.kt
+msgid "Android only lets an app install updates if you allow it. Turn on the switch on the next page, then come back."
+msgstr "Android pozwala aplikacji instalować aktualizacje tylko za Twoją zgodą. Włącz przełącznik na następnej stronie i wróć."
+
+#: Update.kt
+msgid "Open settings"
+msgstr "Otwórz ustawienia"
+
+#: Update.kt
+msgid "Android's page for that couldn't be opened"
+msgstr "Nie udało się otworzyć tej strony Androida"
+
+#: Update.kt
+msgid "Waiting for Android to install it"
+msgstr "Oczekiwanie, aż Android zainstaluje"
+
+#: Update.kt
+msgid "the download didn't work"
+msgstr "pobieranie nie powiodło się"
+
+#: Update.kt
+msgid "Android didn't ask"
+msgstr "Android nie zapytał"
+
+#: Update.kt
+msgid "there isn't enough free space"
+msgstr "za mało wolnego miejsca"
+
+#: Update.kt
+msgid "Android says that it doesn't fit the installed app"
+msgstr "Android twierdzi, że nie pasuje do zainstalowanej aplikacji"
+
+#: Update.kt
+msgid "this device doesn't allow it"
+msgstr "to urządzenie na to nie pozwala"
+
+#: Update.kt
+msgid "Android couldn't install it"
+msgstr "Android nie mógł zainstalować"

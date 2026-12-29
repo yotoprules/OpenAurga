@@ -33,7 +33,8 @@ pub fn show(window: HWND, now: &Now) -> Option<Choice> {
     unsafe {
         let _ = GetCursorPos(&mut at);
         SetCursor(LoadCursorW(None, IDC_ARROW).ok());
-        let picked = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, at.x, at.y, None, window, None);
+        let side = if openaurga_text::right_to_left() { TPM_LAYOUTRTL } else { TPM_LEFTALIGN };
+        let picked = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON | side, at.x, at.y, None, window, None);
         let _ = DestroyMenu(menu);
         choices.get((picked.0 as usize).checked_sub(1)?).copied()
     }

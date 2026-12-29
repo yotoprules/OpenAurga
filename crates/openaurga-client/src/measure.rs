@@ -1,5 +1,6 @@
 //! Times how long a mouse movement takes to show up in the picture.
 
+use openaurga_text::{t, tf};
 use crate::bars::{Area, Luma};
 use crate::input::InputEvent;
 use std::time::{Duration, Instant};
@@ -75,7 +76,7 @@ impl Measure {
                     self.point(self.round);
                     self.step = Step::Wait { before: patch, sent: Instant::now() };
                 } else if now - *since > GIVE_UP {
-                    return self.finish(Some("The middle of the screen is moving."));
+                    return self.finish(Some(t("The middle of the screen is moving.")));
                 } else {
                     let since = *since;
                     self.step = Step::Check { before: patch, since };
@@ -87,7 +88,7 @@ impl Measure {
                 } else if now - *sent > GIVE_UP {
                     self.missed += 1;
                     if self.missed > 4 {
-                        return self.finish(Some("I couldn't see the pointer move."));
+                        return self.finish(Some(t("I couldn't see the pointer move.")));
                     }
                 } else {
                     return false;
@@ -105,12 +106,13 @@ impl Measure {
     fn finish(&mut self, problem: Option<&str>) -> bool {
         self.times.sort_by(f64::total_cmp);
         let text = match (problem, self.times.len()) {
-            (Some(p), _) => format!("{p}\nShow something still, such as an empty desktop, and try again."),
-            (None, n) => format!(
-                "A mouse movement took {:.0} ms to show up ({:.0} to {:.0} ms, {n} tries).\nThis is the whole round trip, apart from the time your own screen needs.",
-                self.times[n / 2],
-                self.times[0],
-                self.times[n - 1]
+            (Some(p), _) => tf!("{p}\nShow something still, such as an empty desktop, and try again.", p),
+            (None, n) => tf!(
+                "A mouse movement took {ms} ms to show up ({least} to {most} ms, {n} tries).\nThis is the whole round trip, apart from the time your own screen needs.",
+                ms = self.times[n / 2].round(),
+                least = self.times[0].round(),
+                most = self.times[n - 1].round(),
+                n,
             ),
         };
         if let Some(done) = self.done.take() {
@@ -123,7 +125,7 @@ impl Measure {
 impl Drop for Measure {
     fn drop(&mut self) {
         if let Some(done) = self.done.take() {
-            done("The measurement was interrupted.".into());
+            done(t("The measurement was interrupted.").into());
         }
     }
 }

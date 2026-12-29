@@ -3,6 +3,7 @@ package io.github.yotoprules.openaurga
 import android.annotation.SuppressLint
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
@@ -22,7 +23,7 @@ import kotlin.concurrent.thread
 @SuppressLint("ViewConstructor")
 class Home(private val activity: MainActivity, val look: Look, page: Page, scroll: Int, setup: Setup? = null) : FrameLayout(activity) {
     enum class Page(val title: String, val image: Int) {
-        DEVICES("Devices", R.drawable.ic_screen), SETTINGS("Settings", R.drawable.ic_settings), HELP("Help", R.drawable.ic_help),
+        DEVICES(mark("Devices"), R.drawable.ic_screen), SETTINGS(mark("Settings"), R.drawable.ic_settings), HELP(mark("Help"), R.drawable.ic_help),
     }
 
     var page = page
@@ -63,9 +64,9 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
         addView(body, LayoutParams(MATCH_PARENT, MATCH_PARENT))
         setOnApplyWindowInsetsListener { _, insets ->
             val e = Edges(insets).bars
-            if (wide) pane.setPadding(0, 0, e.right, e.bottom)
+            if (wide) pane.setPaddingRelative(0, 0, if (look.mirrored) e.left else e.right, e.bottom)
             if (wide) {
-                tabs.setPadding(e.left, e.top + look.dp(12), 0, e.bottom)
+                tabs.setPaddingRelative(if (look.mirrored) e.right else e.left, e.top + look.dp(12), 0, e.bottom)
                 scroller.setPadding(0, e.top, 0, 0)
             } else {
                 tabs.setPadding(e.left, 0, e.right, e.bottom)
@@ -93,13 +94,13 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
             scaleType = ImageView.ScaleType.CENTER
         }
         addView(image, LinearLayout.LayoutParams(look.dp(56), look.dp(30)))
-        val name = look.text(p.title, 12f, bold = true).apply {
+        val name = look.text(t(p.title), 12f, bold = true).apply {
             gravity = Gravity.CENTER
             setPadding(0, look.dp(3), 0, 0)
         }
         addView(name)
         background = look.press(null, 12)
-        contentDescription = p.title
+        contentDescription = t(p.title)
         setOnClickListener { show(p) }
         tag = p
     }
@@ -134,7 +135,7 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
 
     private fun setupPage(s: Setup) {
         val top = look.row()
-        top.addView(look.button("Back") { back() }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { marginEnd = look.dp(12) })
+        top.addView(look.button(t("Back")) { back() }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { marginEnd = look.dp(12) })
         top.addView(look.heading(s.title), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         add(top)
         s.show(::add)
@@ -185,7 +186,9 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
         running = true
         setup?.seen(true)
         search()
-        if (store.checkUpdates && !checked) checkUpdate()
+        // Android may keep the app going for weeks.
+        if (store.checkUpdates && (!checked || SystemClock.elapsedRealtime() - checkedAt > DAY)) checkUpdate(false)
+        offerUpdate()
     }
 
     fun stop() {
@@ -239,11 +242,11 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
     private fun devices() {
         drawn = searched
         val top = look.row()
-        top.addView(look.heading("Devices"), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        top.addView(look.heading(t("Devices")), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         if (!searched) {
-            top.addView(ProgressBar(activity).apply { contentDescription = "Searching" }, LinearLayout.LayoutParams(look.dp(24), look.dp(24)).apply { marginEnd = look.dp(12) })
+            top.addView(ProgressBar(activity).apply { contentDescription = t("Searching") }, LinearLayout.LayoutParams(look.dp(24), look.dp(24)).apply { marginEnd = look.dp(12) })
         }
-        top.addView(look.button("Add by address") {
+        top.addView(look.button(t("Add by address")) {
             Ask(activity, look).address(store) {
                 fill()
                 search()
@@ -251,38 +254,25 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
         })
         add(top)
         if (activity.net.onHotspot) {
-            add(look.card(look.setting("On the AURGA's hotspot", "This app uses it while the rest of the device stays as it was.", look.button("Leave") {
+            add(look.card(look.setting(t("On the AURGA's hotspot"), t("This app uses it while the rest of the device stays as it was."), look.button(t("Leave")) {
                 activity.net.leaveHotspot()
                 fill()
                 search()
             })), 14)
         }
-        newer?.let { if (it != later) add(updateCard(it), 14) }
         if (searched && !onNetwork && store.devices.none { it.online }) {
-            add(look.card(look.text("This device isn't on Wi-Fi", 16f, bold = true), look.text("OpenAurga works on your local network. Join the Wi-Fi that your AURGA is on.", 14f, look.p.quiet)), 14)
+            add(look.card(look.text(t("This device isn't on Wi-Fi"), 16f, bold = true), look.text(t("OpenAurga works on your local network. Join the Wi-Fi that your AURGA is on."), 14f, look.p.quiet)), 14)
         }
         if (store.devices.isEmpty()) add(noDevices(), 14)
         store.devices.forEach { add(deviceCard(it), 14) }
-        add(look.titled("New AURGA, or not on this Wi-Fi", look.card(Flow(activity, look.dp(8)).apply {
-            addView(look.button("Set up by Bluetooth", main = store.devices.isEmpty()) { open { nearby() } })
-            addView(look.button("Join its hotspot") {
+        add(look.titled(t("New AURGA, or not on this Wi-Fi"), look.card(Flow(activity, look.dp(8)).apply {
+            addView(look.button(t("Set up by Bluetooth"), main = store.devices.isEmpty()) { open { nearby() } })
+            addView(look.button(t("Join its hotspot")) {
                 if (!Setup.canJoinHotspot) activity.systemSettings(android.provider.Settings.ACTION_WIFI_SETTINGS)
                 else Setup(activity).apply { home = this@Home }.askHotspot()
             })
         })), 0)
     }
-
-    private fun updateCard(version: String) = look.card(
-        look.text("OpenAurga $version is available", 16f, bold = true),
-        look.gap(10),
-        Flow(activity, look.dp(8)).apply {
-            addView(look.button("Download", main = true) { activity.browse(page(version)) })
-            addView(look.button("Later") {
-                later = version
-                fill()
-            })
-        },
-    )
 
     private fun noDevices() = look.card().apply {
         setPadding(look.dp(20), look.dp(36), look.dp(20), look.dp(36))
@@ -291,8 +281,8 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
             imageTintList = android.content.res.ColorStateList.valueOf(look.p.quiet)
         }, LinearLayout.LayoutParams(MATCH_PARENT, look.dp(48)))
         for (t in listOf(
-            look.text(if (searched) "No AURGA found" else "Looking for your AURGA", 18f, bold = true),
-            look.text("Check that it has power and is on the same network as this device. If it's new, or not on your Wi-Fi yet, set it up by Bluetooth.", 14f, look.p.quiet),
+            look.text(if (searched) t("No AURGA found") else t("Looking for your AURGA"), 18f, bold = true),
+            look.text(t("Check that it has power and is on your network. If it's new, or not on your Wi-Fi yet, set it up by Bluetooth."), 14f, look.p.quiet),
         )) {
             t.gravity = Gravity.CENTER
             t.setPadding(0, look.dp(8), 0, 0)
@@ -309,9 +299,9 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
         }
         val build = d.answer["build"].orEmpty()
         val (word, color) = when {
-            d.online -> "Online" to look.p.good
-            searched -> "Not answering" to look.p.quiet
-            else -> "Looking for it" to look.p.quiet
+            d.online -> t("Online") to look.p.good
+            searched -> t("Not answering") to look.p.quiet
+            else -> t("Looking for it") to look.p.quiet
         }
         fun line(t: TextView) = t.apply {
             maxLines = 1
@@ -319,16 +309,16 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
         }
         val words = look.column(
             line(look.text(d.title, 17f, bold = true)),
-            line(look.text(d.ip + if (build.isEmpty()) "" else "   Firmware $build", 13f, look.p.quiet)),
+            line(look.text(d.ip + if (build.isEmpty()) "" else "   " + t("Firmware {build}", "build" to build), 13f, look.p.quiet)),
             look.text("● $word", 13f, color).apply { contentDescription = word },
         )
-        val more = look.icon(R.drawable.ic_more, "More for ${d.title}") {}
+        val more = look.icon(R.drawable.ic_more, t("More for {name}", "name" to d.title)) {}
         more.setOnClickListener { deviceMenu(d, it) }
         val row = look.row()
         row.addView(image, LinearLayout.LayoutParams(look.dp(48), look.dp(48)))
         row.addView(words, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { marginStart = look.dp(14) })
         row.addView(more, LinearLayout.LayoutParams(look.dp(48), look.dp(48)))
-        val connect = look.button("Connect", main = true) { activity.connect(d) }
+        val connect = look.button(t("Connect"), main = true) { activity.connect(d) }
         val card = look.card(row)
         if (wide) row.addView(connect, 2) else card.addView(connect, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = look.dp(12) })
         return card
@@ -337,24 +327,24 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
     private fun deviceMenu(d: Device, at: View) {
         val ask = Ask(activity, look)
         val items = mutableListOf<Pair<String, () -> Unit>>()
-        if (d.online) items += "AURGA settings" to { open { open(d) } }
-        items += "Rename" to {
+        if (d.online) items += t("AURGA settings") to { open { open(d) } }
+        items += t("Rename") to {
             ask.rename(d) {
                 store.save()
                 fill()
             }
         }
         if (d.online) {
-            items += "Wake a computer" to { ask.wake(d) { mac -> wake(d, mac) } }
-            items += "Check for new firmware" to { firmware(d, d.passcode) }
+            items += t("Wake a computer") to { ask.wake(d) { mac -> wake(d, mac) } }
+            items += t("Check for new firmware") to { firmware(d, d.passcode) }
         }
-        if (d.passcode != null) items += "Forget passcode" to {
+        if (d.passcode != null) items += t("Forget passcode") to {
             d.passcode = null
             store.save()
-            say("Passcode forgotten.")
+            say(t("Passcode forgotten."))
         }
-        items += "Remove from the list" to {
-            ask.sure("Remove ${d.title}?", "Its name and passcode are forgotten. It appears again when a search finds it.", "Remove") {
+        items += t("Remove from the list") to {
+            ask.sure(t("Remove {name}?", "name" to d.title), t("Its name and passcode are forgotten. It appears again when a search finds it."), t("Remove")) {
                 store.devices.remove(d)
                 store.save()
                 fill()
@@ -386,7 +376,7 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
         store.save()
         thread {
             val problem = Native.wake(d.ip, d.id, mac)
-            main.post { say(if (problem == null) "Asked your AURGA to wake the computer." else "Couldn't send the wake request: $problem.") }
+            main.post { say(if (problem == null) t("Asked your AURGA to wake the computer.") else t("Couldn't send the wake request: {reason}.", "reason" to problem)) }
         }
     }
 
@@ -394,8 +384,17 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
 
     private fun settings() {
         val s = store
-        add(look.heading("Settings"))
-        add(look.section("Theme", look.choice(listOf("Same as the system" to "", "Light" to "", "Dark" to ""), s.theme.ordinal) {
+        add(look.heading(t("Settings")))
+        val languages = listOf("" to t("Same as the system")) + Native.languages().toList().chunked(2) { (code, name) -> code to name }
+        val chosen = languages.indexOfFirst { it.first == s.language }.coerceAtLeast(0)
+        add(look.section(t("Language"), look.setting(languages[chosen].second, "", look.button(t("Change")) {
+            Ask(activity, look).pick(t("Language"), languages.map { it.second }, chosen) {
+                s.language = languages[it].first
+                s.save()
+                activity.useLanguage()
+            }
+        })))
+        add(look.section(t("Theme"), look.choice(listOf(t("Same as the system") to "", t("Light") to "", t("Dark") to ""), s.theme.ordinal) {
             s.theme = Theme.entries[it]
             s.save()
             activity.redraw()
@@ -405,77 +404,93 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
             s.save()
         }
         add(look.section(
-            "When connecting",
-            switch("Play sound", "Turning it off also saves bandwidth.", s.sound) { s.sound = it },
-            switch("Send touch and keyboard", "Turn it off to only watch.", s.input) { s.input = it },
+            t("When connecting"),
+            switch(t("Play sound"), t("Turning it off also saves bandwidth."), s.sound) { s.sound = it },
+            switch(t("Send touch and keyboard"), t("Turn it off to only watch."), s.input) { s.input = it },
         ))
         add(look.section(
-            "Touch",
+            t("Touch"),
             look.choice(MenuPanel.TOUCH_NAMES, s.touch.ordinal) {
                 s.touch = Touch.entries[it]
                 s.save()
             },
-            switch("Relative mouse", "For games that turn the view with the mouse.", s.relative) { s.relative = it },
+            switch(t("Relative mouse"), t("For games that turn the view with the mouse."), s.relative) { s.relative = it },
             MenuPanel.speed(look, s) { s.save() },
         ))
         add(look.section(
-            "Picture",
-            switch("Cut off black bars", "Keeps the pointer in line when the computer adds bars around its desktop. Turn it off while watching a full-screen film.", s.cutBars) { s.cutBars = it },
-            switch("Floating buttons", "In full screen, for the menu and the keyboard.", s.floating) { s.floating = it },
-            switch("Decode video on the processor", "Use it if the picture is broken. It is slower.", s.softwareVideo) { s.softwareVideo = it },
+            t("Picture"),
+            switch(t("Cut off black bars"), t("Keeps the pointer in line when the computer adds bars around its desktop. Turn it off while watching a full-screen film."), s.cutBars) { s.cutBars = it },
+            switch(t("Floating buttons"), t("In full screen, for the menu and the keyboard."), s.floating) { s.floating = it },
+            switch(t("Decode video on the processor"), t("Use it if the picture is broken. It is slower."), s.softwareVideo) { s.softwareVideo = it },
         ))
-        val places = look.card(look.text("The networks this device is on are always searched. Add others here, such as 192.168.2.* or 10.0.0.7.", 14f, look.p.quiet))
-        for (p in s.places) places.addView(look.setting(p, "", look.icon(R.drawable.ic_close, "Remove $p") {
+        val places = look.card(look.text(t("Your own networks are always searched. Add others here, such as 192.168.2.* or 10.0.0.7."), 14f, look.p.quiet))
+        for (p in s.places) places.addView(look.setting(p, "", look.icon(R.drawable.ic_close, t("Remove {name}", "name" to p)) {
             s.places.remove(p)
             s.save()
             fill()
         }))
         places.addView(look.gap(10))
         places.addView(Flow(activity, look.dp(8)).apply {
-            addView(look.button("Add") {
+            addView(look.button(t("Add")) {
                 Ask(activity, look).place(s) {
                     fill()
                     search()
                 }
             })
         })
-        add(look.titled("Where to search", places))
+        add(look.titled(t("Where to search"), places))
         val about = when {
-            checking -> "Checking"
-            problem != null -> "Couldn't check: $problem"
-            newer != null -> "Version $newer is available."
-            checked -> "This is the newest version."
+            checking -> t("Checking")
+            problem != null -> t("Couldn't check: {reason}", "reason" to problem)
+            newer != null -> t("Version {version} is available.", "version" to newer)
+            checked -> t("This is the newest version.")
             else -> ""
         }
         val update = look.row().apply {
             val n = newer
-            if (n != null) addView(look.button("Download", main = true) { activity.browse(page(n)) })
-            else if (!checking) addView(look.button("Check now") { checkUpdate() })
+            if (n != null) addView(look.button(t("Update"), main = true) {
+                offer = true
+                offerUpdate()
+            })
+            else if (!checking) addView(look.button(t("Check now")) { checkUpdate(true) })
         }
         add(look.section(
-            "Updates",
-            switch("Check when starting", "Asks GitHub for the newest version of OpenAurga.", s.checkUpdates) { s.checkUpdates = it },
+            t("Updates"),
+            switch(t("Check when starting"), t("Asks GitHub for the newest version of OpenAurga."), s.checkUpdates) { s.checkUpdates = it },
             look.setting("OpenAurga ${BuildConfig.VERSION_NAME}", about, update),
         ))
         add(look.section(
-            "Troubleshooting",
-            switch("Keep a log", "Never holds passcodes, typed text or pictures.", s.log) {
+            t("Troubleshooting"),
+            switch(t("Keep a log"), t("Never holds passcodes, typed text or pictures."), s.log) {
                 s.log = it
                 Log.on = it
             },
-            look.setting("Log file", "Save it to send it with a problem report.", look.button("Save") { activity.saveLog() }),
+            look.setting(t("Log file"), t("Save it to send it with a problem report."), look.button(t("Save")) { activity.saveLog() }),
         ))
-        add(look.section("Reset", look.setting("Reset all settings", "Your devices and their passcodes stay.", look.button("Reset") {
-            Ask(activity, look).sure("Reset all settings?", "Everything on this page goes back to how it started, including the places to search.", "Reset") {
+        add(look.section(t("Reset"), look.setting(t("Reset all settings"), t("Your devices and their passcodes stay."), look.button(t("Reset")) {
+            Ask(activity, look).sure(t("Reset all settings?"), t("All settings of this app go back to how they started, including the places to search."), t("Reset")) {
                 s.reset()
                 Log.on = s.log
+                activity.useLanguage()
                 activity.redraw()
-                say("Settings reset.")
+                say(t("Settings reset."))
             }
         })))
     }
 
-    private fun checkUpdate() {
+    /** Asks about a new version, once nothing else is in the way. */
+    private fun offerUpdate() {
+        val version = newer ?: return
+        if (!offer || !running || setup != null || activity.busy) return
+        offer = false
+        activity.update.offer(version) {
+            store.skipUpdate = version
+            store.save()
+        }
+    }
+
+    /** `asked` is whether the user wants to know, also about a version they skipped. */
+    private fun checkUpdate(asked: Boolean) {
         if (checking) return
         checking = true
         problem = null
@@ -485,10 +500,13 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
             main.post {
                 checking = false
                 checked = r.isSuccess
+                checkedAt = SystemClock.elapsedRealtime()
                 newer = r.getOrNull()
-                problem = r.exceptionOrNull()?.let { it.message ?: "no answer" }
+                offer = newer != null && (asked || newer != store.skipUpdate)
+                problem = r.exceptionOrNull()?.let { it.message ?: t("no answer") }
                 problem?.let { Log.line("update check: $it") }
-                if (page != Page.HELP) fill()
+                if (page == Page.SETTINGS) fill()
+                offerUpdate()
             }
         }
     }
@@ -496,7 +514,7 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
     // Help
 
     private fun help() {
-        add(look.heading("Help"))
+        add(look.heading(t("Help")))
         fun pairs(title: String, list: List<Pair<String, String>>) {
             val card = look.card()
             for ((name, text) in list) {
@@ -505,56 +523,56 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
             }
             add(look.titled(title, card))
         }
-        pairs("Touch", listOf(
-            "Tap" to "Click. Tap twice to double-click.",
-            "Tap with two fingers" to "Right-click",
-            "Move one finger" to "Move the pointer",
-            "Move two fingers" to "Scroll",
-            "Hold, then move" to "Drag",
-            "Pinch" to "Zoom the picture",
-            "Tap twice with two fingers" to "Show or hide the keyboard",
-            "Tap with three fingers" to "Open the menu",
+        pairs(t("Touch"), listOf(
+            t("Tap") to t("Click. Tap twice to double-click."),
+            t("Tap with two fingers") to t("Right-click"),
+            t("Move one finger") to t("Move the pointer"),
+            t("Move two fingers") to t("Scroll"),
+            t("Hold, then move") to t("Drag"),
+            t("Pinch") to t("Zoom the picture"),
+            t("Tap twice with two fingers") to t("Show or hide the keyboard"),
+            t("Tap with three fingers") to t("Open the menu"),
         ))
-        pairs("Typing", listOf(
-            "The keyboard covers something" to "In direct and touchscreen mode, one finger moves the picture while the keyboard is open, and two fingers zoom it. A tap still goes to the computer.",
-            "Getting into the BIOS" to "Restart the computer, then choose its key under \"Keep pressing\" in the menu.",
+        pairs(t("Typing"), listOf(
+            t("The keyboard covers something") to t("In direct and touchscreen mode, one finger moves the picture while the keyboard is open, and two fingers zoom it. A tap still goes to the computer."),
+            t("Getting into the BIOS") to t("Restart the computer, then choose its key under \"Keep pressing\" in the menu."),
         ))
-        pairs("Full screen", listOf(
-            "Turn the device on its side" to "The picture fills the screen. Turn it back to leave full screen.",
-            "Automatic rotation is off" to "Use the full screen button above the picture, or the one in the menu.",
+        pairs(t("Full screen"), listOf(
+            t("Turn the device on its side") to t("The picture fills the screen. Turn it back to leave full screen."),
+            t("Automatic rotation is off") to t("Use the full screen button above the picture, or the one in the menu."),
         ))
-        pairs("Mouse, pen and keyboard", listOf(
-            "Connected to this device" to "They work as on a computer. Ctrl + right-click opens the menu.",
+        pairs(t("Mouse, pen and keyboard"), listOf(
+            t("Connected to this device") to t("They work as on a computer. Ctrl + right-click opens the menu."),
         ))
-        pairs("If something isn't right", listOf(
-            "The AURGA isn't found" to "Check that it has power and that this device is on the same Wi-Fi, then add it by its address.",
-            "Three fingers take a screenshot" to "Some phones use three fingers for that. Turn it off in the phone's settings, or use the menu button.",
-            "The pointer stops short of the edges" to "Turn on \"Cut off black bars\". If a film is playing, turn it off instead.",
-            "The picture is slow or breaks up" to "Choose a lower network bandwidth in the menu, or move closer to the router.",
-            "Touchscreen mode does nothing" to "Some computers need the AURGA set to USB 2.0, which you change in \"AURGA settings\".",
-            "Typed text is missing letters" to "The AURGA types text on the connected computer and only knows plain English characters.",
+        pairs(t("If something isn't right"), listOf(
+            t("The AURGA isn't found") to t("Check that it has power and is on your network, then add it by its address. If it's new, or not on your Wi-Fi yet, choose \"Set up by Bluetooth\"."),
+            t("Three fingers take a screenshot") to t("Some phones use three fingers for that. Turn it off in the phone's settings, or use the menu button."),
+            t("The pointer stops short of the edges") to t("Turn on \"Cut off black bars\". If a film is playing, turn it off instead."),
+            t("The picture is slow or breaks up") to t("Choose a lower network bandwidth in the menu, or move the AURGA closer to the router."),
+            t("Touchscreen mode does nothing") to t("Some computers need the AURGA set to USB 2.0, which you change in \"AURGA settings\"."),
+            t("Typed text is missing letters") to t("The AURGA types text on the connected computer and only knows plain English characters."),
         ))
         add(look.section(
-            "About",
-            look.text("OpenAurga ${BuildConfig.VERSION_NAME}. An independent client for AURGA Viewer, not made or supported by AURGA. It works on your local network and doesn't use an AURGA account.", 14f),
+            t("About"),
+            look.text(t("OpenAurga {version}. An independent client for AURGA Viewer, not made or supported by AURGA. It works on your local network and doesn't use an AURGA account.", "version" to BuildConfig.VERSION_NAME), 14f),
             look.gap(10),
-            look.text("Copyright © 2026 the OpenAurga contributors. This is free software under the GNU General Public License version 3, and comes with no warranty. You may share and change it under that licence if you credit OpenAurga.", 14f),
+            look.text(t("Copyright © 2026 the OpenAurga contributors. This is free software under the GNU General Public License version 3, and comes with no warranty. You may share and change it under that licence if you credit OpenAurga."), 14f),
             look.gap(12),
             Flow(activity, look.dp(8)).apply {
-                addView(look.button("Licences") { licences() })
-                addView(look.button("Source code") { activity.browse("https://github.com/yotoprules/OpenAurga") })
+                addView(look.button(t("Licences")) { licences() })
+                addView(look.button(t("Source code")) { activity.browse("https://github.com/yotoprules/OpenAurga") })
             },
         ))
     }
 
     private fun licences() {
-        val files = listOf("Credit" to "NOTICE.md", "GNU General Public License" to "LICENSE", "Libraries in this app" to "THIRD-PARTY-LICENSES-android.txt")
-        android.app.AlertDialog.Builder(activity).setTitle("Licences")
+        val files = listOf(t("Credit") to "NOTICE.md", "GNU General Public License" to "LICENSE", t("Libraries in this app") to "THIRD-PARTY-LICENSES-android.txt")
+        android.app.AlertDialog.Builder(activity).setTitle(t("Licences"))
             .setItems(files.map { it.first }.toTypedArray()) { _, i ->
-                val text = runCatching { activity.assets.open(files[i].second).use { it.readBytes().decodeToString() } }.getOrElse { "The text is missing from this app." }
+                val text = runCatching { activity.assets.open(files[i].second).use { it.readBytes().decodeToString() } }.getOrElse { t("The text is missing from this app.") }
                 Ask(activity, look).message(files[i].first, text)
             }
-            .setNegativeButton("Close", null).show()
+            .setNegativeButton(t("Close"), null).show()
     }
 
     companion object {
@@ -564,7 +582,9 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
         private var checked = false
         private var checking = false
         private var newer: String? = null
-        private var later: String? = null
+        private var checkedAt = 0L
+        private var offer = false
+        private const val DAY = 24 * 60 * 60_000L
         private var problem: String? = null
 
         /** The page with the downloads of a version. */

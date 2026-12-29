@@ -1,5 +1,6 @@
 //! The AURGA's own settings, for `Management.kt`. Everything travels as lists of texts.
 
+use openaurga_text::{mark, t};
 use jni::objects::{JByteArray, JObject, JValue};
 use jni::JNIEnv;
 use openaurga_client::firmware::{self, Failure, Step};
@@ -14,7 +15,7 @@ pub struct Link<'a, 'b> {
     pub object: &'b JObject<'a>,
 }
 
-const LOST: &str = "the Bluetooth connection was lost";
+const LOST: &str = mark("the Bluetooth connection was lost");
 
 /// Without this, the next call into Kotlin would end the program.
 fn clear<T>(env: &mut JNIEnv, r: jni::errors::Result<T>) -> Option<T> {
@@ -40,7 +41,7 @@ impl Pieces for Link<'_, '_> {
         match clear(&mut self.env, r) {
             Some(None) => Ok(()),
             Some(Some(problem)) => Err(problem),
-            None => Err(LOST.into()),
+            None => Err(t(LOST).into()),
         }
     }
 
@@ -50,7 +51,7 @@ impl Pieces for Link<'_, '_> {
             let data = env.call_method(object, "next", "(I)[B", &[JValue::Int(wait.as_millis() as i32)])?.l()?;
             if data.is_null() { Ok(None) } else { env.convert_byte_array(JByteArray::from(data)).map(Some) }
         });
-        clear(&mut self.env, r).ok_or_else(|| LOST.into())
+        clear(&mut self.env, r).ok_or_else(|| t(LOST).into())
     }
 }
 
@@ -133,7 +134,7 @@ pub fn update<'a>(env: &mut JNIEnv<'a>, ip: IpAddr, passcode: &str, source: &JOb
             let data = env.call_method(source, "fetch", "(Ljava/lang/String;Ljava/lang/String;)[B", &[(&host).into(), (&path).into()])?.l()?;
             if data.is_null() { Ok(None) } else { env.convert_byte_array(JByteArray::from(data)).map(Some) }
         });
-        clear(&mut env, r).flatten().ok_or_else(|| "AURGA's website didn't answer".into())
+        clear(&mut env, r).flatten().ok_or_else(|| t("AURGA's website didn't answer").into())
     };
     let mut step = |s: Step| {
         let (kind, percent) = match s {
@@ -147,8 +148,8 @@ pub fn update<'a>(env: &mut JNIEnv<'a>, ip: IpAddr, passcode: &str, source: &JOb
     };
     match firmware::update(ip, passcode, &fetch, &mut step) {
         Ok(build) => ["done".into(), build.to_string()],
-        Err(Failure::Before(Problem::Passcode)) => ["before".into(), "the passcode wasn't accepted".into()],
-        Err(Failure::Before(Problem::Other(e))) => ["before".into(), e.trim_end_matches('.').into()],
+        Err(Failure::Before(Problem::Passcode)) => ["before".into(), t("the passcode wasn't accepted").into()],
+        Err(Failure::Before(Problem::Other(e))) => ["before".into(), e.trim_end_matches(['.', '。', '।']).into()],
         Err(Failure::Unclear(e)) => ["unclear".into(), e],
     }
 }

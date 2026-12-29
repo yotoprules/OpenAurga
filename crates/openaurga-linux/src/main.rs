@@ -15,6 +15,8 @@ mod screen;
 #[cfg(target_os = "linux")]
 mod settings;
 #[cfg(target_os = "linux")]
+mod update;
+#[cfg(target_os = "linux")]
 mod va;
 #[cfg(target_os = "linux")]
 mod video;

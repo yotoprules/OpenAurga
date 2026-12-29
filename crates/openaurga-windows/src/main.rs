@@ -21,11 +21,14 @@ mod settings;
 #[cfg(windows)]
 mod ui;
 #[cfg(windows)]
+mod update;
+#[cfg(windows)]
 mod video;
 
 #[cfg(windows)]
 fn main() {
     log::open();
+    update::clean_up();
     if let Err(e) = ui::run() {
         log::line(&format!("could not start: {e}"));
         std::process::exit(1);

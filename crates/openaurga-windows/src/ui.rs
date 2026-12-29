@@ -1,12 +1,13 @@
 //! The window: the interface, the video area, keyboard, mouse and full screen.
 
+use openaurga_text::{right_to_left, t, tf};
 use crate::audio::{self, AudioMsg};
 use crate::log::{self, log};
 use crate::menu::{self, Choice, MouseMode, Now};
 use crate::panel::{self, Panel};
 use crate::screen::client_size;
 use crate::video::{self, Shared, VideoMsg};
-use crate::{net, settings};
+use crate::{net, settings, update};
 use openaurga_client::firmware;
 use openaurga_client::manage::Problem;
 use openaurga_client::discover::{discover, nearby, parse_place};
@@ -16,6 +17,7 @@ use openaurga_client::scancode::to_hid;
 use openaurga_client::{wake_computer, Client, Event, Options, State, Stats, Target};
 use openaurga_ui::settings::{SavedDevice, Settings};
 use openaurga_ui::shape::{fit, shape};
+use openaurga_ui::update::Going;
 use openaurga_ui::{Action, Host, Screens};
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashSet;
@@ -166,12 +168,16 @@ pub fn run() -> Result<()> {
 
         let muted = Arc::new(AtomicBool::new(false));
         let (video, shared) = video::start(video_window);
+        let mut screens = Screens::new(settings, VERSION);
+        screens.locales = panel::locales();
+        screens.use_language();
+        log!("language: {} of {:?}", openaurga_text::current().code, screens.locales);
         let app: &'static App = Box::leak(Box::new(App {
             main,
             video_window,
             panel_window,
             overlay,
-            panel: RefCell::new(Panel::new(panel_window, Screens::new(settings, VERSION))),
+            panel: RefCell::new(Panel::new(panel_window, screens)),
             font: Cell::default(),
             video,
             audio: audio::start(muted.clone()),
@@ -386,6 +392,7 @@ impl App {
             Action::InstallFirmware { device, passcode } => self.install_firmware(device, passcode),
             Action::CheckUpdate => self.check_update(),
             Action::OpenUpdate(version) => panel::open_page(&openaurga_ui::update::page(&version)),
+            Action::InstallUpdate { version, going } => self.install_update(version, going),
             Action::OpenLog => {
                 if let Some(p) = log::path() {
                     panel::open_folder_of(&p);
@@ -398,7 +405,7 @@ impl App {
         let ip = self.panel.borrow().screens.settings.devices.get(device).and_then(|d| d.ip.parse::<IpAddr>().ok());
         let (posted, main) = (self.posted.clone(), self.main.0 as usize);
         let work = move || {
-            let ip = ip.ok_or(firmware::Failure::Before(Problem::Other("this AURGA's address isn't valid".into())))?;
+            let ip = ip.ok_or(firmware::Failure::Before(Problem::Other(t("this AURGA's address isn't valid").into())))?;
             firmware::update(ip, &passcode, &net::fetch_large, &mut |step| {
                 post(&posted, main, |app| app.screens(|s| s.firmware_step(step)));
             })
@@ -408,6 +415,29 @@ impl App {
             log!("installing firmware: {result:?}");
             app.screens(|s| s.firmware_done(result));
             app.search(true);
+        });
+    }
+
+    fn install_update(&self, version: String, going: Going) {
+        log!("updating to {version}");
+        let (posted, main, which) = (self.posted.clone(), self.main.0 as usize, going.clone());
+        let work = move || {
+            update::install(&version, &going, &mut |step| {
+                let which = going.clone();
+                post(&posted, main, move |app| app.screens(|s| s.update_step(&which, step)));
+            })
+        };
+        self.in_background(work, move |app, result| {
+            log!("updating: {result:?}");
+            match result {
+                Ok(None) => {}
+                Ok(Some(())) => unsafe {
+                    // The new version is running, so this one makes way for it.
+                    let _ = ShowWindow(app.main, SW_HIDE);
+                    PostQuitMessage(0);
+                },
+                Err(e) => app.screens(|s| s.update_failed(&which, e)),
+            }
         });
     }
 
@@ -425,14 +455,14 @@ impl App {
     /// Asks the AURGA to wake a computer, and tells the user where they are looking.
     fn wake(&self, d: SavedDevice, mac: Option<[u8; 6]>) {
         let work = move || {
-            let ip: IpAddr = d.ip.parse().map_err(|_| "its address isn't known".to_string())?;
+            let ip: IpAddr = d.ip.parse().map_err(|_| t("its address isn't known").to_string())?;
             wake_computer(ip, &d.id, mac).map_err(|e| e.to_string())
         };
         self.in_background(work, |app, result: std::result::Result<(), String>| {
             log!("wake on LAN: {result:?}");
             let text = match result {
-                Ok(()) => "Asked your AURGA to wake the computer.".into(),
-                Err(e) => format!("Couldn't send the wake request: {e}."),
+                Ok(()) => t("Asked your AURGA to wake the computer.").into(),
+                Err(e) => tf!("Couldn't send the wake request: {reason}.", reason = e),
             };
             if app.connected.get() {
                 app.say(&text);
@@ -500,9 +530,9 @@ impl App {
             (d, version, screens.settings.clone())
         };
         if version.is_some_and(|v| v < 2) {
-            return self.screens(|s| s.failed("This AURGA's firmware is too old for this program. Update it with the official app."));
+            return self.screens(|s| s.failed(t("This AURGA's firmware is too old for this program. Update it with the official app.")));
         }
-        let Ok(ip) = d.ip.parse() else { return self.screens(|s| s.failed("This AURGA's address isn't valid.")) };
+        let Ok(ip) = d.ip.parse() else { return self.screens(|s| s.failed(t("This AURGA's address isn't valid."))) };
         self.end_session();
         let options = Options { sound: settings.sound, input: settings.input, quality: d.quality };
         self.device.set(device);
@@ -535,7 +565,7 @@ impl App {
                 *self.client.borrow_mut() = Some(c);
                 *self.status.borrow_mut() = Status { shown: self.shared.shown.load(Relaxed), ..Default::default() };
             }
-            Err(e) => self.screens(|s| s.failed(&format!("Could not open a network connection: {e}"))),
+            Err(e) => self.screens(|s| s.failed(&tf!("Could not open a network connection: {reason}", reason = e))),
         }
     }
 
@@ -572,7 +602,7 @@ impl App {
             State::Connected => {
                 self.screens(|s| s.connected());
                 self.show_video(true);
-                self.say("Ctrl + right-click opens the menu");
+                self.say(t("Ctrl + right-click opens the menu"));
                 // The interface isn't drawn from here on, so keep what it had to pass on.
                 self.save();
                 if self.panel.borrow().screens.settings.start_full {
@@ -582,7 +612,7 @@ impl App {
             State::PasscodeNeeded { wrong } => {
                 self.disconnect();
                 self.screens(|s| match before {
-                    true => s.failed("This AURGA's passcode has changed."),
+                    true => s.failed(t("This AURGA's passcode has changed.")),
                     false => s.passcode_needed(wrong),
                 });
             }
@@ -670,7 +700,7 @@ impl App {
         let (w, h) = (self.shared.width.load(Relaxed), self.shared.height.load(Relaxed));
         let name = self.saved_device().title().to_string();
         let network = s.network_us as f64 / 1000.0;
-        set_title(self.main, &format!("{name}   {w} x {h}, {fps} fps, network {network:.0} ms   (Ctrl + right-click for the menu)"));
+        set_title(self.main, &tf!("{name}   {w} x {h}, {fps} fps, network {ms} ms   (Ctrl + right-click for the menu)", name, w, h, fps, ms = network.round()));
     }
 
     // The message shown over the picture
@@ -686,21 +716,21 @@ impl App {
 
     fn update_overlay(&self) {
         let note = self.note.borrow().clone();
-        let pressing = self.pressing.get().map(|p| format!("Pressing {} over and over. Press any key to stop.", p.0));
+        let pressing = self.pressing.get().map(|p| tf!("Pressing {key} over and over. Press any key to stop.", key = t(p.0)));
         let text = if !self.connected.get() {
             ""
         } else if *self.state.borrow() == State::Reconnecting {
-            "Connection lost. Reconnecting..."
+            t("Connection lost. Reconnecting...")
         } else if let Some(text) = &pressing {
             text
         } else if !self.signal.get() {
-            "No picture from the connected computer"
+            t("No picture from the connected computer")
         } else if self.measuring.get() {
-            "Measuring. Please don't touch the mouse."
+            t("Measuring. Please don't touch the mouse.")
         } else if !note.is_empty() {
             &note
         } else if self.relative.get() && self.options.get().input && !self.captured.get() {
-            "Click the picture to use the mouse in it"
+            t("Click the picture to use the mouse in it")
         } else {
             ""
         };
@@ -733,7 +763,7 @@ impl App {
             let mut text: Vec<u16> = self.overlay_text.borrow().encode_utf16().collect();
             let (w, h) = client_size(self.overlay);
             let mut r = RECT { left: 0, top: 0, right: w as i32, bottom: h as i32 };
-            DrawTextW(dc, &mut text, &mut r, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+            DrawTextW(dc, &mut text, &mut r, DT_CENTER | DT_VCENTER | DT_SINGLELINE | if right_to_left() { DT_RTLREADING } else { DRAW_TEXT_FORMAT(0) });
             let _ = EndPaint(self.overlay, &p);
         }
     }
@@ -760,7 +790,7 @@ impl App {
                     r.bottom - r.top,
                     SWP_FRAMECHANGED,
                 );
-                self.say("Ctrl+Alt+Enter leaves full screen. Ctrl + right-click opens the menu.");
+                self.say(t("Ctrl+Alt+Enter leaves full screen. Ctrl + right-click opens the menu."));
             } else {
                 let p = self.full.take();
                 SetWindowLongPtrW(self.main, GWL_STYLE, (WS_OVERLAPPEDWINDOW | WS_VISIBLE | WS_CLIPCHILDREN).0 as isize);
@@ -882,11 +912,12 @@ impl App {
             return;
         }
         self.update_overlay();
-        self.ask(&text, "Measure delay", MB_OK | MB_ICONINFORMATION);
+        self.ask(&text, t("Measure delay"), MB_OK | MB_ICONINFORMATION);
     }
 
     /// Shows a question or message. True for OK.
     fn ask(&self, text: &str, title: &str, style: MESSAGEBOX_STYLE) -> bool {
+        let style = if right_to_left() { style | MB_RIGHT | MB_RTLREADING } else { style };
         unsafe { MessageBoxW(Some(self.main), &HSTRING::from(text), &HSTRING::from(title), style) == IDOK }
     }
 
@@ -925,15 +956,15 @@ impl App {
     }
 
     fn paste(&self) {
-        let Some(text) = panel::clipboard(self.main) else { return self.say("There's no text on the clipboard.") };
+        let Some(text) = panel::clipboard(self.main) else { return self.say(t("There's no text on the clipboard.")) };
         self.stop_pressing();
         self.release_keys();
         let left_out = self.client.borrow().as_ref().map_or(0, |c| c.paste(&text));
         log!("pasted text, {left_out} characters left out");
         match left_out {
             0 => {}
-            1 => self.say("The AURGA can't type 1 of the characters."),
-            n => self.say(&format!("The AURGA can't type {n} of the characters.")),
+            1 => self.say(t("The AURGA can't type 1 of the characters.")),
+            n => self.say(&tf!("The AURGA can't type {n} of the characters.", n)),
         }
     }
 
@@ -1106,7 +1137,7 @@ impl App {
                 self.update_hook();
                 if mode == MouseMode::Relative {
                     self.hold_pointer();
-                    self.say("Ctrl + right-click frees the mouse");
+                    self.say(t("Ctrl + right-click frees the mouse"));
                 }
                 self.update_overlay();
             }
@@ -1137,8 +1168,8 @@ impl App {
             Choice::Measure => self.measure(),
             Choice::Wake => self.wake(self.saved_device(), None),
             Choice::Restart => {
-                let text = "Restart your AURGA? The picture stops for a while, then comes back by itself.";
-                if self.ask(text, "Restart AURGA", MB_OKCANCEL | MB_ICONQUESTION) {
+                let text = t("Restart your AURGA? The picture stops for a while, then comes back by itself.");
+                if self.ask(text, t("Restart AURGA"), MB_OKCANCEL | MB_ICONQUESTION) {
                     log!("restarting the AURGA");
                     if let Some(c) = &*self.client.borrow() {
                         c.restart_device();

@@ -1,5 +1,6 @@
 //! What is in the menu that opens over the picture.
 
+use openaurga_text::{mark, t, tf};
 use crate::settings::Settings;
 use crate::{QUALITIES, SHAPES};
 use openaurga_client::input::InputEvent;
@@ -55,9 +56,9 @@ pub const PRESS_TIME: Duration = Duration::from_millis(100);
 
 /// The keys that computers use to open their BIOS, boot menu or recovery.
 pub const START_KEYS: [(&str, (u8, u8)); 13] = [
-    ("Del", (0, 0x4c)),
-    ("Esc", (0, 0x29)),
-    ("Enter", (0, 0x28)),
+    (mark("Del"), (0, 0x4c)),
+    (mark("Esc"), (0, 0x29)),
+    (mark("Enter"), (0, 0x28)),
     ("F1", (0, F1)),
     ("F2", (0, F1 + 1)),
     ("F8", (0, F1 + 7)),
@@ -65,9 +66,9 @@ pub const START_KEYS: [(&str, (u8, u8)); 13] = [
     ("F10", (0, F1 + 9)),
     ("F11", (0, F1 + 10)),
     ("F12", (0, F1 + 11)),
-    ("Ctrl+Alt+Esc", (CTRL_ALT, 0x29)),
-    ("Option (Mac startup disks)", (0b100, 0)),
-    ("Cmd+R (Mac recovery)", (0b1000, 0x15)),
+    (mark("Ctrl+Alt+Esc"), (CTRL_ALT, 0x29)),
+    (mark("Option (Mac)"), (0b100, 0)),
+    (mark("Cmd+R (Mac)"), (0b1000, 0x15)),
 ];
 
 /// The keys as they are while pressed, or let go.
@@ -91,13 +92,13 @@ pub fn items(now: &Now) -> Vec<Item> {
     let s = &now.settings;
     let input = now.mouse != MouseMode::Off;
     let mouse = [
-        ("Absolute mouse (recommended)", MouseMode::Absolute),
-        ("Relative mouse (for games)", MouseMode::Relative),
-        ("Off, only watch", MouseMode::Off),
+        (t("Absolute mouse (recommended)"), MouseMode::Absolute),
+        (t("Relative mouse (for games)"), MouseMode::Relative),
+        (t("Off, only watch"), MouseMode::Off),
     ];
     let mut keys = vec![
-        pick("Ctrl+Alt+Del\tCtrl+Alt+End", false, Choice::Keys(CTRL_ALT_DEL)),
-        pick("Windows key", false, Choice::Keys((0b1000, 0))),
+        pick(t("Ctrl+Alt+Del\tCtrl+Alt+End"), false, Choice::Keys(CTRL_ALT_DEL)),
+        pick(t("Windows key"), false, Choice::Keys((0b1000, 0))),
         Item::Line,
     ];
     keys.extend((0..6).map(|i| pick(&format!("Ctrl+Alt+F{}", i + 1), false, Choice::Keys((CTRL_ALT, F1 + i)))));
@@ -106,47 +107,47 @@ pub fn items(now: &Now) -> Vec<Item> {
     let shapes = SHAPES.iter().zip(0u32..);
 
     let mut all = vec![
-        pick("Full screen\tCtrl+Alt+Enter", now.full, Choice::Full),
-        pick("Sound", now.sound, Choice::Sound),
-        Item::Menu("Input", mouse.map(|(name, m)| pick(name, now.mouse == m, Choice::Mouse(m))).into()),
+        pick(t("Full screen\tCtrl+Alt+Enter"), now.full, Choice::Full),
+        pick(t("Sound"), now.sound, Choice::Sound),
+        Item::Menu(t("Input"), mouse.map(|(name, m)| pick(name, now.mouse == m, Choice::Mouse(m))).into()),
     ];
     if input {
-        all.push(Item::Menu("Send keys", keys));
+        all.push(Item::Menu(t("Send keys"), keys));
         if now.pressing {
-            all.push(pick("Stop pressing", false, Choice::StopPressing));
+            all.push(pick(t("Stop pressing"), false, Choice::StopPressing));
         } else {
-            let keys = START_KEYS.iter().map(|(name, k)| pick(name, false, Choice::Press(name, *k)));
-            all.push(Item::Menu("Keep pressing (for the BIOS)", keys.collect()));
+            let keys = START_KEYS.iter().map(|(name, k)| pick(t(name), false, Choice::Press(name, *k)));
+            all.push(Item::Menu(t("Keep pressing (for the BIOS)"), keys.collect()));
         }
-        all.push(pick("Paste text", false, Choice::Paste));
+        all.push(pick(t("Paste text"), false, Choice::Paste));
     }
     let mut picture = vec![
-        pick("Cut off black bars", s.cut_bars, Choice::Bars),
-        pick("Show this PC's pointer", s.show_pointer, Choice::Pointer),
+        pick(t("Cut off black bars"), s.cut_bars, Choice::Bars),
+        pick(t("Show this PC's pointer"), s.show_pointer, Choice::Pointer),
         Item::Line,
     ];
     if now.can_tear {
-        picture.insert(1, pick("Lowest delay in full screen", s.tear, Choice::Tear));
+        picture.insert(1, pick(t("Lowest delay in full screen"), s.tear, Choice::Tear));
     }
-    picture.extend(shapes.map(|(name, i)| pick(&format!("Shape: {name}"), s.shape == i, Choice::Shape(i))));
+    picture.extend(shapes.map(|(name, i)| pick(&tf!("Shape: {name}", name = t(name)), s.shape == i, Choice::Shape(i))));
     let mut device = Vec::new();
     if now.can_wake {
-        device.push(pick("Wake its computer", false, Choice::Wake));
+        device.push(pick(t("Wake its computer"), false, Choice::Wake));
     }
     if input {
-        device.push(pick("Measure delay", false, Choice::Measure));
+        device.push(pick(t("Measure delay"), false, Choice::Measure));
     }
-    device.push(pick("Restart AURGA...", false, Choice::Restart));
+    device.push(pick(t("Restart AURGA..."), false, Choice::Restart));
     all.extend([
         Item::Line,
-        Item::Menu("Picture", picture),
+        Item::Menu(t("Picture"), picture),
         Item::Menu(
-            "Network bandwidth",
-            quality.map(|(name, i)| pick(name, now.quality == Some(i), Choice::Quality(i))).collect(),
+            t("Network bandwidth"),
+            quality.map(|(name, i)| pick(t(name), now.quality == Some(i), Choice::Quality(i))).collect(),
         ),
-        Item::Menu("Advanced", device),
+        Item::Menu(t("Advanced"), device),
         Item::Line,
-        pick("Disconnect", false, Choice::Disconnect),
+        pick(t("Disconnect"), false, Choice::Disconnect),
     ]);
     all
 }

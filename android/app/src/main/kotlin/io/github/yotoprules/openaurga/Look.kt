@@ -1,5 +1,6 @@
 package io.github.yotoprules.openaurga
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.ColorStateList
 import android.content.res.Configuration
@@ -45,6 +46,8 @@ class Palette(
 
 /** Makes the views that all screens are built from. */
 class Look(val context: Context, val dark: Boolean) {
+    /** Whether the user's language is written from right to left. The pages are then the other way around. */
+    val mirrored = context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
     val p = if (dark) Palette.DARK else Palette.LIGHT
     private val density = context.resources.displayMetrics.density
 
@@ -60,11 +63,14 @@ class Look(val context: Context, val dark: Boolean) {
     fun press(under: Drawable?, radius: Int): Drawable =
         RippleDrawable(ColorStateList.valueOf(p.accentText and 0xffffff or 0x33000000), under, shape(Color.WHITE, radius))
 
+    @SuppressLint("RtlHardcoded")
     fun text(text: CharSequence, size: Float = 15f, color: Int = p.text, bold: Boolean = false) = TextView(context).apply {
         this.text = text
         textSize = size
         setTextColor(color)
         if (bold) typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+        // START would put a text without Arabic letters, such as the name of a device, on the left.
+        if (mirrored) gravity = Gravity.RIGHT
     }
 
     fun heading(text: String) = text(text, 24f, bold = true).apply { if (Build.VERSION.SDK_INT >= 28) isAccessibilityHeading = true }
@@ -112,7 +118,7 @@ class Look(val context: Context, val dark: Boolean) {
         minimumHeight = dp(52)
         val words = column(text(title))
         if (about.isNotEmpty()) words.addView(text(about, 13f, p.quiet))
-        words.setPadding(0, dp(6), dp(12), dp(6))
+        words.setPaddingRelative(0, dp(6), dp(12), dp(6))
         addView(words, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         if (end != null) addView(end)
     }
@@ -150,7 +156,7 @@ class Look(val context: Context, val dark: Boolean) {
 
     fun section(title: String, vararg views: View) = titled(title, card(*views))
 
-    fun titled(title: String, card: View) = column(text(title, 14f, p.accentText, bold = true).apply { setPadding(dp(4), dp(18), 0, dp(8)) }, card)
+    fun titled(title: String, card: View) = column(text(title, 14f, p.accentText, bold = true).apply { setPaddingRelative(dp(4), dp(18), 0, dp(8)) }, card)
 
     /** The part of the backgrounds that shows which of several is chosen. */
     fun chosen(radius: Int) = StateListDrawable().apply { addState(intArrayOf(android.R.attr.state_selected), shape(p.tint, radius)) }
@@ -204,7 +210,10 @@ class Flow(context: Context, private val gap: Int) : ViewGroup(context) {
     }
 
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
-        place(r - l) { v, x, y -> v.layout(x, y, x + v.measuredWidth, y + v.measuredHeight) }
+        place(r - l) { v, x, y ->
+            val left = if (layoutDirection == LAYOUT_DIRECTION_RTL) r - l - x - v.measuredWidth else x
+            v.layout(left, y, left + v.measuredWidth, y + v.measuredHeight)
+        }
     }
 }
 

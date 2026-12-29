@@ -1,6 +1,14 @@
 //! Colours, sizes and the few drawings the interface needs.
 
-use egui::{vec2, Color32, CornerRadius, FontFamily, FontId, Pos2, Rect, Shape, Stroke, Style, TextStyle, Theme, Visuals};
+use egui::epaint::text::{FallbackRequest, FontInsert};
+use egui::layers::ShapeIdx;
+use egui::text::LayoutJob;
+use egui::{
+    vec2, Align, Align2, Color32, Context, CornerRadius, FontData, FontFamily, FontId, Galley, Id, LayerId, Layout, Pos2, Rect, Shape, Stroke,
+    Style, TextStyle, Theme, Visuals,
+};
+use openaurga_text as text;
+use std::sync::Arc;
 
 #[derive(Clone, Copy)]
 pub struct Palette {
@@ -71,22 +79,200 @@ pub fn bold() -> FontFamily {
     FontFamily::Name("bold".into())
 }
 
-/// Sets the colours and fonts. `fonts` holds a regular and a semibold font from the operating system.
-pub fn install(ctx: &egui::Context, fonts: Option<(Vec<u8>, Vec<u8>)>) {
+/// Where the operating system keeps its fonts.
+#[derive(Clone, Copy)]
+pub struct SystemFonts {
+    /// The usual font, regular and semibold.
+    pub usual: fn() -> Option<(FontData, FontData)>,
+    /// A font that has this character, and its name. The flag asks for a semibold one.
+    pub find: fn(char, bool) -> Option<(String, FontData)>,
+}
+
+/// Sets the colours and fonts.
+pub fn install(ctx: &Context, system: Option<SystemFonts>) {
+    ctx.data_mut(|d| d.insert_temp(Id::unique("system fonts"), system));
+    use_fonts(ctx);
+    for (theme, dark) in [(Theme::Light, false), (Theme::Dark, true)] {
+        ctx.set_style_of(theme, style(dark));
+    }
+}
+
+/// Changes the fonts if the language has changed since they were set.
+pub fn follow_language(ctx: &Context) {
+    let before = ctx.data(|d| d.get_temp::<&'static str>(Id::unique("language of the fonts")));
+    if before != Some(text::current().code) {
+        use_fonts(ctx);
+    }
+}
+
+/// The usual font, and others for what it doesn't have. Which ones can depend on the language, because Chinese and
+/// Japanese write some characters differently that are the same to a computer.
+fn use_fonts(ctx: &Context) {
+    ctx.data_mut(|d| d.insert_temp(Id::unique("language of the fonts"), text::current().code));
+    let system = ctx.data(|d| d.get_temp::<Option<SystemFonts>>(Id::unique("system fonts"))).flatten();
     let mut f = egui::FontDefinitions::default();
     let fallback = f.families[&FontFamily::Proportional].clone();
     f.families.insert(bold(), fallback);
-    if let Some((regular, semibold)) = fonts {
+    // `turn_lines` needs the Arabic letters to come from another font than the spaces between the words.
+    let fits = |f: &FontData| !text::right_to_left() || !has(f, 'ا');
+    if let Some((regular, semibold)) = system.and_then(|s| (s.usual)()).filter(|f| fits(&f.0) && fits(&f.1)) {
         for (name, data, family) in
             [("system", regular, FontFamily::Proportional), ("system bold", semibold, bold())]
         {
-            f.font_data.insert(name.into(), std::sync::Arc::new(egui::FontData::from_owned(data)));
+            f.font_data.insert(name.into(), Arc::new(data));
             f.families.entry(family).or_default().insert(0, name.into());
         }
     }
     ctx.set_fonts(f);
-    for (theme, dark) in [(Theme::Light, false), (Theme::Dark, true)] {
-        ctx.set_style_of(theme, style(dark));
+    if let Some(s) = system {
+        let find = move |r: &FallbackRequest<'_>| {
+            let (name, data) = (s.find)(r.cluster.chars().next()?, *r.family == bold())?;
+            Some(FontInsert::new(&name, data, Vec::new()))
+        };
+        ctx.set_font_providers(vec![Arc::new(find)]);
+    }
+}
+
+fn has(font: &FontData, c: char) -> bool {
+    let read = skrifa::FontRef::from_index((*font.font).as_ref(), font.index);
+    read.is_ok_and(|f| skrifa::MetadataProvider::charmap(&f).map(c).is_some())
+}
+
+// Right to left
+
+/// From the top down, beginning at the side where lines begin.
+pub fn down() -> Layout {
+    Layout::top_down(if text::right_to_left() { Align::Max } else { Align::Min })
+}
+
+/// From the end of the line towards its beginning.
+pub fn from_end(across: Align) -> Layout {
+    if text::right_to_left() { Layout::left_to_right(across) } else { Layout::right_to_left(across) }
+}
+
+/// Where something is that is this far from the beginning of the line, in `r`, at half its height.
+pub fn along(r: Rect, x: f32) -> Pos2 {
+    if text::right_to_left() { r.right_center() - vec2(x, 0.0) } else { r.left_center() + vec2(x, 0.0) }
+}
+
+/// Puts text at the beginning of the line, or at its end.
+pub fn side(end: bool) -> Align2 {
+    if text::right_to_left() == end { Align2::LEFT_CENTER } else { Align2::RIGHT_CENTER }
+}
+
+/// Puts the words of right-to-left lines in the order in which they are seen, which egui doesn't do by itself.
+/// Call it once everything is drawn. Until then, the texts have the right size and line breaks.
+pub fn turn_lines(ctx: &Context) {
+    if !text::right_to_left() {
+        return;
+    }
+    let mut layers: Vec<LayerId> = ctx.memory(|m| m.layer_ids().collect());
+    layers.push(LayerId::background());
+    layers.sort_unstable_by_key(|l| (l.order, l.id.value()));
+    layers.dedup();
+    for layer in layers {
+        let found: Vec<(usize, Arc<Galley>)> = ctx.graphics(|g| {
+            let shapes = g.get(layer).into_iter().flat_map(|l| l.all_entries());
+            shapes.enumerate().filter_map(|(i, s)| match &s.shape {
+                Shape::Text(t) if t.galley.job.text.chars().any(is_arabic) => Some((i, t.galley.clone())),
+                _ => None,
+            }).collect()
+        });
+        for (i, galley) in found {
+            let Some(format) = galley.job.sections.first().map(|s| s.format.clone()) else { continue };
+            let mut job = LayoutJob::single_section(turned(&galley), format);
+            job.halign = galley.job.halign;
+            let new = ctx.fonts_mut(|f| f.layout_job(job));
+            ctx.graphics_mut(|g| {
+                g.entry(layer).mutate_shape(ShapeIdx(i), |s| {
+                    if let Shape::Text(t) = &mut s.shape {
+                        t.galley = new;
+                    }
+                });
+            });
+        }
+    }
+}
+
+fn is_arabic(c: char) -> bool {
+    // Without the digits, which run from left to right.
+    matches!(c, '\u{600}'..='\u{65f}' | '\u{66a}'..='\u{6ef}' | '\u{6fa}'..='\u{77f}' | '\u{fb50}'..='\u{fdff}' | '\u{fe70}'..='\u{fefc}')
+}
+
+fn turned(galley: &Galley) -> String {
+    let mut text = galley.job.text.as_str();
+    let mut lines = Vec::new();
+    for (i, row) in galley.rows.iter().enumerate() {
+        let cut = galley.elided && i + 1 == galley.rows.len();
+        let letters: Vec<char> = row.glyphs.iter().map(|g| g.chr).collect();
+        let (line, rest) = text.split_at(end_of_row(text, &letters[..letters.len() - usize::from(cut && !letters.is_empty())]));
+        let mut line = seen(line.trim());
+        if cut {
+            line.insert(0, '…');
+        }
+        text = if row.ends_with_newline { rest.strip_prefix('\n').unwrap_or(rest) } else { rest };
+        lines.push(line);
+    }
+    lines.join("\n")
+}
+
+/// Where the row with these letters ends in the text. Only the letters that aren't Arabic count, because an Arabic word
+/// can have more or fewer glyphs than letters, and rows end between words.
+fn end_of_row(text: &str, row: &[char]) -> usize {
+    let mut others = row.iter().filter(|c| !is_arabic(**c)).count();
+    let ends_in_word = row.last().is_some_and(|c| is_arabic(*c));
+    for (at, c) in text.char_indices() {
+        if is_arabic(c) {
+            if others == 0 && !ends_in_word {
+                return at;
+            }
+        } else if others == 0 {
+            return at;
+        } else {
+            others -= 1;
+        }
+    }
+    text.len()
+}
+
+/// A line in the order in which it is seen from left to right. Only the letters of an Arabic word stay as they were,
+/// because they are put in order together with their joined forms.
+fn seen(line: &str) -> String {
+    let info = unicode_bidi::BidiInfo::new(line, Some(unicode_bidi::Level::rtl()));
+    let Some(whole) = info.paragraphs.first() else { return String::new() };
+    let (levels, runs) = info.visual_runs(whole, whole.range.clone());
+    let mut out = String::new();
+    for run in runs {
+        // The marks that only tell the order have done their work.
+        let part = line[run.clone()].replace(['\u{200e}', '\u{200f}'], "");
+        if levels[run.start].is_ltr() {
+            out.push_str(&part);
+            continue;
+        }
+        let mut words: Vec<String> = Vec::new();
+        let mut in_word = false;
+        for c in part.chars() {
+            let letter = is_arabic(c);
+            match words.last_mut().filter(|_| letter && in_word) {
+                Some(w) => w.push(c),
+                None => words.push(mirrored(c).into()),
+            }
+            in_word = letter;
+        }
+        out.extend(words.into_iter().rev());
+    }
+    out
+}
+
+fn mirrored(c: char) -> char {
+    match c {
+        '(' => ')',
+        ')' => '(',
+        '[' => ']',
+        ']' => '[',
+        '«' => '»',
+        '»' => '«',
+        c => c,
     }
 }
 
@@ -200,5 +386,32 @@ pub fn logo(painter: &egui::Painter, r: Rect) {
     for (grow, color) in [(0.09, tile), (0.0, gold)] {
         part(&head, grow, color);
         part(&tail, grow, color);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn right_to_left_lines_are_put_in_order() {
+        // Words change places, their letters don't, and what is in Latin letters or digits stays as it is.
+        assert_eq!(seen("إعدادات الشبكة"), "الشبكة إعدادات");
+        assert_eq!(seen("الإصدار 0.6.1 متاح."), ".متاح 0.6.1 الإصدار");
+        assert_eq!(seen("افتح Set up now (الآن)، ثم"), "ثم ،(الآن) Set up now افتح");
+        assert_eq!(seen("نعم، لا"), "لا نعم،");
+        // Marks keep an address together that ends in a star.
+        assert_eq!(seen("مثل \u{200e}192.168.2.*\u{200e} هنا"), "هنا 192.168.2.* مثل");
+    }
+
+    #[test]
+    fn rows_end_where_their_words_do() {
+        let text = "لا أعرف x هذا";
+        let row = |glyphs: &str| &text[..end_of_row(text, &glyphs.chars().collect::<Vec<_>>())];
+        // Two letters can become one glyph, and one letter two.
+        assert_eq!(row("ل ففففعأ "), "لا أعرف ");
+        assert_eq!(row("لل ا"), "لا أعرف");
+        assert_eq!(row("ل ف x "), "لا أعرف x ");
+        assert_eq!(row("ل ف x هههه"), text);
     }
 }

@@ -10,6 +10,7 @@ pub mod settings;
 pub mod shape;
 pub mod update;
 
+use openaurga_text::{self as text, mark, t, tf};
 use openaurga_client::discover::{parse_place, Device};
 use openaurga_client::parse_mac;
 pub use device::Host;
@@ -18,16 +19,16 @@ use openaurga_client::manage::{FixedAddress, Join, Op, Problem};
 use egui::{vec2, Align, Color32, CornerRadius, Layout, Rect, RichText, Sense, Stroke, StrokeKind, Ui, Vec2};
 use look::{of, Icon};
 use settings::{SavedDevice, Settings, Theme};
-use update::Release;
+use update::{Going, Release};
 use std::time::{Duration, Instant};
 
 /// Names of the picture shapes, in the order `Settings::shape` counts them.
-pub const SHAPES: [&str; 5] = ["As sent", "16:10", "16:9", "4:3", "21:9"];
-pub const QUALITIES: [&str; 4] = ["Internet (lowest)", "Streaming", "HD", "Game (highest)"];
+pub const SHAPES: [&str; 5] = [mark("As sent"), "16:10", "16:9", "4:3", "21:9"];
+pub const QUALITIES: [&str; 4] = [mark("Internet (lowest)"), mark("Streaming"), "HD", mark("Game (highest)")];
 pub const MAX_PASSCODE: usize = 16;
-const SAME_AS_SYSTEM: &str = if cfg!(windows) { "Same as Windows" } else { "Same as system" };
-const FIRMWARE_RISK: &str = "If the power, the network or this app fails while it installs, the AURGA may never start again, and this app can't repair it. Installing firmware is experimental here: it copies what the official app does, and AURGA doesn't support it.";
-const FIRMWARE_ADVICE: &str = "The official app is the safer way. If you go on, plug the AURGA into a steady power supply, not into a computer that may turn off or sleep.";
+const SAME_AS_SYSTEM: &str = if cfg!(windows) { mark("Same as the system") } else { mark("Same as the system") };
+const FIRMWARE_RISK: &str = mark("If the power, the network or this app fails while it installs, the AURGA may never start again, and this app can't repair it. Installing firmware is experimental here: it copies what the official app does, and AURGA doesn't support it.");
+const FIRMWARE_ADVICE: &str = mark("The official app is the safer way. If you go on, plug the AURGA into a steady power supply, not into a computer that may turn off or sleep.");
 const NOTICE_TIME: Duration = Duration::from_secs(5);
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -46,8 +47,11 @@ pub enum Action {
     OpenLog,
     /// Ask GitHub for the newest version of this program, then call [`Screens::update_checked`].
     CheckUpdate,
-    /// Open the download page of this version.
+    /// Open the page of this version, which says what is new.
     OpenUpdate(String),
+    /// Download this version, put it in place of the running one and start it. Report to
+    /// [`Screens::update_step`] and [`Screens::update_failed`].
+    InstallUpdate { version: String, going: Going },
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -91,8 +95,16 @@ enum Dialog {
         error: Option<&'static str>,
     },
     Remove { device: usize },
+    Update { version: String, progress: Progress },
     Reset,
     Message { title: String, text: String },
+}
+
+enum Progress {
+    /// The user hasn't decided yet.
+    Asking,
+    Going(Going, update::Step),
+    Failed(String),
 }
 
 enum Install {
@@ -102,8 +114,12 @@ enum Install {
 
 pub struct Screens {
     pub settings: Settings,
+    /// The languages that the user has chosen in the system, best first.
+    pub locales: Vec<String>,
     /// Whether the display can show a picture partway through another. If not, nothing offers it.
     pub can_tear: bool,
+    /// Whether the program can replace itself. If not, updating opens the page with the downloads.
+    pub can_update: bool,
     version: &'static str,
     page: Page,
     dialog: Option<Dialog>,
@@ -122,8 +138,10 @@ pub struct Screens {
     checking_update: bool,
     /// The last answer about newer versions.
     update: Option<Result<Release, String>>,
-    /// The user has put off the update until the next start.
-    later: bool,
+    /// The user asked for the check, so the answer is shown even for a version they skipped.
+    asked: bool,
+    /// Ask about the update as soon as nothing else is in the way.
+    offer: bool,
     host: Host,
     nearby: Option<device::Nearby>,
     opened: Option<device::Opened>,
@@ -133,7 +151,9 @@ impl Screens {
     pub fn new(settings: Settings, version: &'static str) -> Self {
         Self {
             settings,
+            locales: Vec::new(),
             can_tear: true,
+            can_update: true,
             version,
             page: Page::Devices,
             dialog: None,
@@ -148,11 +168,17 @@ impl Screens {
             focus: false,
             checking_update: false,
             update: None,
-            later: false,
+            asked: false,
+            offer: false,
             host: Host::default(),
             nearby: None,
             opened: None,
         }
+    }
+
+    /// Has the texts from here on in the user's language. For the start, and for when the language has changed.
+    pub fn use_language(&self) {
+        text::set(&self.settings.language, &self.locales);
     }
 
     // What the program reports
@@ -207,14 +233,14 @@ impl Screens {
             _ => return,
         };
         let remember = self.attempt.take().is_none_or(|a| a.1);
-        let error = wrong.then(|| "That passcode wasn't accepted.".to_string());
+        let error = wrong.then(|| t("That passcode wasn't accepted.").to_string());
         self.open(Dialog::Passcode { device, text: String::new(), remember, show: false, error });
     }
 
     /// A session ended or didn't start.
     pub fn failed(&mut self, why: &str) {
         self.attempt = None;
-        self.open(Dialog::Message { title: "Couldn't connect".into(), text: why.into() });
+        self.open(Dialog::Message { title: t("Couldn't connect").into(), text: why.into() });
     }
 
     pub fn notify(&mut self, text: impl Into<String>) {
@@ -233,7 +259,37 @@ impl Screens {
 
     pub fn update_checked(&mut self, result: Result<Release, String>) {
         self.checking_update = false;
+        let asked = std::mem::take(&mut self.asked);
+        self.offer = matches!(&result, Ok(Release::Newer(v)) if asked || *v != self.settings.skip_update);
         self.update = Some(result);
+    }
+
+    pub fn update_step(&mut self, which: &Going, s: update::Step) {
+        if let Some(Dialog::Update { progress: Progress::Going(going, step), .. }) = &mut self.dialog {
+            if going == which {
+                *step = s;
+            }
+        }
+    }
+
+    pub fn update_failed(&mut self, which: &Going, why: String) {
+        if let Some(Dialog::Update { progress, .. }) = &mut self.dialog {
+            if matches!(progress, Progress::Going(going, _) if going == which) {
+                *progress = Progress::Failed(why);
+            }
+        }
+    }
+
+    fn offer_update(&mut self) {
+        // Not on top of another question, nor while a device is being set up.
+        if !self.offer || self.dialog.is_some() || matches!(self.page, Page::Device | Page::Nearby) {
+            return;
+        }
+        self.offer = false;
+        if let Some(Ok(Release::Newer(version))) = &self.update {
+            let version = version.clone();
+            self.open(Dialog::Update { version, progress: Progress::Asking });
+        }
     }
 
     pub fn device_info(&self, device: usize) -> Option<&Device> {
@@ -265,17 +321,21 @@ impl Screens {
 
     pub fn show(&mut self, ui: &mut Ui) -> Vec<Action> {
         ui.ctx().set_theme(look::preference(self.settings.theme));
+        look::follow_language(ui.ctx());
         self.device_reports();
         let p = of(ui);
         let side = egui::Frame::new().fill(p.side).inner_margin(egui::Margin::symmetric(12, 18));
-        egui::Panel::left("side").exact_size(196.0).resizable(false).show_separator_line(false).frame(side).show(ui, |ui| self.side(ui));
+        let panel = if text::right_to_left() { egui::Panel::right("side") } else { egui::Panel::left("side") };
+        panel.exact_size(196.0).resizable(false).show_separator_line(false).frame(side).show(ui, |ui| {
+            ui.with_layout(look::down(), |ui| self.side(ui));
+        });
         if self.page == Page::Device {
             self.save_bar(ui);
         }
         let page = egui::Frame::new().fill(p.page).inner_margin(egui::Margin::symmetric(28, 22));
         egui::CentralPanel::default().frame(page).show(ui, |ui| {
             // Its own names for the fields, so that one keeps the cursor when the bar for saving comes or goes.
-            let own = egui::UiBuilder::new().scope_id(egui::Id::unique(("page", self.page as u8)));
+            let own = egui::UiBuilder::new().scope_id(egui::Id::unique(("page", self.page as u8))).layout(look::down());
             ui.scope_builder(own, |ui| egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
                 ui.set_max_width(ui.available_width().min(760.0));
                 match self.page {
@@ -287,8 +347,10 @@ impl Screens {
                 }
             }));
         });
+        self.offer_update();
         self.show_dialog(ui);
         self.show_notice(ui);
+        look::turn_lines(ui.ctx());
         std::mem::take(&mut self.actions)
     }
 
@@ -297,17 +359,17 @@ impl Screens {
         ui.horizontal(|ui| {
             let (r, _) = ui.allocate_exact_size(Vec2::splat(30.0), Sense::hover());
             look::logo(ui.painter(), r);
-            ui.vertical(|ui| {
+            ui.with_layout(look::down(), |ui| {
                 ui.spacing_mut().item_spacing.y = 0.0;
                 ui.label(RichText::new("OpenAurga").family(look::bold()).size(15.0));
-                ui.label(RichText::new("Unofficial").color(p.quiet).small());
+                ui.label(RichText::new(t("Unofficial")).color(p.quiet).small());
             });
         });
         ui.add_space(16.0);
         for (page, icon, name) in [
-            (Page::Devices, Icon::Screen, "Devices"),
-            (Page::Settings, Icon::Sliders, "Settings"),
-            (Page::Help, Icon::Question, "Help"),
+            (Page::Devices, Icon::Screen, t("Devices")),
+            (Page::Settings, Icon::Sliders, t("Settings")),
+            (Page::Help, Icon::Question, t("Help")),
         ] {
             let on = self.page == page || page == Page::Devices && matches!(self.page, Page::Device | Page::Nearby);
             let (r, response) = ui.allocate_exact_size(vec2(ui.available_width(), 38.0), Sense::click());
@@ -317,44 +379,43 @@ impl Screens {
                 ui.painter().rect_filled(r, 8.0, if on { p.tint } else { p.edge.gamma_multiply(0.5) });
             }
             focus_ring(ui, &response, r, 8.0);
-            let mark = Rect::from_center_size(r.left_center() + vec2(20.0, 0.0), Vec2::splat(17.0));
+            let mark = Rect::from_center_size(look::along(r, 20.0), Vec2::splat(17.0));
             look::icon(ui.painter(), mark, icon, color);
             let font = egui::FontId::proportional(14.5);
-            ui.painter().text(r.left_center() + vec2(40.0, 0.0), egui::Align2::LEFT_CENTER, name, font, color);
+            ui.painter().text(look::along(r, 40.0), look::side(false), name, font, color);
             if response.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
                 self.page = page;
                 self.nearby = None;
                 self.opened = None;
             }
         }
-        ui.with_layout(Layout::bottom_up(Align::Min), |ui| {
-            ui.label(RichText::new(format!("Version {}", self.version)).color(p.quiet).small());
+        ui.with_layout(Layout::bottom_up(look::down().horizontal_align()), |ui| {
+            ui.label(RichText::new(tf!("Version {version}", version = self.version)).color(p.quiet).small());
         });
     }
 
     fn devices(&mut self, ui: &mut Ui) {
         let p = of(ui);
         ui.horizontal(|ui| {
-            ui.heading("Devices");
+            ui.heading(t("Devices"));
             if self.searching {
                 ui.add_space(4.0);
                 ui.add(egui::Spinner::new().size(16.0).color(p.quiet));
-                ui.label(RichText::new("Searching").color(p.quiet));
+                ui.label(RichText::new(t("Searching")).color(p.quiet));
             }
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if ui.button("Set up by Bluetooth").clicked() {
+            ui.with_layout(look::from_end(Align::Center), |ui| {
+                if ui.button(t("Set up by Bluetooth")).clicked() {
                     self.open_nearby();
                 }
-                if ui.button("Add by address").clicked() {
+                if ui.button(t("Add by address")).clicked() {
                     self.open(Dialog::Add { text: String::new(), error: None });
                 }
-                if ui.add_enabled(!self.searching, egui::Button::new("Search again")).clicked() {
+                if ui.add_enabled(!self.searching, egui::Button::new(t("Search again"))).clicked() {
                     self.actions.push(Action::Search);
                 }
             });
         });
         ui.add_space(12.0);
-        self.update_card(ui);
         if self.settings.devices.is_empty() {
             return self.no_devices(ui);
         }
@@ -362,21 +423,6 @@ impl Screens {
             self.device_card(ui, i);
             ui.add_space(4.0);
         }
-    }
-
-    fn update_card(&mut self, ui: &mut Ui) {
-        let Some(Ok(Release::Newer(version))) = self.update.clone().filter(|_| !self.later) else { return };
-        card(ui, |ui| {
-            row(ui, &format!("OpenAurga {version} is available"), &format!("You have {}.", self.version), |ui| {
-                if ui.button("Download").clicked() {
-                    self.actions.push(Action::OpenUpdate(version.clone()));
-                }
-                if ui.button("Later").clicked() {
-                    self.later = true;
-                }
-            });
-        });
-        ui.add_space(4.0);
     }
 
     fn no_devices(&mut self, ui: &mut Ui) {
@@ -388,15 +434,15 @@ impl Screens {
                 look::icon(ui.painter(), r, Icon::Screen, p.quiet);
                 ui.add_space(8.0);
                 let looking = self.searching && !self.searched;
-                ui.label(RichText::new(if looking { "Looking for your AURGA" } else { "No AURGA found" }).family(look::bold()).size(17.0));
+                ui.label(RichText::new(if looking { t("Looking for your AURGA") } else { t("No AURGA found") }).family(look::bold()).size(17.0));
                 ui.label(
                     RichText::new(
-                        "Check that it has power and is on the same network as this computer.\nIf it's new, or not on your WiFi yet, set it up by Bluetooth.",
+                        t("Check that it has power and is on your network. If it's new, or not on your Wi-Fi yet, set it up by Bluetooth."),
                     )
                     .color(p.quiet),
                 );
                 ui.add_space(10.0);
-                if primary(ui, "Set up by Bluetooth").clicked() {
+                if primary(ui, t("Set up by Bluetooth")).clicked() {
                     self.open_nearby();
                 }
                 ui.add_space(20.0);
@@ -415,17 +461,17 @@ impl Screens {
                 ui.painter().rect_filled(r, 10.0, p.tint);
                 look::icon(ui.painter(), r.shrink(12.0), Icon::Screen, p.accent_text);
                 ui.add_space(4.0);
-                ui.vertical(|ui| {
+                ui.with_layout(look::down(), |ui| {
                     ui.spacing_mut().item_spacing.y = 3.0;
                     ui.set_width((ui.available_width() - 176.0).max(120.0));
                     ui.add(egui::Label::new(RichText::new(d.title()).family(look::bold()).size(16.0)).truncate());
                     let build = field("build");
-                    let firmware = if build.is_empty() { String::new() } else { format!("   Firmware {build}") };
+                    let firmware = if build.is_empty() { String::new() } else { format!("   {}", tf!("Firmware {build}", build)) };
                     ui.add(egui::Label::new(RichText::new(format!("{}{firmware}", d.ip)).color(p.quiet)).truncate());
                     let (word, color) = match (&info, self.searched) {
-                        (Some(_), _) => ("Online", p.good),
-                        (None, false) => ("Looking for it", p.quiet),
-                        (None, true) => ("Not answering", p.quiet),
+                        (Some(_), _) => (t("Online"), p.good),
+                        (None, false) => (t("Looking for it"), p.quiet),
+                        (None, true) => (t("Not answering"), p.quiet),
                     };
                     ui.horizontal(|ui| {
                         ui.spacing_mut().item_spacing.x = 6.0;
@@ -435,17 +481,17 @@ impl Screens {
                         ui.label(RichText::new(word).color(color).small());
                     });
                 });
-                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                ui.with_layout(look::from_end(Align::Center), |ui| {
                     let (dots, response) = ui.allocate_exact_size(Vec2::splat(34.0), Sense::click());
-                    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, "More"));
+                    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, t("More")));
                     let open = egui::Popup::is_id_open(ui.ctx(), egui::Popup::default_response_id(&response));
                     if response.hovered() || open {
                         ui.painter().rect_filled(dots, 7.0, p.edge.gamma_multiply(0.6));
                     }
                     focus_ring(ui, &response, dots, 7.0);
                     look::icon(ui.painter(), dots.shrink(8.0), Icon::Dots, p.text);
-                    egui::Popup::menu(&response).show(|ui| self.device_menu(ui, i, !field("id").is_empty()));
-                    if primary(ui, "Connect").clicked() {
+                    egui::Popup::menu(&response).layout(look::down().with_cross_justify(true)).show(|ui| self.device_menu(ui, i, !field("id").is_empty()));
+                    if primary(ui, t("Connect")).clicked() {
                         self.start_connecting(i);
                     }
                 });
@@ -457,25 +503,25 @@ impl Screens {
         ui.set_min_width(210.0);
         let d = &self.settings.devices[i];
         let (title, mac, has_passcode) = (d.title().to_string(), d.mac.clone(), d.passcode.is_some());
-        if ui.add_enabled(online, egui::Button::new("AURGA settings")).clicked() {
+        if ui.add_enabled(online, egui::Button::new(t("AURGA settings"))).clicked() {
             self.open_saved(i);
         }
-        if ui.button("Rename").clicked() {
+        if ui.button(t("Rename")).clicked() {
             self.open(Dialog::Rename { device: i, text: title });
         }
-        if ui.add_enabled(online, egui::Button::new("Wake a computer")).clicked() {
+        if ui.add_enabled(online, egui::Button::new(t("Wake a computer"))).clicked() {
             self.open(Dialog::Wake { device: i, own: mac.is_empty(), text: mac });
         }
-        if ui.add_enabled(online, egui::Button::new("Check for new firmware")).clicked() {
+        if ui.add_enabled(online, egui::Button::new(t("Check for new firmware"))).clicked() {
             self.open_firmware(i, None);
         }
-        if has_passcode && ui.button("Forget passcode").clicked() {
+        if has_passcode && ui.button(t("Forget passcode")).clicked() {
             self.settings.devices[i].passcode = None;
             self.actions.push(Action::Changed);
-            self.notify("Passcode forgotten.");
+            self.notify(t("Passcode forgotten."));
         }
         ui.separator();
-        if ui.button("Remove from the list").clicked() {
+        if ui.button(t("Remove from the list")).clicked() {
             self.open(Dialog::Remove { device: i });
         }
     }
@@ -483,64 +529,74 @@ impl Screens {
     fn settings(&mut self, ui: &mut Ui) {
         let before = self.settings.clone();
         let p = of(ui);
-        ui.heading("Settings");
+        ui.heading(t("Settings"));
         ui.add_space(8.0);
         let s = &mut self.settings;
-        section(ui, "Appearance", |ui| {
-            row(ui, "Theme", "", |ui| {
-                for (theme, name) in [(Theme::Dark, "Dark"), (Theme::Light, "Light"), (Theme::System, SAME_AS_SYSTEM)] {
+        section(ui, t("Appearance"), |ui| {
+            row(ui, t("Theme"), "", |ui| {
+                for (theme, name) in [(Theme::Dark, t("Dark")), (Theme::Light, t("Light")), (Theme::System, t(SAME_AS_SYSTEM))] {
                     ui.selectable_value(&mut s.theme, theme, name);
                 }
             });
         });
-        section(ui, "When connecting", |ui| {
-            switch_row(ui, &mut s.sound, "Play sound", "Turning it off also saves bandwidth.");
-            switch_row(ui, &mut s.input, "Send keyboard and mouse", "Turn it off to only watch.");
-            switch_row(ui, &mut s.start_full, "Start in full screen", "");
-        });
-        section(ui, "Mouse", |ui| {
-            row(ui, "Mode", "Games that turn the view with the mouse need relative.", |ui| {
-                ui.selectable_value(&mut s.relative_mouse, true, "Relative");
-                ui.selectable_value(&mut s.relative_mouse, false, "Absolute");
+        section(ui, t("Language"), |ui| {
+            row(ui, t("Language"), "", |ui| {
+                let name = |code: &str| text::LANGUAGES.iter().find(|l| l.code == code).map_or(t(SAME_AS_SYSTEM), |l| l.name);
+                egui::ComboBox::from_id_salt("language").width(180.0).height(400.0).selected_text(name(&s.language)).show_ui(ui, |ui| {
+                    for code in [""].into_iter().chain(text::LANGUAGES.iter().map(|l| l.code)) {
+                        ui.selectable_value(&mut s.language, code.into(), name(code));
+                    }
+                });
             });
-            switch_row(ui, &mut s.show_pointer, "Show this PC's pointer", "Next to the connected computer's own pointer.");
         });
-        section(ui, "Picture", |ui| {
-            row(ui, "Shape", "", |ui| {
-                egui::ComboBox::from_id_salt("shape").selected_text(SHAPES[s.shape as usize % SHAPES.len()]).show_ui(ui, |ui| {
+        section(ui, t("When connecting"), |ui| {
+            switch_row(ui, &mut s.sound, t("Play sound"), t("Turning it off also saves bandwidth."));
+            switch_row(ui, &mut s.input, t("Send keyboard and mouse"), t("Turn it off to only watch."));
+            switch_row(ui, &mut s.start_full, t("Start in full screen"), "");
+        });
+        section(ui, t("Mouse"), |ui| {
+            row(ui, t("Mode"), t("Games that turn the view with the mouse need relative."), |ui| {
+                ui.selectable_value(&mut s.relative_mouse, true, t("Relative"));
+                ui.selectable_value(&mut s.relative_mouse, false, t("Absolute"));
+            });
+            switch_row(ui, &mut s.show_pointer, t("Show this PC's pointer"), t("Next to the connected computer's own pointer."));
+        });
+        section(ui, t("Picture"), |ui| {
+            row(ui, t("Shape"), "", |ui| {
+                egui::ComboBox::from_id_salt("shape").selected_text(t(SHAPES[s.shape as usize % SHAPES.len()])).show_ui(ui, |ui| {
                     for (i, name) in SHAPES.iter().enumerate() {
-                        ui.selectable_value(&mut s.shape, i as u32, *name);
+                        ui.selectable_value(&mut s.shape, i as u32, t(name));
                     }
                 });
             });
             switch_row(
                 ui,
                 &mut s.cut_bars,
-                "Cut off black bars",
-                "Keeps the mouse in line when the computer adds bars around its desktop. Films with their own bars can confuse it.",
+                t("Cut off black bars"),
+                t("Keeps the pointer in line when the computer adds bars around its desktop. Turn it off while watching a full-screen film."),
             );
             if self.can_tear {
-                switch_row(ui, &mut s.tear, "Lowest delay in full screen", "Shows each picture at once. Fast movement may show a tear.");
+                switch_row(ui, &mut s.tear, t("Lowest delay in full screen"), t("Shows each picture at once. Fast movement may show a tear."));
             }
-            row(ui, "Decode video on", "Use the processor if the picture is broken.", |ui| {
-                ui.selectable_value(&mut s.decode_on_processor, true, "Processor");
-                ui.selectable_value(&mut s.decode_on_processor, false, "Graphics card");
+            row(ui, t("Decode video on"), t("Use the processor if the picture is broken."), |ui| {
+                ui.selectable_value(&mut s.decode_on_processor, true, t("Processor"));
+                ui.selectable_value(&mut s.decode_on_processor, false, t("Graphics card"));
             });
         });
         let mut remove = None;
-        section(ui, "Where to search", |ui| {
-            ui.label(RichText::new("This computer's own networks are always searched. Add others here, such as 192.168.2.* or 10.0.0.7.").color(p.quiet));
+        section(ui, t("Where to search"), |ui| {
+            ui.label(RichText::new(t("Your own networks are always searched. Add others here, such as 192.168.2.* or 10.0.0.7.")).color(p.quiet));
             for (i, place) in s.places.iter().enumerate() {
                 row(ui, place, "", |ui| {
-                    if ui.button("Remove").clicked() {
+                    if ui.button(t("Remove")).clicked() {
                         remove = Some(i);
                     }
                 });
             }
             ui.horizontal(|ui| {
-                let field = ui.add(field(&mut self.place).hint_text("Address or network").desired_width(240.0));
+                let field = ui.add(field(&mut self.place).hint_text(t("Address or network")).desired_width(240.0));
                 let enter = field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
-                if ui.button("Add").clicked() || enter {
+                if ui.button(t("Add")).clicked() || enter {
                     let typed = self.place.trim().to_string();
                     self.place_error = parse_place(&typed).is_none();
                     if !self.place_error {
@@ -552,45 +608,44 @@ impl Screens {
                 }
             });
             if self.place_error {
-                ui.label(RichText::new("Type four numbers, or three and a star.").color(p.bad));
+                ui.label(RichText::new(t("Type four numbers, or three and a star.")).color(p.bad));
             }
         });
         if let Some(i) = remove {
             s.places.remove(i);
         }
-        section(ui, "Updates", |ui| {
-            switch_row(ui, &mut s.check_updates, "Check when starting", "Asks GitHub for the newest version of OpenAurga.");
+        section(ui, t("Updates"), |ui| {
+            switch_row(ui, &mut s.check_updates, t("Check when starting"), t("Asks GitHub for the newest version of OpenAurga."));
             let about = match &self.update {
-                _ if self.checking_update => "Checking".into(),
+                _ if self.checking_update => t("Checking").into(),
                 None => String::new(),
-                Some(Ok(Release::Newer(v))) => format!("Version {v} is available."),
-                Some(Ok(Release::UpToDate)) => "This is the newest version.".into(),
-                Some(Ok(Release::None)) => "No version has been published yet.".into(),
-                Some(Err(e)) => format!("Couldn't check: {e}"),
+                Some(Ok(Release::Newer(v))) => tf!("Version {version} is available.", version = v),
+                Some(Ok(Release::UpToDate)) => t("This is the newest version.").into(),
+                Some(Ok(Release::None)) => t("No version has been published yet.").into(),
+                Some(Err(e)) => tf!("Couldn't check: {reason}", reason = e),
             };
             row(ui, &format!("OpenAurga {}", self.version), &about, |ui| {
-                if ui.add_enabled(!self.checking_update, egui::Button::new("Check now")).clicked() {
+                if ui.add_enabled(!self.checking_update, egui::Button::new(t("Check now"))).clicked() {
+                    self.asked = true;
                     self.actions.push(Action::CheckUpdate);
                 }
-                if let Some(Ok(Release::Newer(v))) = &self.update {
-                    if ui.button("Download").clicked() {
-                        self.actions.push(Action::OpenUpdate(v.clone()));
-                    }
+                if matches!(self.update, Some(Ok(Release::Newer(_)))) && ui.button(t("Update")).clicked() {
+                    self.offer = true;
                 }
             });
         });
-        section(ui, "Troubleshooting", |ui| {
-            switch_row(ui, &mut s.log, "Keep a log", "Never holds passcodes, typed text or pictures.");
-            row(ui, "Log file", "", |ui| {
-                if ui.button("Show in folder").clicked() {
+        section(ui, t("Troubleshooting"), |ui| {
+            switch_row(ui, &mut s.log, t("Keep a log"), t("Never holds passcodes, typed text or pictures."));
+            row(ui, t("Log file"), "", |ui| {
+                if ui.button(t("Show in folder")).clicked() {
                     self.actions.push(Action::OpenLog);
                 }
             });
         });
         let mut reset = false;
-        section(ui, "Reset", |ui| {
-            row(ui, "Reset all settings", "Your devices and their passcodes stay.", |ui| {
-                reset = ui.button("Reset").clicked();
+        section(ui, t("Reset"), |ui| {
+            row(ui, t("Reset all settings"), t("Your devices and their passcodes stay."), |ui| {
+                reset = ui.button(t("Reset")).clicked();
             });
         });
         if reset {
@@ -599,6 +654,9 @@ impl Screens {
         if self.settings.places != before.places {
             self.actions.push(Action::Search);
         }
+        if self.settings.language != before.language {
+            self.use_language();
+        }
         if self.settings != before {
             self.actions.push(Action::Changed);
         }
@@ -606,53 +664,54 @@ impl Screens {
 
     fn help(&mut self, ui: &mut Ui) {
         let p = of(ui);
-        ui.heading("Help");
+        ui.heading(t("Help"));
         ui.add_space(8.0);
-        section(ui, "While connected", |ui| {
+        section(ui, t("While connected"), |ui| {
             for (keys, what) in [
-                ("Ctrl + right-click", "Open the menu. In relative mouse mode this also frees your pointer."),
-                ("Ctrl + Alt + Enter", "Full screen on or off"),
-                ("Ctrl + Alt + End", "Send Ctrl+Alt+Del"),
+                (t("Ctrl + right-click"), t("Open the menu. In relative mouse mode this also frees your pointer.")),
+                (t("Ctrl + Alt + Enter"), t("Full screen on or off")),
+                (t("Ctrl + Alt + End"), t("Send Ctrl+Alt+Del")),
             ] {
                 ui.horizontal(|ui| {
                     let keys = egui::Label::new(RichText::new(keys).family(look::bold()));
-                    ui.allocate_ui_with_layout(vec2(170.0, 20.0), Layout::left_to_right(Align::Center), |ui| {
+                    ui.allocate_ui_with_layout(vec2(170.0, 20.0), if text::right_to_left() { Layout::right_to_left(Align::Center) } else { Layout::left_to_right(Align::Center) }, |ui| {
                         ui.set_min_width(170.0);
                         ui.add(keys);
                     });
                     ui.add(egui::Label::new(what).wrap());
                 });
             }
-            ui.label(RichText::new("In full screen, the Windows key and Alt+Tab go to the connected computer.").color(p.quiet));
+            ui.label(RichText::new(t("In full screen, the Windows key and Alt+Tab go to the connected computer.")).color(p.quiet));
         });
-        section(ui, "If something isn't right", |ui| {
+        section(ui, t("If something isn't right"), |ui| {
             for (problem, answer) in [
-                ("The AURGA isn't found", "Check that it has power and is on this network, then add it by its address. If it's new, or not on your WiFi yet, choose \"Set up by Bluetooth\"."),
-                ("You need to get into the BIOS", "Restart the computer, then choose its key under \"Keep pressing\" in the menu."),
-                ("The mouse stops short of the edges", "Turn on \"Cut off black bars\". If a film is playing, turn it off instead."),
-                ("The picture is slow or breaks up", "Choose a lower network bandwidth in the menu, or move the AURGA closer to the router."),
-                ("Pasted text is missing letters", "The AURGA types text on the connected computer and only knows plain English characters."),
+                (t("The AURGA isn't found"), t("Check that it has power and is on your network, then add it by its address. If it's new, or not on your Wi-Fi yet, choose \"Set up by Bluetooth\".")),
+                (t("Getting into the BIOS"), t("Restart the computer, then choose its key under \"Keep pressing\" in the menu.")),
+                (t("The pointer stops short of the edges"), t("Turn on \"Cut off black bars\". If a film is playing, turn it off instead.")),
+                (t("The picture is slow or breaks up"), t("Choose a lower network bandwidth in the menu, or move the AURGA closer to the router.")),
+                (t("Typed text is missing letters"), t("The AURGA types text on the connected computer and only knows plain English characters.")),
             ] {
                 ui.label(RichText::new(problem).family(look::bold()));
                 ui.add(egui::Label::new(RichText::new(answer).color(p.quiet)).wrap());
                 ui.add_space(4.0);
             }
         });
-        section(ui, "About", |ui| {
+        section(ui, t("About"), |ui| {
             ui.add(
-                egui::Label::new(format!(
-                    "OpenAurga {}. An independent client for AURGA Viewer, not made or supported by AURGA. It works on your local network and doesn't use an AURGA account.",
-                    self.version
+                egui::Label::new(tf!(
+                    "OpenAurga {version}. An independent client for AURGA Viewer, not made or supported by AURGA. It works on your local network and doesn't use an AURGA account.",
+                    version = self.version
                 ))
                 .wrap(),
             );
             ui.add(
-                egui::Label::new(
-                    "Copyright © 2026 the OpenAurga contributors. This is free software under the GNU General Public License version 3, and comes with no warranty. You may share and change it under that licence if you credit OpenAurga. The files that come with the program have the details.",
-                )
+                egui::Label::new([
+                    t("Copyright © 2026 the OpenAurga contributors. This is free software under the GNU General Public License version 3, and comes with no warranty. You may share and change it under that licence if you credit OpenAurga."),
+                    t("The files that come with the program have the details."),
+                ].join(" "))
                 .wrap(),
             );
-            ui.add(egui::Label::new("Source code: github.com/yotoprules/OpenAurga").wrap());
+            ui.add(egui::Label::new(tf!("Source code: {address}", address = "github.com/yotoprules/OpenAurga")).wrap());
         });
     }
 
@@ -667,9 +726,9 @@ impl Screens {
         let frame = egui::Frame::popup(ui.style()).inner_margin(24.0).corner_radius(14.0);
         let modal = egui::Modal::new(egui::Id::unique("dialog")).frame(frame).show(ui.ctx(), |ui| {
             ui.set_width(380.0);
-            match &mut dialog {
+            ui.with_layout(look::down(), |ui| match &mut dialog {
                 Dialog::Passcode { device, text, remember, show, error } => {
-                    title(ui, &format!("Passcode for {}", title_of(&self.settings, *device)));
+                    title(ui, &tf!("Passcode for {name}", name = title_of(&self.settings, *device)));
                     let r = ui.add(field(text).password(!*show).char_limit(MAX_PASSCODE).desired_width(f32::INFINITY));
                     if focus {
                         r.request_focus();
@@ -677,10 +736,10 @@ impl Screens {
                     if let Some(e) = error {
                         ui.label(RichText::new(e.as_str()).color(p.bad));
                     }
-                    ui.checkbox(show, "Show the passcode");
-                    ui.checkbox(remember, "Remember it on this PC");
+                    ui.checkbox(show, t("Show the passcode"));
+                    ui.checkbox(remember, t("Remember it on this device"));
                     let ready = !text.is_empty();
-                    match buttons(ui, "Connect", ready, enter) {
+                    match buttons(ui, t("Connect"), ready, enter) {
                         Choice::Yes => {
                             keep = false;
                             self.connect(*device, std::mem::take(text), *remember);
@@ -690,21 +749,21 @@ impl Screens {
                     }
                 }
                 Dialog::Connecting { device } => {
-                    title(ui, &format!("Connecting to {}", title_of(&self.settings, *device)));
+                    title(ui, &tf!("Connecting to {name}", name = title_of(&self.settings, *device)));
                     ui.horizontal(|ui| {
                         ui.add(egui::Spinner::new().size(20.0).color(p.accent_text));
-                        ui.label(RichText::new("This usually takes a second.").color(p.quiet));
+                        ui.label(RichText::new(t("This usually takes a second.")).color(p.quiet));
                     });
                     ui.add_space(10.0);
-                    ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
-                        if ui.button("Cancel").clicked() {
+                    ui.with_layout(look::from_end(Align::Min), |ui| {
+                        if ui.button(t("Cancel")).clicked() {
                             keep = false;
                         }
                     });
                 }
                 Dialog::Add { text, error } => {
-                    title(ui, "Add by address");
-                    ui.add(egui::Label::new(RichText::new("Your router's list of devices shows the AURGA's address.").color(p.quiet)).wrap());
+                    title(ui, t("Add by address"));
+                    ui.add(egui::Label::new(RichText::new(t("Your router's list of devices shows the AURGA's address.")).color(p.quiet)).wrap());
                     let r = ui.add(field(text).hint_text("192.168.1.20").desired_width(f32::INFINITY));
                     if focus {
                         r.request_focus();
@@ -712,11 +771,11 @@ impl Screens {
                     if let Some(e) = error {
                         ui.label(RichText::new(*e).color(p.bad));
                     }
-                    match buttons(ui, "Add", !text.trim().is_empty(), enter) {
+                    match buttons(ui, t("Add"), !text.trim().is_empty(), enter) {
                         Choice::Yes => match text.trim().parse::<std::net::Ipv4Addr>() {
-                            Err(_) => *error = Some("Type the address as four numbers, such as 192.168.1.20."),
+                            Err(_) => *error = Some(t("Type the address as four numbers, such as 192.168.1.20.")),
                             Ok(ip) if self.settings.devices.iter().any(|d| d.ip == ip.to_string()) => {
-                                *error = Some("That address is already in the list.");
+                                *error = Some(t("That address is already in the list."));
                             }
                             Ok(ip) => {
                                 keep = false;
@@ -729,13 +788,13 @@ impl Screens {
                     }
                 }
                 Dialog::Rename { device, text } => {
-                    title(ui, "Rename");
-                    ui.label(RichText::new("The name is only used on this PC.").color(p.quiet));
+                    title(ui, t("Rename"));
+                    ui.label(RichText::new(t("The name is only used in this app.")).color(p.quiet));
                     let r = ui.add(field(text).char_limit(40).desired_width(f32::INFINITY));
                     if focus {
                         r.request_focus();
                     }
-                    match buttons(ui, "Rename", true, enter) {
+                    match buttons(ui, t("Rename"), true, enter) {
                         Choice::Yes => {
                             keep = false;
                             let d = &mut self.settings.devices[*device];
@@ -748,17 +807,17 @@ impl Screens {
                     }
                 }
                 Dialog::Wake { device, text, own } => {
-                    title(ui, "Wake a computer");
-                    let about = "The AURGA sends a Wake on LAN signal to a computer on its network. That computer must have Wake on LAN turned on.";
+                    title(ui, t("Wake a computer"));
+                    let about = t("The AURGA sends a Wake on LAN signal to a computer on its network. That computer must have Wake on LAN turned on.");
                     ui.add(egui::Label::new(RichText::new(about).color(p.quiet)).wrap());
-                    ui.radio_value(own, true, "The computer set up in the AURGA's settings");
-                    ui.radio_value(own, false, "Another computer, by its MAC address");
+                    ui.radio_value(own, true, t("The computer set up in the AURGA's settings"));
+                    ui.radio_value(own, false, t("Another computer, by its MAC address"));
                     let mac = parse_mac(text);
                     ui.add_enabled(!*own, field(text).hint_text("00:11:22:33:44:55").desired_width(f32::INFINITY));
                     if !*own && !text.is_empty() && mac.is_none() {
-                        ui.label(RichText::new("A MAC address has twelve digits, 0 to 9 and A to F.").color(p.quiet));
+                        ui.label(RichText::new(t("A MAC address has twelve digits, 0 to 9 and A to F.")).color(p.quiet));
                     }
-                    match buttons(ui, "Wake", *own || mac.is_some(), enter) {
+                    match buttons(ui, t("Wake"), *own || mac.is_some(), enter) {
                         Choice::Yes => {
                             keep = false;
                             if !*own {
@@ -777,75 +836,75 @@ impl Screens {
                     let wrap = |t: &str, color| egui::Label::new(RichText::new(t).color(color)).wrap();
                     match install {
                         Some(Install::Going(step)) => {
-                            title(ui, "Installing firmware");
+                            title(ui, t("Installing firmware"));
                             let (what, percent) = match step {
-                                Step::Downloading(n) => ("Downloading it from aurga.com", *n),
-                                Step::Sending(n) => ("Sending it to your AURGA", *n),
-                                Step::Installing(100) => ("Waiting for your AURGA to come back", 100),
-                                Step::Installing(n) => ("Your AURGA is installing it", *n),
+                                Step::Downloading(n) => (t("Downloading it from aurga.com"), *n),
+                                Step::Sending(n) => (t("Sending it to your AURGA"), *n),
+                                Step::Installing(100) => (t("Waiting for your AURGA to come back"), 100),
+                                Step::Installing(n) => (t("Your AURGA is installing it"), *n),
                             };
                             ui.label(what);
                             ui.add(egui::ProgressBar::new(f32::from(percent) / 100.0).fill(p.accent).desired_height(8.0));
-                            ui.add(wrap("Keep the AURGA plugged in, and keep this window open.", p.bad));
+                            ui.add(wrap(t("Keep the AURGA plugged in, and keep this app open."), p.bad));
                         }
                         Some(Install::Over(result)) => {
-                            title(ui, if result.is_ok() { "Firmware installed" } else { "The firmware wasn't installed" });
+                            title(ui, if result.is_ok() { t("Firmware installed") } else { t("The firmware wasn't installed") });
                             match result {
-                                Ok(n) => ui.add(wrap(&format!("Your AURGA is back and runs build {n}."), p.good)),
+                                Ok(n) => ui.add(wrap(&tf!("Your AURGA is back and runs build {n}.", n), p.good)),
                                 Err(Failure::Before(why)) => {
                                     let why = match why {
-                                        Problem::Passcode => "the passcode wasn't accepted",
-                                        Problem::Other(e) => e.trim_end_matches('.'),
+                                        Problem::Passcode => t("the passcode wasn't accepted"),
+                                        Problem::Other(e) => e.trim_end_matches(['.', '。', '।']),
                                     };
-                                    ui.add(wrap(&format!("It stopped before anything was sent: {why}. Nothing was changed on your AURGA."), p.text))
+                                    ui.add(wrap(&tf!("It stopped before anything was sent: {reason}. Nothing was changed on your AURGA.", reason = why), p.text))
                                 }
                                 Err(Failure::Unclear(e)) => {
-                                    title(ui, "It isn't certain what happened");
+                                    title(ui, t("It isn't certain what happened"));
                                     ui.add(wrap(e, p.bad))
                                 }
                             };
                             keep = !close_button(ui, enter);
                         }
                         None => {
-                            title(ui, "Firmware");
-                            ui.label(if build > 0 { format!("Installed: build {build}") } else { "The installed build isn't known.".into() });
+                            title(ui, t("Firmware"));
+                            ui.label(if build > 0 { tf!("Installed: build {build}", build) } else { t("The installed build isn't known.").into() });
                             let newer = match latest {
                                 None => {
                                     ui.horizontal(|ui| {
                                         ui.add(egui::Spinner::new().size(16.0).color(p.quiet));
-                                        ui.label(RichText::new("Asking aurga.com for the newest version").color(p.quiet));
+                                        ui.label(RichText::new(t("Asking aurga.com for the newest version")).color(p.quiet));
                                     });
                                     false
                                 }
                                 Some(Ok(n)) if *n > build && build > 0 => {
-                                    ui.label(RichText::new(format!("Newer firmware is available: build {n}")).family(look::bold()));
+                                    ui.label(RichText::new(tf!("Newer firmware is available: build {n}", n)).family(look::bold()));
                                     true
                                 }
                                 Some(Ok(n)) if build == 0 => {
-                                    ui.label(format!("The newest is build {n}."));
+                                    ui.label(tf!("The newest is build {n}.", n));
                                     false
                                 }
                                 Some(Ok(_)) => {
-                                    ui.label(RichText::new("Your AURGA is up to date.").color(p.good));
+                                    ui.label(RichText::new(t("Your AURGA is up to date.")).color(p.good));
                                     false
                                 }
                                 Some(Err(e)) => {
-                                    ui.add(wrap(&format!("Couldn't check: {e}"), p.bad));
+                                    ui.add(wrap(&tf!("Couldn't check: {reason}", reason = e), p.bad));
                                     false
                                 }
                             };
                             if newer {
                                 ui.add_space(4.0);
-                                ui.label(RichText::new("This can break your AURGA").family(look::bold()).color(p.bad));
-                                ui.add(wrap(FIRMWARE_RISK, p.text));
-                                ui.add(wrap(FIRMWARE_ADVICE, p.quiet));
+                                ui.label(RichText::new(t("This can break your AURGA")).family(look::bold()).color(p.bad));
+                                ui.add(wrap(t(FIRMWARE_RISK), p.text));
+                                ui.add(wrap(t(FIRMWARE_ADVICE), p.quiet));
                                 if *ask_passcode {
-                                    ui.add(field(passcode).password(true).hint_text("The AURGA's passcode, or nothing if it has none").char_limit(MAX_PASSCODE).desired_width(f32::INFINITY));
+                                    ui.add(field(passcode).password(true).hint_text(t("Passcode, if it has one")).char_limit(MAX_PASSCODE).desired_width(f32::INFINITY));
                                 }
-                                ui.checkbox(understood, "I understand that my AURGA could stop working for good");
+                                ui.checkbox(understood, t("I understand that my AURGA could stop working for good"));
                                 let ready = *understood;
                                 // Enter doesn't start this.
-                                match buttons(ui, "Install", ready, false) {
+                                match buttons(ui, t("Install"), ready, false) {
                                     Choice::Yes => {
                                         // The page of this device would be out of date afterwards.
                                         self.close_settings();
@@ -879,7 +938,7 @@ impl Screens {
                     match device::join_dialog(ui, join, *hidden, *secured, fixed, address, show, *network, error, focus, enter) {
                         Some(Some(j)) => {
                             keep = false;
-                            let busy = format!("Joining {}, which can take half a minute", j.name);
+                            let busy = tf!("Joining {name}, which can take half a minute", name = j.name);
                             self.go_ahead(Op::Join(j), busy);
                         }
                         Some(None) => keep = false,
@@ -887,9 +946,9 @@ impl Screens {
                     }
                 }
                 Dialog::Remove { device } => {
-                    title(ui, &format!("Remove {}?", title_of(&self.settings, *device)));
-                    ui.add(egui::Label::new("Its name and passcode are forgotten. It appears again when a search finds it.").wrap());
-                    match buttons(ui, "Remove", true, enter) {
+                    title(ui, &tf!("Remove {name}?", name = title_of(&self.settings, *device)));
+                    ui.add(egui::Label::new(t("Its name and passcode are forgotten. It appears again when a search finds it.")).wrap());
+                    match buttons(ui, t("Remove"), true, enter) {
                         Choice::Yes => {
                             keep = false;
                             self.settings.devices.remove(*device);
@@ -899,16 +958,18 @@ impl Screens {
                         Choice::None => {}
                     }
                 }
+                Dialog::Update { version, progress } => keep = self.update_dialog(ui, version, progress),
                 Dialog::Reset => {
-                    title(ui, "Reset all settings?");
-                    ui.add(egui::Label::new("Everything on the Settings page goes back to how it started, including the places to search.").wrap());
-                    match buttons(ui, "Reset", true, enter) {
+                    title(ui, t("Reset all settings?"));
+                    ui.add(egui::Label::new(t("All settings of this app go back to how they started, including the places to search.")).wrap());
+                    match buttons(ui, t("Reset"), true, enter) {
                         Choice::Yes => {
                             keep = false;
                             let devices = std::mem::take(&mut self.settings.devices);
                             self.settings = Settings { devices, ..Default::default() };
+                            self.use_language();
                             self.actions.push(Action::Changed);
-                            self.notify("Settings reset.");
+                            self.notify(t("Settings reset."));
                         }
                         Choice::No => keep = false,
                         Choice::None => {}
@@ -919,12 +980,15 @@ impl Screens {
                     ui.add(egui::Label::new(text.as_str()).wrap());
                     keep = !close_button(ui, enter);
                 }
-            }
+            });
         });
         let connecting = matches!(dialog, Dialog::Connecting { .. });
         // A click beside the dialog must not throw away a login that is under way.
         let escape = ui.input(|i| i.key_pressed(egui::Key::Escape));
-        let installing = matches!(dialog, Dialog::Firmware { install: Some(Install::Going(_)), .. });
+        let installing = matches!(
+            dialog,
+            Dialog::Firmware { install: Some(Install::Going(_)), .. } | Dialog::Update { progress: Progress::Going(..), .. }
+        );
         if !installing && if connecting { escape } else { modal.should_close() } {
             keep = false;
         }
@@ -939,6 +1003,89 @@ impl Screens {
         }
     }
 
+    /// Returns whether the dialog stays open.
+    fn update_dialog(&mut self, ui: &mut Ui, version: &str, progress: &mut Progress) -> bool {
+        let p = of(ui);
+        let mut keep = true;
+        match progress {
+            Progress::Asking => {
+                title(ui, &tf!("OpenAurga {version} is available", version));
+                let how = if self.can_update {
+                    t("It is downloaded from GitHub and installed, and then OpenAurga starts again. Your devices and settings stay.")
+                } else {
+                    t("This copy can't update itself, so the page with the downloads opens in your browser.")
+                };
+                ui.label(RichText::new(tf!("You have {version}.", version = self.version)).color(p.quiet));
+                ui.add(egui::Label::new(how).wrap());
+                if ui.link(t("What's new")).clicked() {
+                    self.actions.push(Action::OpenUpdate(version.into()));
+                }
+                ui.add_space(10.0);
+                ui.horizontal(|ui| {
+                    if ui.button(t("Skip this version")).clicked() {
+                        keep = false;
+                        self.settings.skip_update = version.into();
+                        self.actions.push(Action::Changed);
+                    }
+                    // Enter doesn't start this, because the question comes up by itself.
+                    ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+                        if primary(ui, if self.can_update { t("Update") } else { t("Download") }).clicked() {
+                            self.start_update(version, progress, &mut keep);
+                        }
+                        if ui.button(t("Later")).clicked() {
+                            keep = false;
+                        }
+                    });
+                });
+            }
+            Progress::Going(going, step) => {
+                title(ui, &tf!("Updating to {version}", version));
+                let (what, percent) = match step {
+                    update::Step::Downloading(n) => (t("Downloading it from GitHub"), *n),
+                    update::Step::Installing => (t("Installing it. OpenAurga then starts again."), 100),
+                };
+                ui.label(what);
+                ui.add(egui::ProgressBar::new(f32::from(percent) / 100.0).fill(p.accent).desired_height(8.0));
+                ui.add_space(10.0);
+                ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+                    let can = *step != update::Step::Installing;
+                    if ui.add_enabled(can, egui::Button::new(t("Cancel"))).clicked() {
+                        keep = !going.cancel();
+                    }
+                });
+            }
+            Progress::Failed(why) => {
+                title(ui, t("The update wasn't installed"));
+                ui.add(egui::Label::new(RichText::new(tf!("It stopped: {reason}", reason = why)).color(p.bad)).wrap());
+                ui.add(egui::Label::new(tf!("You still have version {version}. You can also download the new one yourself.", version = self.version)).wrap());
+                ui.add_space(10.0);
+                ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+                    if primary(ui, t("Try again")).clicked() {
+                        self.start_update(version, progress, &mut keep);
+                    }
+                    if ui.button(t("Open the download page")).clicked() {
+                        keep = false;
+                        self.actions.push(Action::OpenUpdate(version.into()));
+                    }
+                    if ui.button(t("Close")).clicked() {
+                        keep = false;
+                    }
+                });
+            }
+        }
+        keep
+    }
+
+    fn start_update(&mut self, version: &str, progress: &mut Progress, keep: &mut bool) {
+        if !self.can_update {
+            *keep = false;
+            return self.actions.push(Action::OpenUpdate(version.into()));
+        }
+        let going = Going::default();
+        self.actions.push(Action::InstallUpdate { version: version.into(), going: going.clone() });
+        *progress = Progress::Going(going, update::Step::Downloading(0));
+    }
+
     fn show_notice(&mut self, ui: &mut Ui) {
         let Some((text, since)) = &self.notice else { return };
         let Some(left) = NOTICE_TIME.checked_sub(since.elapsed()) else {
@@ -947,7 +1094,7 @@ impl Screens {
         };
         ui.ctx().request_repaint_after(left);
         egui::Area::new(egui::Id::unique("notice"))
-            .anchor(egui::Align2::CENTER_BOTTOM, vec2(98.0, -22.0))
+            .anchor(egui::Align2::CENTER_BOTTOM, vec2(if text::right_to_left() { -98.0 } else { 98.0 }, -22.0))
             .order(egui::Order::Foreground)
             .interactable(false)
             .show(ui.ctx(), |ui| {
@@ -976,9 +1123,9 @@ fn field(text: &mut String) -> egui::TextEdit<'_> {
 
 fn buttons(ui: &mut Ui, yes: &str, ready: bool, enter: bool) -> Choice {
     ui.add_space(10.0);
-    ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+    ui.with_layout(look::from_end(Align::Min), |ui| {
         let clicked = ui.add_enabled_ui(ready, |ui| primary(ui, yes)).inner.clicked();
-        if ui.button("Cancel").clicked() {
+        if ui.button(t("Cancel")).clicked() {
             Choice::No
         } else if clicked || (enter && ready) {
             Choice::Yes
@@ -991,7 +1138,7 @@ fn buttons(ui: &mut Ui, yes: &str, ready: bool, enter: bool) -> Choice {
 
 fn close_button(ui: &mut Ui, enter: bool) -> bool {
     ui.add_space(10.0);
-    ui.with_layout(Layout::right_to_left(Align::Min), |ui| primary(ui, "Close").clicked()).inner || enter
+    ui.with_layout(look::from_end(Align::Min), |ui| primary(ui, t("Close")).clicked()).inner || enter
 }
 
 fn primary(ui: &mut Ui, text: &str) -> egui::Response {
@@ -1034,7 +1181,7 @@ fn row(ui: &mut Ui, name: &str, about: &str, control: impl FnOnce(&mut Ui)) {
     let p = of(ui);
     ui.horizontal(|ui| {
         let width = ui.available_width();
-        ui.vertical(|ui| {
+        ui.with_layout(look::down(), |ui| {
             ui.spacing_mut().item_spacing.y = 1.0;
             ui.set_width((width * 0.58).max(160.0));
             if about.is_empty() {
@@ -1045,7 +1192,7 @@ fn row(ui: &mut Ui, name: &str, about: &str, control: impl FnOnce(&mut Ui)) {
                 ui.add(egui::Label::new(RichText::new(about).color(p.quiet).small()).wrap());
             }
         });
-        ui.with_layout(Layout::right_to_left(Align::Center), control);
+        ui.with_layout(look::from_end(Align::Center), control);
     });
 }
 
@@ -1141,6 +1288,52 @@ mod tests {
     }
 
     #[test]
+    fn a_new_version_is_offered_once_and_not_in_the_way() {
+        let newer = || Ok(Release::Newer("9.0.0".into()));
+        let offered = |s: &Screens| matches!(&s.dialog, Some(Dialog::Update { .. }));
+        let mut s = screens(Vec::new());
+        s.open(Dialog::Reset);
+        s.update_checked(newer());
+        draw(&mut s);
+        assert!(matches!(s.dialog, Some(Dialog::Reset)));
+        s.dialog = None;
+        s.page = Page::Nearby;
+        s.offer_update();
+        assert!(!offered(&s));
+        s.page = Page::Devices;
+        draw(&mut s);
+        assert!(offered(&s));
+        s.dialog = None;
+        draw(&mut s);
+        assert!(!offered(&s));
+        // A skipped version only comes up when the user asks.
+        s.settings.skip_update = "9.0.0".into();
+        s.update_checked(newer());
+        draw(&mut s);
+        assert!(!offered(&s));
+        s.asked = true;
+        s.update_checked(newer());
+        draw(&mut s);
+        assert!(offered(&s));
+    }
+
+    #[test]
+    fn reports_of_a_cancelled_update_are_ignored() {
+        let mut s = screens(Vec::new());
+        let (old, new) = (Going::default(), Going::default());
+        let step = update::Step::Downloading(1);
+        s.open(Dialog::Update { version: "9.0.0".into(), progress: Progress::Going(new.clone(), step) });
+        s.update_failed(&old, "x".into());
+        s.update_step(&old, update::Step::Installing);
+        assert!(matches!(&s.dialog, Some(Dialog::Update { progress: Progress::Going(_, now), .. }) if *now == step));
+        assert!(!s.installing());
+        s.update_step(&new, update::Step::Installing);
+        assert!(s.installing());
+        s.update_failed(&new, "x".into());
+        assert!(!s.installing());
+    }
+
+    #[test]
     fn every_page_and_dialog_draws() {
         let mut s = screens(Vec::new());
         draw(&mut s);
@@ -1181,6 +1374,9 @@ mod tests {
                 error: Some("x"),
             },
             Dialog::Remove { device: 0 },
+            Dialog::Update { version: "9.0.0".into(), progress: Progress::Asking },
+            Dialog::Update { version: "9.0.0".into(), progress: Progress::Going(Going::default(), update::Step::Downloading(5)) },
+            Dialog::Update { version: "9.0.0".into(), progress: Progress::Failed("x".into()) },
             Dialog::Reset,
             Dialog::Message { title: text(), text: text() },
         ] {

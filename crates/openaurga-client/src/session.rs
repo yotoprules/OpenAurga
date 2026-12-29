@@ -1,3 +1,4 @@
+use openaurga_text::{t, tf};
 use crate::discover::{discover, nearby};
 use crate::input::{InputEvent, InputQueue};
 use crate::link::{Datagram, Incoming, Link};
@@ -159,7 +160,7 @@ impl Worker {
     fn log_in(&mut self) {
         let mut nonce = [0u8; 16];
         if getrandom::getrandom(&mut nonce).is_err() {
-            return self.set_state(State::Failed("The system did not provide random numbers.".into()));
+            return self.set_state(State::Failed(t("The system did not provide random numbers.").into()));
         }
         let Some(body) = handshake(&self.target.passcode, nonce) else {
             return self.set_state(State::PasscodeNeeded { wrong: true });
@@ -179,7 +180,7 @@ impl Worker {
         self.failed_logins += 1;
         self.search();
         if !self.ever_connected && self.failed_logins >= 2 {
-            return self.set_state(State::Failed("The AURGA did not answer. Check that it is on and on this network.".into()));
+            return self.set_state(State::Failed(t("The AURGA did not answer. Check that it is on and on this network.").into()));
         }
         self.log_in();
     }
@@ -388,9 +389,9 @@ impl Worker {
                 self.set_state(State::PasscodeNeeded { wrong: !self.target.passcode.is_empty() })
             }
             Some(HandshakeReply::AccountNeeded) => {
-                self.set_state(State::Failed("This AURGA only accepts its owner's AURGA account, which isn't supported.".into()))
+                self.set_state(State::Failed(t("This AURGA only accepts its owner's AURGA account, which isn't supported.").into()))
             }
-            Some(HandshakeReply::Unknown(n)) => self.set_state(State::Failed(format!("The AURGA refused the login (status {n})."))),
+            Some(HandshakeReply::Unknown(n)) => self.set_state(State::Failed(tf!("The AURGA refused the login (status {n}).", n))),
             None => self.log_in(),
         }
     }

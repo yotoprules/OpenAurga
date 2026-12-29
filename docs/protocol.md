@@ -136,7 +136,7 @@ Type 8, payload 65 bytes, zero-filled: a command byte, then its arguments.
 | 0 | video on or off | 1 byte |
 | 1 | audio on or off | 1 byte |
 | 2 | input on or off | 1 byte |
-| 3 | video quality | 1 byte, 0 to 3. Android calls these basic to ultra high; Windows calls them Internet, Streaming, HD and Game |
+| 3 | video quality | 1 byte, 0 to 3. Android calls these basic to ultra high; Windows calls them Internet, Streaming, HD and Game. The device then starts its stream anew, see type 20 |
 | 4 | frame rate | 1 byte; the legacy client offers 0 (automatic), 30 and 60 |
 | 5 | refresh | none; asks for a fresh picture (gives a keyframe) |
 | 6 | resolution | width, height, screen width, screen height, 2 bytes each |
@@ -188,7 +188,7 @@ Payload is four 32-bit values: capture, encoder, encoder to network, network. Th
 
 ### HDMI change, type 20
 
-`packetId` 1 means a signal is present and the payload holds new parameter sets. Anything else means no signal.
+`packetId` 1 means a signal is present and the payload holds new parameter sets. Anything else means no signal. The device also sends this after a new video quality, with the same parameter sets as before. A decoder can go on with the next keyframe then.
 
 ## Audio
 
@@ -264,4 +264,5 @@ Firmware 5.0.0.0 with a 1920 x 1080 signal, over the local network.
 - **Frame reordering isn't limited in the stream**, so a decoder may hold back several frames. Adding `max_num_reorder_frames` = 0 to the parameter sets before decoding avoids that.
 - **Mouse reports must be paced.** The device confirms each one in about 2 ms but passes them on more slowly and queues the rest. Sending about 500 a second makes the pointer lag further and further behind. One every 12 ms works well.
 - **Mouse positions cover the desktop, not the picture.** The device sends the whole HDMI signal. If the computer adds black bars around its desktop, measure positions from the edges of the desktop inside them.
+- **Complex scenes drop frames.** At quality 2 the stream levels off near 5.5 Mbit/s, and the device leaves out up to 15% of the frames. Their numbers have no gaps, so only the frame rate shows it.
 - **Not tried yet:** H.265, and whether command 4 can lower the frame rate.

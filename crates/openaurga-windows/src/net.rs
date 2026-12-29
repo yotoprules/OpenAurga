@@ -1,5 +1,6 @@
 //! Asks AURGA's website for the newest firmware and GitHub for the newest version of this program.
 
+use openaurga_text::{t, tf};
 use openaurga_ui::update::{self, Release};
 use windows::core::{w, Result, HSTRING, PCWSTR};
 use windows::Win32::Networking::WinHttp::*;
@@ -22,9 +23,9 @@ impl Drop for Handle {
 
 /// The build number of the newest firmware.
 pub fn newest_firmware() -> std::result::Result<u64, String> {
-    let (_, text) = fetch("www.aurga.com", "/fw/latest.txt").map_err(|e| no_answer("AURGA's website", &e))?;
+    let (_, text) = fetch("www.aurga.com", "/fw/latest.txt").map_err(|e| no_answer(t("AURGA's website"), &e))?;
     // The file holds the build number and a checksum, with a bar in between.
-    text.split('|').next().and_then(|n| n.trim().parse().ok()).ok_or_else(|| "the website sent something unexpected.".into())
+    text.split('|').next().and_then(|n| n.trim().parse().ok()).ok_or_else(|| tf!("{who} sent something unexpected.", who = t("AURGA's website")).into())
 }
 
 pub fn newest_release(running: &str) -> std::result::Result<Release, String> {
@@ -33,19 +34,28 @@ pub fn newest_release(running: &str) -> std::result::Result<Release, String> {
         200 => update::compare(&text, running),
         // Also what GitHub says while the repository is private.
         404 => Ok(Release::None),
-        n => Err(format!("GitHub refused the request (error {n}).")),
+        n => Err(tf!("{who} refused the request (error {status})", who = "GitHub", status = n)),
     }
 }
 
 /// Windows has no texts for these errors, so the number is all there is.
 fn no_answer(who: &str, e: &windows::core::Error) -> String {
-    format!("{who} didn't answer (error {}).", e.code().0 & 0xffff)
+    tf!("{who} didn't answer ({reason}).", who, reason = tf!("error {n}", n = e.code().0 & 0xffff))
 }
 
 /// Gets a file for the firmware update.
 pub fn fetch_large(host: &str, path: &str, progress: &mut dyn FnMut(u8)) -> std::result::Result<Vec<u8>, String> {
-    let (status, data) = get(host, path, openaurga_client::firmware::MAX_IMAGE, progress).map_err(|e| no_answer("AURGA's website", &e))?;
-    if status == 200 { Ok(data) } else { Err(format!("AURGA's website refused the request (error {status})")) }
+    fetch_file(t("AURGA's website"), host, path, openaurga_client::firmware::MAX_IMAGE, progress)
+}
+
+/// Gets a file of a new version of this program.
+pub fn fetch_update(host: &str, path: &str, progress: &mut dyn FnMut(u8)) -> std::result::Result<Vec<u8>, String> {
+    fetch_file("GitHub", host, path, update::MAX_FILE, progress)
+}
+
+fn fetch_file(who: &str, host: &str, path: &str, most: usize, progress: &mut dyn FnMut(u8)) -> std::result::Result<Vec<u8>, String> {
+    let (status, data) = get(host, path, most, progress).map_err(|e| no_answer(who, &e))?;
+    if status == 200 { Ok(data) } else { Err(tf!("{who} refused the request (error {status})", who, status)) }
 }
 
 /// Gets a small file. Returns the status and the text.

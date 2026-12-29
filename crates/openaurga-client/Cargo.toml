@@ -8,6 +8,7 @@ description = "Finds an AURGA Viewer, keeps a session with it and hands out vide
 
 [dependencies]
 openaurga-proto = { path = "../openaurga-proto" }
+openaurga-text = { path = "../openaurga-text" }
 getrandom = "0.2"
 if-addrs = "0.13"
 socket2 = "0.5"

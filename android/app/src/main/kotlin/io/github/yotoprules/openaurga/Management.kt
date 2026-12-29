@@ -16,20 +16,23 @@ data class Config(
     companion object {
         fun of(t: List<String>) = Config(t[0], t[1], t[2], t[3], t[4], t[5] == "1", t[6], t[7])
 
+        /** Whether the AURGA restarts to use the new settings. */
+        fun restarts(a: Config, b: Config) = a.name != b.name || a.hotspotPassword != b.hotspotPassword || a.country != b.country
+
         /** What saving does that the user may not expect. */
         fun risks(a: Config, b: Config): List<String> = buildList {
             if (a.passcode != b.passcode) {
                 add(
-                    if (b.passcode.isEmpty()) "The passcode is removed. Everyone on the same network can then see and control the connected computer."
-                    else "The new passcode counts from now on, for every app and device that connects. Make a note of it, because this app can't recover a forgotten one.",
+                    if (b.passcode.isEmpty()) t("The passcode is removed. Everyone on the same network can then see and control the connected computer.")
+                    else t("The new passcode counts from now on, for every app and device that connects. Make a note of it, because this app can't recover a forgotten one."),
                 )
             }
             if (a.hotspotPassword != b.hotspotPassword) {
-                add(if (b.hotspotPassword.isEmpty()) "The hotspot is open, so anyone nearby can join it." else "Everything that uses the AURGA's hotspot needs its new password.")
+                add(if (b.hotspotPassword.isEmpty()) t("The hotspot is open, so anyone nearby can join it.") else t("Everything that uses the AURGA's hotspot needs its new password."))
             }
-            if (a.name != b.name) add("The AURGA's hotspot is then called \"${b.name}\".")
-            if (!a.autoOff && b.autoOff) add("The hotspot turns off while the AURGA is on your Wi-Fi, so only Wi-Fi and Bluetooth are left to reach it.")
-            if (a.name != b.name || a.hotspotPassword != b.hotspotPassword || a.country != b.country) add("The AURGA restarts, which takes about a minute.")
+            if (a.name != b.name) add(t("The AURGA's hotspot is then called \"{name}\".", "name" to b.name))
+            if (!a.autoOff && b.autoOff) add(t("The hotspot turns off while the AURGA is on your Wi-Fi, so only Wi-Fi and Bluetooth are left to reach it."))
+            if (restarts(a, b)) add(t("The AURGA restarts, which takes about a minute."))
         }
     }
 }
@@ -88,7 +91,7 @@ class Management(private val context: Context, val title: String, var id: String
                 if (device != null && link == null) link = BluetoothLink.open(context, device)
                 Native.manage(ip, link, code, what.toTypedArray()).toList()
             } catch (e: Exception) {
-                listOf("problem", code, "the Bluetooth connection failed: ${e.message}")
+                listOf("problem", code, t("the Bluetooth connection failed: {reason}", "reason" to e.message))
             }
             // A new attempt makes a new connection.
             if (r[0] == "problem") {
@@ -111,7 +114,7 @@ class Management(private val context: Context, val title: String, var id: String
             }
             "networks" -> networks = data.chunked(5).map { WifiNetwork(it[0], it[1], it[2] == "1", it[3].toInt(), it[4].toInt()) }
             "passcode" -> needsPasscode = true
-            "problem" -> problem = data.firstOrNull()?.trimEnd('.')
+            "problem" -> problem = data.firstOrNull()?.trimEnd('.', '。', '।')
         }
         if (word != "passcode") passcode = code
         then(word, data)

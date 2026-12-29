@@ -57,6 +57,11 @@ if SYSTEM == "android":
     listing.append("Kotlin standard library: Apache-2.0  https://github.com/JetBrains/kotlin")
     texts[(rust / "Apache-2.0.txt").read_text(encoding="utf8").strip()].append("Kotlin standard library")
 
+# The names of the countries in the files in lang.
+ident = next(Path(p["manifest_path"]).parent for (n, _), p in packages.items() if n == "unicode-ident")
+listing.append("Unicode CLDR (names of countries): Unicode-3.0  https://cldr.unicode.org")
+texts[(ident / "LICENSE-UNICODE").read_text(encoding="utf8").strip()].append("Unicode CLDR")
+
 line = "=" * 78
 out = [f"OpenAurga for {NAME} contains these libraries{'' if SYSTEM == 'android' else ' and fonts'}.\n", *listing, "Rust standard library: MIT OR Apache-2.0  https://github.com/rust-lang/rust"]
 if missing:

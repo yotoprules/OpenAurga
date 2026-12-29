@@ -4,6 +4,7 @@ mod manage;
 mod session;
 mod typing;
 
+use openaurga_text::t;
 use jni::objects::{JByteArray, JByteBuffer, JClass, JObject, JObjectArray, JString};
 use jni::sys::{jboolean, jbyteArray, jint, jlong, jobjectArray, jstring};
 use jni::JNIEnv;
@@ -107,7 +108,7 @@ native!(Java_io_github_yotoprules_openaurga_Native_wake(env, ip: JString<'a>, id
     let (ip, id, mac) = (text(&mut env, &ip), text(&mut env, &id), text(&mut env, &mac));
     let result = match ip.parse() {
         Ok(ip) => wake_computer(ip, &id, parse_mac(&mac)).map_err(|e| e.to_string()),
-        Err(_) => Err("its address isn't known".into()),
+        Err(_) => Err(t("its address isn't known").into()),
     };
     result.map_or_else(|e| new_text(&mut env, &e), |()| null_mut())
 });
@@ -125,7 +126,7 @@ native!(Java_io_github_yotoprules_openaurga_Native_manage(env, ip: JString<'a>, 
             run(&mut to, &mut passcode, &op)
         }
         (Some(op), Ok(ip), true) => run(&mut Direct(ip), &mut passcode, &op),
-        _ => Err(Problem::Other("this AURGA's address isn't valid".into())),
+        _ => Err(Problem::Other(t("this AURGA's address isn't valid").into())),
     };
     new_texts(&mut env, &manage::answer(result, passcode))
 });
@@ -133,8 +134,22 @@ native!(Java_io_github_yotoprules_openaurga_Native_manage(env, ip: JString<'a>, 
 // Returns what is wrong with settings that are about to be saved, or null.
 native!(Java_io_github_yotoprules_openaurga_Native_problem(env, settings: JObjectArray<'a>) -> jstring {
     let all = texts(&mut env, &settings);
-    let wrong = manage::settings(&all).map_or(Some("The port needs to be a number up to 65535."), |s| problem(&s));
+    let wrong = manage::settings(&all).map_or(Some(t("The port needs to be a number up to 65535.")), |s| problem(&s));
     wrong.map_or(null_mut(), |p| new_text(&mut env, p))
+});
+
+// Uses the language with this code, or the first of the user's that there is. Returns its code, and then its texts
+// in pairs of the English one and its translation.
+native!(Java_io_github_yotoprules_openaurga_Native_language(env, choice: JString<'a>, locales: JObjectArray<'a>) -> jobjectArray {
+    openaurga_text::set(&text(&mut env, &choice), &texts(&mut env, &locales));
+    let all: Vec<String> = [openaurga_text::current().code].into_iter().chain(openaurga_text::pairs().flat_map(|(a, b)| [a, b])).map(Into::into).collect();
+    new_texts(&mut env, &all)
+});
+
+// Code and own name of every language.
+native!(Java_io_github_yotoprules_openaurga_Native_languages(env) -> jobjectArray {
+    let all: Vec<String> = openaurga_text::LANGUAGES.iter().flat_map(|l| [l.code, l.name]).map(Into::into).collect();
+    new_texts(&mut env, &all)
 });
 
 // What is wrong with a network to join, given like for `manage`, or null.
@@ -155,7 +170,7 @@ native!(Java_io_github_yotoprules_openaurga_Native_tidyMac(env, mac: JString<'a>
 // Countries: code, name and channels for each, the channels split by spaces.
 native!(Java_io_github_yotoprules_openaurga_Native_regions(env) -> jobjectArray {
     let channels = |r: &Region| r.channels.iter().map(u32::to_string).collect::<Vec<_>>().join(" ");
-    let all: Vec<String> = REGIONS.iter().flat_map(|r| [r.code.into(), r.name.into(), channels(r)]).collect();
+    let all: Vec<String> = regions().into_iter().flat_map(|(name, r)| [r.code.into(), name.into(), channels(r)]).collect();
     new_texts(&mut env, &all)
 });
 
@@ -174,7 +189,7 @@ native!(Java_io_github_yotoprules_openaurga_Native_updateFirmware(env, ip: JStri
     let passcode = text(&mut env, &passcode);
     let result = match text(&mut env, &ip).parse() {
         Ok(ip) => manage::update(&mut env, ip, &passcode, &source),
-        Err(_) => ["before".into(), "this AURGA's address isn't valid".into()],
+        Err(_) => ["before".into(), t("this AURGA's address isn't valid").into()],
     };
     new_texts(&mut env, &result)
 });

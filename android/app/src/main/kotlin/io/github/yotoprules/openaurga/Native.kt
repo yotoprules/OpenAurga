@@ -12,6 +12,9 @@ object Native {
         System.loadLibrary("openaurga")
     }
 
+    @JvmStatic external fun language(choice: String, locales: Array<String>): Array<String>
+    @JvmStatic external fun languages(): Array<String>
+
     @JvmStatic external fun discover(places: String): String
     @JvmStatic external fun isPlace(place: String): Boolean
     @JvmStatic external fun isMac(mac: String): Boolean

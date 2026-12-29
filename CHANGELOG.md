@@ -1,5 +1,13 @@
 # Changes
 
+## 0.7.0
+
+- **OpenAurga updates itself.** When it starts and finds a newer version, it asks whether to update, then downloads it, installs it and starts again. On Android, the system asks once more before it installs anything. You can put it off, skip a version, or turn the check off in the settings
+- **On Windows, the program starts again.** The earlier downloads for Windows crashed at once on most computers, because of a fault in the tools they were built with. If you have one of them, install this version over it. Your settings stay
+- **19 languages.** The programs and the installer now also come in Arabic, Chinese (simplified and traditional), Dutch, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Turkish, Ukrainian and Vietnamese. They follow your system's language, or the one you choose under **Language** in the settings. Claude made the translations and no native speaker has checked them yet, so corrections are welcome
+
+**Download** `OpenAurga-setup.exe` or `OpenAurga-portable.zip` for Windows, `OpenAurga-x86_64.AppImage` for Linux, or `OpenAurga.apk` for Android. Version 0.6.1 and older can't update themselves yet, so install this one by hand.
+
 ## 0.6.1
 
 You no longer need the official app to set up an AURGA.

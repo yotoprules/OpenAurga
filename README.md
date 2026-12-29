@@ -18,6 +18,8 @@ OpenAurga is not made or supported by AURGA. It has been used with one device, o
 - Pastes text, sends key combinations, wakes computers over the network and measures the delay
 - Keeps pressing a key such as F2 or Del while a computer starts, to get into its BIOS
 - Sets up a new AURGA over Bluetooth, and changes its settings: Wi-Fi network, name, passcode, hotspot and more
+- Updates itself, after asking you
+- Comes in 19 languages
 - Installs new firmware on the AURGA (experimental, read the [warning](#good-to-know) first)
 - On phones and tablets, controls the computer by touch, with an on-screen keyboard and zooming
 
@@ -104,7 +106,7 @@ The menu also has a direct mode, where the pointer goes where you touch, and two
 
 OpenAurga talks to your AURGA, with two exceptions:
 
-- When it starts, it asks GitHub whether there is a newer version. You can turn this off in the settings. It never downloads or installs anything by itself.
+- When it starts, it asks GitHub whether there is a newer version. You can turn this off in the settings. If there is one, it asks you first, and only downloads and installs it from GitHub if you agree.
 - **Check for new firmware** asks aurga.com for the newest build number, only when you choose it. If you then choose to install it, it is downloaded from there too.
 
 If you let it remember a passcode on Windows, Windows encrypts it for your user account. On Linux it is encrypted with a key from your desktop's keyring. **Without a keyring, the passcode is stored unencrypted**, in a file that only your user account can read. On Android it is encrypted with a key from the device's key store.
@@ -126,8 +128,8 @@ Open an issue and say what you did, what happened, your version of Windows, Linu
 You need [Rust](https://rustup.rs).
 
 - On Windows: `cargo build --release`
-- For the installer, also run `makensis -DVERSION=0.6.1 installer/openaurga.nsi` with [NSIS](https://nsis.sourceforge.io). On Windows, add `-DEXE=` with the path of the program you built
-- On Linux, for Windows: install MinGW-w64, run `rustup target add x86_64-pc-windows-gnu`, then `cargo build --release --target x86_64-pc-windows-gnu`
+- For the installer, also run `makensis -DVERSION=0.7.0 installer/openaurga.nsi` with [NSIS](https://nsis.sourceforge.io). On Windows, add `-DEXE=` with the path of the program you built
+- On Linux, for Windows: install MinGW-w64, run `rustup target add x86_64-pc-windows-gnu`, then `cargo build --release --target x86_64-pc-windows-gnu`. With Rust 1.101 you need binutils 2.44 or newer, or the program crashes on Windows. `python3 tools/check_exe.py` with the path of the program checks for that
 - On Linux, for Linux or Android: see below
 
 The Linux program brings its own SDL and a small part of FFmpeg. On Ubuntu 24.04, install the packages listed in `tools/linux/packages.txt`, then `pip install ziglang` and `cargo install cargo-zigbuild`. After that:

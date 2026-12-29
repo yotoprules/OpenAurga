@@ -3,6 +3,7 @@
 //! Every command carries the passcode, encrypted with a fresh nonce. Names and passwords are sent as
 //! hexadecimal, so nothing typed by the user can break out of its quotes.
 
+use openaurga_text::{t, tf};
 use crate::discovery::Reply;
 use crate::passcode;
 use md5::{Digest, Md5};
@@ -14,7 +15,7 @@ pub const MANAGE_PORT: u16 = 32465;
 pub const MIN_PASSCODE: usize = 4;
 pub const MIN_WIFI_PASSWORD: usize = 8;
 pub const MAX_HOTSPOT_PASSWORD: usize = 32;
-/// WiFi itself allows no more.
+/// Wi-Fi itself allows no more.
 pub const MAX_WIFI_PASSWORD: usize = 64;
 pub const MAX_NAME: usize = 32;
 /// Stands for any station with the network's name.
@@ -72,7 +73,7 @@ pub struct Settings {
     pub hotspot_password: String,
     pub country: String,
     pub channel: u32,
-    /// Turns the hotspot off while the device is on another WiFi network.
+    /// Turns the hotspot off while the device is on another Wi-Fi network.
     pub hotspot_auto_off: bool,
     /// The computer that the device wakes. Empty for none.
     pub wake_mac: String,
@@ -85,7 +86,7 @@ pub struct Info {
     pub id: String,
     pub version: String,
     pub build: u64,
-    /// The WiFi network it is on, if any.
+    /// The Wi-Fi network it is on, if any.
     pub network: String,
     pub station: String,
     pub ip: String,
@@ -129,7 +130,7 @@ impl Info {
     }
 }
 
-/// A WiFi network that the device can see.
+/// A Wi-Fi network that the device can see.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Network {
     pub name: String,
@@ -171,9 +172,9 @@ pub enum Refusal {
 impl fmt::Display for Refusal {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self {
-            Refusal::Passcode => write!(f, "the passcode is wrong"),
-            Refusal::Code(n) => write!(f, "the AURGA refused (error {n})"),
-            Refusal::Garbled => write!(f, "the AURGA sent an answer this program doesn't understand"),
+            Refusal::Passcode => f.write_str(t("the passcode is wrong")),
+            Refusal::Code(n) => f.write_str(&tf!("the AURGA refused (error {n})", n)),
+            Refusal::Garbled => f.write_str(t("the AURGA sent an answer this program doesn't understand")),
         }
     }
 }
@@ -188,8 +189,7 @@ pub fn get_info(passcode: &str, nonce: &[u8; 16]) -> String {
 pub fn set_info(passcode: &str, nonce: &[u8; 16], s: &Settings) -> String {
     let mut new = s.passcode.as_bytes().to_vec();
     encrypt(&mut new, nonce, Use::Change);
-    format!(
-        "set device_info {} name=\"{}\" auto_disable_hotspot=\"{}\" device_passcode=\"{}\" network_password=\"{}\" country=\"{}\" channel=\"{}\" wol_mac=\"{}\" wol_port=\"{}\"",
+    format!("set device_info {} name=\"{}\" auto_disable_hotspot=\"{}\" device_passcode=\"{}\" network_password=\"{}\" country=\"{}\" channel=\"{}\" wol_mac=\"{}\" wol_port=\"{}\"",
         login(passcode, nonce),
         to_hex(s.name.as_bytes()),
         u8::from(s.hotspot_auto_off),
@@ -202,7 +202,7 @@ pub fn set_info(passcode: &str, nonce: &[u8; 16], s: &Settings) -> String {
     )
 }
 
-/// Has it look for WiFi networks. The list is ready some seconds later.
+/// Has it look for Wi-Fi networks. The list is ready some seconds later.
 pub fn scan_networks(passcode: &str, nonce: &[u8; 16]) -> String {
     format!("scan_network {}", login(passcode, nonce))
 }
@@ -214,8 +214,7 @@ pub fn get_networks(passcode: &str, nonce: &[u8; 16]) -> String {
 pub fn join_network(passcode: &str, nonce: &[u8; 16], j: &Join) -> String {
     let station = if j.station.is_empty() { ANY_STATION } else { &j.station };
     let a = j.address.clone().unwrap_or_default();
-    format!(
-        "set access_point {} ssid=\"{}\" bssid=\"{}\" password=\"{}\" static=\"{}\" ip=\"{}\" mask=\"{}\" gateway=\"{}\" dns=\"{}\"",
+    format!("set access_point {} ssid=\"{}\" bssid=\"{}\" password=\"{}\" static=\"{}\" ip=\"{}\" mask=\"{}\" gateway=\"{}\" dns=\"{}\"",
         login(passcode, nonce),
         to_hex(j.name.as_bytes()),
         plain(station),
@@ -383,19 +382,19 @@ pub fn problem(s: &Settings) -> Option<&'static str> {
     let code = s.passcode.len();
     let wifi = s.hotspot_password.len();
     if s.name.trim().is_empty() {
-        Some("The AURGA needs a name.")
+        Some(t("The AURGA needs a name."))
     } else if s.name.len() > MAX_NAME {
-        Some("The name is too long. It can have 32 characters, or fewer with accents or symbols.")
+        Some(t("The name is too long. It can have 32 characters, or fewer with accents or symbols."))
     } else if !printable(&s.passcode) || !printable(&s.hotspot_password) {
-        Some("Use only plain English letters, digits and symbols in the passcode and the password.")
+        Some(t("Use only plain English letters, digits and symbols in the passcode and the password."))
     } else if s.passcode.trim() != s.passcode || s.hotspot_password.trim() != s.hotspot_password {
-        Some("The passcode and the password can't begin or end with a space.")
+        Some(t("The passcode and the password can't begin or end with a space."))
     } else if code != 0 && !(MIN_PASSCODE..=passcode::MAX_LEN).contains(&code) {
-        Some("The passcode needs 4 to 16 characters.")
+        Some(t("The passcode needs 4 to 16 characters."))
     } else if wifi != 0 && !(MIN_WIFI_PASSWORD..=MAX_HOTSPOT_PASSWORD).contains(&wifi) {
-        Some("The hotspot's password needs 8 to 32 characters.")
+        Some(t("The hotspot's password needs 8 to 32 characters."))
     } else if !s.wake_mac.is_empty() && crate::wake::parse_mac(&s.wake_mac).is_none() {
-        Some("The MAC address needs twelve digits or letters from A to F, such as 00:11:22:AA:BB:CC.")
+        Some(t("A MAC address has twelve digits, 0 to 9 and A to F."))
     } else {
         None
     }
@@ -404,24 +403,24 @@ pub fn problem(s: &Settings) -> Option<&'static str> {
 pub fn join_problem(j: &Join) -> Option<&'static str> {
     let ip = |t: &str| t.trim().parse::<std::net::Ipv4Addr>().ok();
     if j.name.is_empty() || j.name.len() > MAX_NAME {
-        return Some("The network's name needs 1 to 32 characters.");
+        return Some(t("The network's name needs 1 to 32 characters."));
     }
     if !j.password.is_empty() && !(MIN_WIFI_PASSWORD..=MAX_WIFI_PASSWORD).contains(&j.password.len()) {
-        return Some("WiFi passwords have at least 8 characters.");
+        return Some(t("Wi-Fi passwords have at least 8 characters."));
     }
     let a = j.address.as_ref()?;
     let (Some(own), Some(mask), Some(gateway)) = (ip(&a.ip), ip(&a.mask), ip(&a.gateway)) else {
-        return Some("Type the address, mask and gateway as four numbers each, such as 192.168.1.20.");
+        return Some(t("Type the address, mask and gateway as four numbers each, such as 192.168.1.20."));
     };
     if !a.dns.trim().is_empty() && ip(&a.dns).is_none() {
-        return Some("Type the DNS server as four numbers, or leave it empty.");
+        return Some(t("Type the DNS server as four numbers, or leave it empty."));
     }
     let (own, mask, gateway) = (own.to_bits(), mask.to_bits(), gateway.to_bits());
     if mask == 0 || mask.leading_ones() + mask.trailing_zeros() != 32 {
-        return Some("That isn't a valid mask. Most home networks use 255.255.255.0.");
+        return Some(t("That isn't a valid mask. Most home networks use 255.255.255.0."));
     }
     if own & mask != gateway & mask || own == gateway {
-        return Some("The address and the gateway aren't on the same network, so the AURGA couldn't be reached.");
+        return Some(t("The address and the gateway aren't on the same network, so the AURGA couldn't be reached."));
     }
     None
 }

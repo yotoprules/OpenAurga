@@ -37,7 +37,7 @@ VIAddVersionKey LegalCopyright "The OpenAurga contributors, GPL version 3"
 !define MUI_ABORTWARNING
 !define MUI_COMPONENTSPAGE_NODESC
 !define MUI_LICENSEPAGE_BUTTON "$(^NextBtn)"
-!define MUI_LICENSEPAGE_TEXT_BOTTOM "You don't have to accept this licence to use the program. It covers sharing and changing it."
+!define MUI_LICENSEPAGE_TEXT_BOTTOM "$(LICENCE)"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\openaurga.exe"
 
 !insertmacro MUI_PAGE_LICENSE "${ROOT}/LICENSE"
@@ -47,7 +47,7 @@ VIAddVersionKey LegalCopyright "The OpenAurga contributors, GPL version 3"
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
-!insertmacro MUI_LANGUAGE "English"
+!include languages.nsh
 
 ; A running program can't be replaced, so ask for it to be closed. Silent runs stop with an error.
 !macro WaitUntilClosed un
@@ -59,7 +59,7 @@ Function ${un}WaitUntilClosed
       FileClose $0
       ${ExitDo}
     ${EndIf}
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "OpenAurga is running. Close it, then choose Retry." /SD IDCANCEL IDRETRY +3
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(RUNNING)" /SD IDCANCEL IDRETRY +3
     SetErrorLevel 2
     Abort
   ${Loop}
@@ -70,7 +70,7 @@ FunctionEnd
 
 Function .onInit
   ${IfNot} ${RunningX64}
-    MessageBox MB_ICONSTOP "OpenAurga needs a 64-bit version of Windows." /SD IDOK
+    MessageBox MB_ICONSTOP "$(BITS)" /SD IDOK
     Abort
   ${EndIf}
 FunctionEnd
@@ -101,7 +101,7 @@ Section "OpenAurga"
   WriteRegDWORD HKCU "${UNINSTALL}" "EstimatedSize" $0
 SectionEnd
 
-Section /o "Desktop shortcut"
+Section /o "$(SHORTCUT)"
   CreateShortcut "$DESKTOP\OpenAurga.lnk" "$INSTDIR\openaurga.exe"
 SectionEnd
 
@@ -109,6 +109,8 @@ Section "Uninstall"
   Call un.WaitUntilClosed
   ; Named one by one, because the folder may hold other things.
   Delete "$INSTDIR\openaurga.exe"
+  Delete "$INSTDIR\openaurga.old.exe"
+  Delete "$INSTDIR\openaurga.broken.exe"
   Delete "$INSTDIR\openaurga-log.txt"
   Delete "$INSTDIR\LICENSE"
   Delete "$INSTDIR\NOTICE.md"
@@ -119,7 +121,7 @@ Section "Uninstall"
   Delete "$DESKTOP\OpenAurga.lnk"
   DeleteRegKey HKCU "${UNINSTALL}"
   DeleteRegKey HKCU "Software\OpenAurga"
-  MessageBox MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2 "Also delete your settings, saved devices and passcodes?" /SD IDNO IDNO keep
+  MessageBox MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2 "$(SETTINGS)" /SD IDNO IDNO keep
     Delete "$APPDATA\OpenAurga\settings.txt"
     RMDir "$APPDATA\OpenAurga"
   keep:
