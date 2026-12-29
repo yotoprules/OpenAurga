@@ -548,7 +548,7 @@ class Home(private val activity: MainActivity, val look: Look, page: Page, scrol
             t("The AURGA isn't found") to t("Check that it has power and is on your network, then add it by its address. If it's new, or not on your Wi-Fi yet, choose \"Set up by Bluetooth\"."),
             t("Three fingers take a screenshot") to t("Some phones use three fingers for that. Turn it off in the phone's settings, or use the menu button."),
             t("The pointer stops short of the edges") to t("Turn on \"Cut off black bars\". If a film is playing, turn it off instead."),
-            t("The picture is slow or breaks up") to t("Choose Automatic or a lower network bandwidth in the menu, or move the AURGA closer to the router."),
+            t("The picture is slow or breaks up") to t("Choose a lower network bandwidth in the menu, or move the AURGA closer to the router."),
             t("Touchscreen mode does nothing") to t("Some computers need the AURGA set to USB 2.0, which you change in \"AURGA settings\"."),
             t("Typed text is missing letters") to t("The AURGA types text on the connected computer and only knows plain English characters."),
         ))

@@ -8,7 +8,6 @@ use openaurga_text::t;
 use jni::objects::{JByteArray, JByteBuffer, JClass, JObject, JObjectArray, JString};
 use jni::sys::{jboolean, jbyteArray, jint, jlong, jobjectArray, jstring};
 use jni::JNIEnv;
-use openaurga_client::bandwidth::AUTOMATIC;
 use openaurga_client::bars::{Area, BarFinder, Luma};
 use openaurga_client::discover::{discover, parse_place};
 use openaurga_client::input::{InputEvent, Report};
@@ -67,7 +66,7 @@ fn millis(n: jint) -> Duration {
 }
 
 fn options(sound: jboolean, input: jboolean, quality: jint) -> Options {
-    Options { sound: sound != 0, input: input != 0, quality: u8::try_from(quality).ok().filter(|q| *q <= AUTOMATIC) }
+    Options { sound: sound != 0, input: input != 0, quality: u8::try_from(quality).ok().filter(|q| *q < 4) }
 }
 
 /// Defines a function of the Kotlin object `Native`.

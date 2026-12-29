@@ -19,6 +19,7 @@ OpenAurga is not made or supported by AURGA. It has been used with one device, o
 - Keeps pressing a key such as F2 or Del while a computer starts, to get into its BIOS
 - Sets up a new AURGA over Bluetooth, and changes its settings: Wi-Fi network, name, passcode, hotspot and more
 - Updates itself, after asking you
+- Comes in 19 languages
 - Installs new firmware on the AURGA (experimental, read the [warning](#good-to-know) first)
 - On phones and tablets, controls the computer by touch, with an on-screen keyboard and zooming
 

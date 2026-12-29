@@ -1792,8 +1792,8 @@ msgid "The picture is slow or breaks up"
 msgstr "الصورة بطيئة أو متقطعة"
 
 #: lib.rs Home.kt
-msgid "Choose Automatic or a lower network bandwidth in the menu, or move the AURGA closer to the router."
-msgstr "اختر من القائمة الوضع التلقائي أو سعة شبكة أقل، أو قرّب AURGA من جهاز التوجيه."
+msgid "Choose a lower network bandwidth in the menu, or move the AURGA closer to the router."
+msgstr "اختر من القائمة سعة شبكة أقل، أو قرّب AURGA من جهاز التوجيه."
 
 #: lib.rs Home.kt
 msgid "Typed text is missing letters"
@@ -2086,10 +2086,6 @@ msgstr "Ctrl+Alt+Del\tCtrl+Alt+End"
 #: menu.rs MenuPanel.kt
 msgid "Windows key"
 msgstr "مفتاح Windows"
-
-#: menu.rs
-msgid "Automatic (HD or Streaming)"
-msgstr "تلقائي (HD أو البث)"
 
 #: menu.rs
 msgid "Full screen\tCtrl+Alt+Enter"
@@ -2634,14 +2630,6 @@ msgstr "تظهر في ملء الشاشة. النقر بثلاثة أصابع ي
 #: MenuPanel.kt
 msgid "Back to normal size"
 msgstr "العودة إلى الحجم العادي"
-
-#: MenuPanel.kt
-msgid "Automatic"
-msgstr "تلقائي"
-
-#: MenuPanel.kt
-msgid "HD, and Streaming while HD drops frames."
-msgstr "HD، والبث عند فقدان إطارات."
 
 #: MenuPanel.kt SessionScreen.kt
 msgid "Trackpad"

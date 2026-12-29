@@ -1,6 +1,6 @@
 """A stand-in for an AURGA device, written from docs/protocol.md.
 
-mock_device.py VIDEO.h264 [--passcode X] [--loss 0.05] [--no-discovery] [--status N] [--bind IP] [--stall 3,2] [--hdmi 3] [--fps 60] [--busy 10,15]
+mock_device.py VIDEO.h264 [--passcode X] [--loss 0.05] [--no-discovery] [--status N] [--bind IP] [--stall 3,2] [--hdmi 3] [--fps 60]
 Sends --fps frames per second (default 30) until the client asks for 60. Prints what it saw as JSON on SIGTERM.
 """
 import argparse, hashlib, json, math, random, re, signal, socket, struct, subprocess, sys, time
@@ -12,10 +12,9 @@ ap.add_argument("--status", type=int); ap.add_argument("--bind", default="127.0.
 ap.add_argument("--stall", help="START,LENGTH in seconds: go silent and forget the client")
 ap.add_argument("--pointer", type=float, help="VIDEO holds two stills; show the one for the half the mouse is in, after this many seconds")
 ap.add_argument("--fps", type=int, default=30)
-ap.add_argument("--busy", help="START,LENGTH in seconds: a complex scene, which drops frames from quality 2 up")
 ap.add_argument("--hdmi", type=float, help="report a new HDMI signal after this many seconds")
 a = ap.parse_args()
-began = None; quality = 2; restart = None
+began = None
 rnd = random.Random(1)
 
 raw = open(a.video, "rb").read()
@@ -31,7 +30,7 @@ disc = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); disc.bind((a.bind, 3246
 s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.bind((a.bind, 36459))
 s.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 4 << 20)
 for x in (disc, s): x.setblocking(False)
-seen = dict(commands=[], inputs=[], handshakes=[], sent=0, acked=0, echoes={}, dropped=0, timeouts=0, wakes=0, pasted=[], qualities=[], skipped=0)
+seen = dict(commands=[], inputs=[], handshakes=[], sent=0, acked=0, echoes={}, dropped=0, timeouts=0, wakes=0, pasted=[])
 
 def finish(*_): print(json.dumps(seen), flush=True); sys.exit()
 signal.signal(signal.SIGTERM, finish)
@@ -69,10 +68,6 @@ while True:
     if a.hdmi and began and now - began > a.hdmi:
         a.hdmi = None; status_no += 1; at = 7; pend = {}
         pending_status[20, status_no] = pkt(20, status_no, sets, pid=1)
-    if restart and now > restart:
-        restart = None; status_no += 1; pend = {}; nextt = now + .06
-        pending_status[20, status_no] = pkt(20, status_no, sets, pid=1)
-        at = next((i for i in range(len(frames)) if KEY[(at + i) % len(frames)]), 0) + at
     try:
         d, src = disc.recvfrom(2048)
         assert re.fullmatch(rb"mdc\[\d+\]=\d{13}\|0", d), d
@@ -115,8 +110,6 @@ while True:
                 else: assert size == 65
                 if ("c", no) not in done:
                     done["c", no] = 1; seen["commands"].append([body[0], body[1]])
-                    if body[0] == 3:      # the real one starts its stream anew, too
-                        quality = body[1]; restart = now + .09; seen["qualities"].append([round(now - (began or now), 1), quality])
                     if body[0] == 4: fps = body[1] or a.fps
                     if body[0] == 5:
                         at = next((i for i in range(len(frames)) if KEY[(at + i) % len(frames)]), 0) + at
@@ -141,10 +134,7 @@ while True:
         nextt = max(nextt + 1 / fps, now - .1)
         while moves and moves[0][0] <= now: half = moves.pop(0)[1]
         if a.pointer is not None: at = int(half)
-        busy = a.busy and began and 0 <= now - began - float(a.busy.split(",")[0]) < float(a.busy.split(",")[1])
-        if busy and quality >= 2 and rnd.random() < .13: seen["skipped"] += 1; continue
         f = frames[at % len(frames)]; at += 1; fno += 1
-        if busy: f += b"\0\0\0\1\x0c" + b"\xff" * [2000, 5000, 11000, 16000][quality] + b"\x80"  # filler
         seen["sent"] += 1; f += hashlib.md5(f).digest(); n = -(-len(f) // 1200)
         bl = {i: pkt(2, fno, f[i*1200:i*1200+1200], n | 0x8000, i) for i in range(n)}
         for b in bl.values(): send(b)

@@ -1,6 +1,5 @@
 //! Everything a client needs apart from decoding and the interface.
 
-pub mod bandwidth;
 pub mod bars;
 pub mod discover;
 pub mod firmware;
@@ -41,8 +40,7 @@ pub struct Target {
 pub struct Options {
     pub sound: bool,
     pub input: bool,
-    /// 0 needs the least bandwidth, 3 looks best, and [`bandwidth::AUTOMATIC`] switches as needed.
-    /// `None` leaves the device's own setting alone.
+    /// 0 needs the least bandwidth, 3 looks best. `None` leaves the device's own setting alone.
     pub quality: Option<u8>,
 }
 
@@ -71,8 +69,6 @@ pub enum Event {
     AudioFormat { channels: u32, rate: u32 },
     /// Whether the connected computer is sending a picture.
     Signal(bool),
-    /// The device was told to use this bandwidth setting. `why` is for the log.
-    Bandwidth { level: u8, why: String },
     Stats(Stats),
 }
 
@@ -97,8 +93,6 @@ pub struct Stats {
     pub repeated_blocks: u64,
     pub rebuilt_blocks: u64,
     pub reconnects: u32,
-    /// The setting last sent to the device.
-    pub bandwidth: Option<u8>,
     /// As reported by the device.
     pub network_us: u32,
     /// Time from sending the latest input until the device confirmed it.
@@ -109,12 +103,11 @@ impl Stats {
     /// How the frames since `a` arrived, for the log. Tells pauses in the network from ones before it.
     pub fn arrival(&self, a: &Stats, seconds: u64) -> String {
         format!(
-            "{:.1} Mbit/s, slow frames {} ({} ms), quiet gaps {}, bandwidth {}",
+            "{:.1} Mbit/s, slow frames {} ({} ms), quiet gaps {}",
             (self.video_bytes - a.video_bytes) as f64 * 8.0 / 1e6 / seconds.max(1) as f64,
             self.slow_frames - a.slow_frames,
             (self.slow_us - a.slow_us) / 1000,
-            self.quiet_gaps - a.quiet_gaps,
-            self.bandwidth.and_then(|b| bandwidth::NAMES.get(b as usize)).unwrap_or(&"not set")
+            self.quiet_gaps - a.quiet_gaps
         )
     }
 }

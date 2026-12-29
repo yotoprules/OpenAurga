@@ -1792,8 +1792,8 @@ msgid "The picture is slow or breaks up"
 msgstr "Görüntü yavaş veya bozuk"
 
 #: lib.rs Home.kt
-msgid "Choose Automatic or a lower network bandwidth in the menu, or move the AURGA closer to the router."
-msgstr "Menüde otomatiği veya daha düşük bir ağ bant genişliğini seçin ya da AURGA'yı yönlendiricinize yaklaştırın."
+msgid "Choose a lower network bandwidth in the menu, or move the AURGA closer to the router."
+msgstr "Menüde daha düşük bir ağ bant genişliği seçin ya da AURGA'yı yönlendiricinize yaklaştırın."
 
 #: lib.rs Home.kt
 msgid "Typed text is missing letters"
@@ -2086,10 +2086,6 @@ msgstr "Ctrl+Alt+Del\tCtrl+Alt+End"
 #: menu.rs MenuPanel.kt
 msgid "Windows key"
 msgstr "Windows tuşu"
-
-#: menu.rs
-msgid "Automatic (HD or Streaming)"
-msgstr "Otomatik (HD veya Akış)"
 
 #: menu.rs
 msgid "Full screen\tCtrl+Alt+Enter"
@@ -2634,14 +2630,6 @@ msgstr "Tam ekranda görünür. Üç parmakla dokunmak her zaman bu menüyü aç
 #: MenuPanel.kt
 msgid "Back to normal size"
 msgstr "Normal boyuta dön"
-
-#: MenuPanel.kt
-msgid "Automatic"
-msgstr "Otomatik"
-
-#: MenuPanel.kt
-msgid "HD, and Streaming while HD drops frames."
-msgstr "HD, kareler kaybolurken Akış."
 
 #: MenuPanel.kt SessionScreen.kt
 msgid "Trackpad"

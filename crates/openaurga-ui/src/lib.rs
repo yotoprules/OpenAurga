@@ -688,7 +688,7 @@ impl Screens {
                 (t("The AURGA isn't found"), t("Check that it has power and is on your network, then add it by its address. If it's new, or not on your Wi-Fi yet, choose \"Set up by Bluetooth\".")),
                 (t("Getting into the BIOS"), t("Restart the computer, then choose its key under \"Keep pressing\" in the menu.")),
                 (t("The pointer stops short of the edges"), t("Turn on \"Cut off black bars\". If a film is playing, turn it off instead.")),
-                (t("The picture is slow or breaks up"), t("Choose Automatic or a lower network bandwidth in the menu, or move the AURGA closer to the router.")),
+                (t("The picture is slow or breaks up"), t("Choose a lower network bandwidth in the menu, or move the AURGA closer to the router.")),
                 (t("Typed text is missing letters"), t("The AURGA types text on the connected computer and only knows plain English characters.")),
             ] {
                 ui.label(RichText::new(problem).family(look::bold()));

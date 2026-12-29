@@ -1792,8 +1792,8 @@ msgid "The picture is slow or breaks up"
 msgstr "화면이 느리거나 깨짐"
 
 #: lib.rs Home.kt
-msgid "Choose Automatic or a lower network bandwidth in the menu, or move the AURGA closer to the router."
-msgstr "메뉴에서 자동 또는 더 낮은 네트워크 대역폭을 선택하거나 AURGA를 공유기에 더 가까이 두세요."
+msgid "Choose a lower network bandwidth in the menu, or move the AURGA closer to the router."
+msgstr "메뉴에서 더 낮은 네트워크 대역폭을 선택하거나 AURGA를 공유기에 더 가까이 두세요."
 
 #: lib.rs Home.kt
 msgid "Typed text is missing letters"
@@ -2086,10 +2086,6 @@ msgstr "Ctrl+Alt+Del\tCtrl+Alt+End"
 #: menu.rs MenuPanel.kt
 msgid "Windows key"
 msgstr "Windows 키"
-
-#: menu.rs
-msgid "Automatic (HD or Streaming)"
-msgstr "자동(HD 또는 스트리밍)"
 
 #: menu.rs
 msgid "Full screen\tCtrl+Alt+Enter"
@@ -2634,14 +2630,6 @@ msgstr "전체 화면에서 표시됩니다. 세 손가락으로 탭하면 항�
 #: MenuPanel.kt
 msgid "Back to normal size"
 msgstr "원래 크기로 돌아가기"
-
-#: MenuPanel.kt
-msgid "Automatic"
-msgstr "자동"
-
-#: MenuPanel.kt
-msgid "HD, and Streaming while HD drops frames."
-msgstr "HD를 사용하고, 프레임이 빠지는 동안에는 스트리밍을 사용합니다."
 
 #: MenuPanel.kt SessionScreen.kt
 msgid "Trackpad"

@@ -1792,8 +1792,8 @@ msgid "The picture is slow or breaks up"
 msgstr "映像が遅い、または乱れる"
 
 #: lib.rs Home.kt
-msgid "Choose Automatic or a lower network bandwidth in the menu, or move the AURGA closer to the router."
-msgstr "メニューで「自動」または低いネットワーク帯域幅を選ぶか、AURGA をルーターに近づけてください。"
+msgid "Choose a lower network bandwidth in the menu, or move the AURGA closer to the router."
+msgstr "メニューで低いネットワーク帯域幅を選ぶか、AURGA をルーターに近づけてください。"
 
 #: lib.rs Home.kt
 msgid "Typed text is missing letters"
@@ -2086,10 +2086,6 @@ msgstr "Ctrl+Alt+Del\tCtrl+Alt+End"
 #: menu.rs MenuPanel.kt
 msgid "Windows key"
 msgstr "Windows キー"
-
-#: menu.rs
-msgid "Automatic (HD or Streaming)"
-msgstr "自動 (HD またはストリーミング)"
 
 #: menu.rs
 msgid "Full screen\tCtrl+Alt+Enter"
@@ -2634,14 +2630,6 @@ msgstr "全画面で表示します。3 本指でタップすると、いつで�
 #: MenuPanel.kt
 msgid "Back to normal size"
 msgstr "通常のサイズに戻す"
-
-#: MenuPanel.kt
-msgid "Automatic"
-msgstr "自動"
-
-#: MenuPanel.kt
-msgid "HD, and Streaming while HD drops frames."
-msgstr "HD。フレームが落ちる間はストリーミング。"
 
 #: MenuPanel.kt SessionScreen.kt
 msgid "Trackpad"

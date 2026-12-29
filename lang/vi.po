@@ -1792,8 +1792,8 @@ msgid "The picture is slow or breaks up"
 msgstr "Hình ảnh chậm hoặc bị vỡ"
 
 #: lib.rs Home.kt
-msgid "Choose Automatic or a lower network bandwidth in the menu, or move the AURGA closer to the router."
-msgstr "Trong menu, chọn tự động hoặc băng thông mạng thấp hơn, hoặc đặt AURGA gần bộ định tuyến hơn."
+msgid "Choose a lower network bandwidth in the menu, or move the AURGA closer to the router."
+msgstr "Trong menu, chọn băng thông mạng thấp hơn, hoặc đặt AURGA gần bộ định tuyến hơn."
 
 #: lib.rs Home.kt
 msgid "Typed text is missing letters"
@@ -2086,10 +2086,6 @@ msgstr "Ctrl+Alt+Del\tCtrl+Alt+End"
 #: menu.rs MenuPanel.kt
 msgid "Windows key"
 msgstr "Phím Windows"
-
-#: menu.rs
-msgid "Automatic (HD or Streaming)"
-msgstr "Tự động (HD hoặc Phát trực tuyến)"
 
 #: menu.rs
 msgid "Full screen\tCtrl+Alt+Enter"
@@ -2634,14 +2630,6 @@ msgstr "Hiện ở toàn màn hình. Chạm bằng ba ngón luôn mở menu này
 #: MenuPanel.kt
 msgid "Back to normal size"
 msgstr "Trở về kích thước bình thường"
-
-#: MenuPanel.kt
-msgid "Automatic"
-msgstr "Tự động"
-
-#: MenuPanel.kt
-msgid "HD, and Streaming while HD drops frames."
-msgstr "HD, và Phát trực tuyến khi bị rớt khung hình."
 
 #: MenuPanel.kt SessionScreen.kt
 msgid "Trackpad"

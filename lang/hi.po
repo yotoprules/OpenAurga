@@ -1792,8 +1792,8 @@ msgid "The picture is slow or breaks up"
 msgstr "तस्वीर धीमी या टूटी हुई है"
 
 #: lib.rs Home.kt
-msgid "Choose Automatic or a lower network bandwidth in the menu, or move the AURGA closer to the router."
-msgstr "मेन्यू में स्वचालित या कम नेटवर्क बैंडविड्थ चुनें, या AURGA को राउटर के पास रखें।"
+msgid "Choose a lower network bandwidth in the menu, or move the AURGA closer to the router."
+msgstr "मेन्यू में कम नेटवर्क बैंडविड्थ चुनें, या AURGA को राउटर के पास रखें।"
 
 #: lib.rs Home.kt
 msgid "Typed text is missing letters"
@@ -2086,10 +2086,6 @@ msgstr "Ctrl+Alt+Del\tCtrl+Alt+End"
 #: menu.rs MenuPanel.kt
 msgid "Windows key"
 msgstr "Windows कुंजी"
-
-#: menu.rs
-msgid "Automatic (HD or Streaming)"
-msgstr "स्वचालित (HD या स्ट्रीमिंग)"
 
 #: menu.rs
 msgid "Full screen\tCtrl+Alt+Enter"
@@ -2634,14 +2630,6 @@ msgstr "पूरी स्क्रीन में दिखते हैं�
 #: MenuPanel.kt
 msgid "Back to normal size"
 msgstr "सामान्य आकार पर वापस जाएँ"
-
-#: MenuPanel.kt
-msgid "Automatic"
-msgstr "स्वचालित"
-
-#: MenuPanel.kt
-msgid "HD, and Streaming while HD drops frames."
-msgstr "HD, और फ़्रेम छूटने पर स्ट्रीमिंग।"
 
 #: MenuPanel.kt SessionScreen.kt
 msgid "Trackpad"

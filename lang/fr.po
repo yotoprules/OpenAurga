@@ -1792,8 +1792,8 @@ msgid "The picture is slow or breaks up"
 msgstr "L'image est lente ou se décompose"
 
 #: lib.rs Home.kt
-msgid "Choose Automatic or a lower network bandwidth in the menu, or move the AURGA closer to the router."
-msgstr "Choisissez Automatique ou une bande passante plus faible dans le menu, ou rapprochez l'AURGA du routeur."
+msgid "Choose a lower network bandwidth in the menu, or move the AURGA closer to the router."
+msgstr "Choisissez une bande passante plus faible dans le menu, ou rapprochez l'AURGA du routeur."
 
 #: lib.rs Home.kt
 msgid "Typed text is missing letters"
@@ -2086,10 +2086,6 @@ msgstr "Ctrl+Alt+Suppr\tCtrl+Alt+Fin"
 #: menu.rs MenuPanel.kt
 msgid "Windows key"
 msgstr "Touche Windows"
-
-#: menu.rs
-msgid "Automatic (HD or Streaming)"
-msgstr "Automatique (HD ou Streaming)"
 
 #: menu.rs
 msgid "Full screen\tCtrl+Alt+Enter"
@@ -2634,14 +2630,6 @@ msgstr "En plein écran. Toucher avec trois doigts ouvre toujours ce menu."
 #: MenuPanel.kt
 msgid "Back to normal size"
 msgstr "Revenir à la taille normale"
-
-#: MenuPanel.kt
-msgid "Automatic"
-msgstr "Automatique"
-
-#: MenuPanel.kt
-msgid "HD, and Streaming while HD drops frames."
-msgstr "HD, et Streaming tant que la HD perd des images."
 
 #: MenuPanel.kt SessionScreen.kt
 msgid "Trackpad"

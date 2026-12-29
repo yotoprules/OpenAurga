@@ -1792,8 +1792,8 @@ msgid "The picture is slow or breaks up"
 msgstr "Gambar lambat atau rusak"
 
 #: lib.rs Home.kt
-msgid "Choose Automatic or a lower network bandwidth in the menu, or move the AURGA closer to the router."
-msgstr "Di menu, pilih otomatis atau bandwidth jaringan yang lebih rendah, atau dekatkan AURGA ke router Anda."
+msgid "Choose a lower network bandwidth in the menu, or move the AURGA closer to the router."
+msgstr "Di menu, pilih bandwidth jaringan yang lebih rendah, atau dekatkan AURGA ke router Anda."
 
 #: lib.rs Home.kt
 msgid "Typed text is missing letters"
@@ -2086,10 +2086,6 @@ msgstr "Ctrl+Alt+Del\tCtrl+Alt+End"
 #: menu.rs MenuPanel.kt
 msgid "Windows key"
 msgstr "Tombol Windows"
-
-#: menu.rs
-msgid "Automatic (HD or Streaming)"
-msgstr "Otomatis (HD atau Streaming)"
 
 #: menu.rs
 msgid "Full screen\tCtrl+Alt+Enter"
@@ -2634,14 +2630,6 @@ msgstr "Terlihat dalam layar penuh. Ketukan dengan tiga jari selalu membuka menu
 #: MenuPanel.kt
 msgid "Back to normal size"
 msgstr "Kembali ke ukuran normal"
-
-#: MenuPanel.kt
-msgid "Automatic"
-msgstr "Otomatis"
-
-#: MenuPanel.kt
-msgid "HD, and Streaming while HD drops frames."
-msgstr "HD, dan Streaming selama ada frame yang hilang."
 
 #: MenuPanel.kt SessionScreen.kt
 msgid "Trackpad"

@@ -120,9 +120,7 @@ class MenuPanel(private val look: Look, private val to: Choices, now: Now) : Fra
         if (now.zoomed) picture.addView(look.button(t("Back to normal size")) { to.close(); to.resetZoom() }.also { (it.layoutParams as? LinearLayout.LayoutParams)?.topMargin = look.dp(12) })
         list.addView(look.column(look.text(t("Picture"), 14f, look.p.accentText, bold = true).apply { setPaddingRelative(look.dp(4), look.dp(18), 0, look.dp(8)) }, picture))
 
-        val qualities = listOf(Store.AUTOMATIC) + Store.QUALITIES.indices
-        val names = qualities.map { q -> Store.QUALITIES.getOrNull(q)?.let { t(it) to "" } ?: (t("Automatic") to t("HD, and Streaming while HD drops frames.")) }
-        list.addView(look.section(t("Network bandwidth"), look.choice(names, qualities.indexOf(now.quality)) { to.quality(qualities[it]) }))
+        list.addView(look.section(t("Network bandwidth"), look.choice(Store.QUALITIES.map { t(it) to "" }, now.quality) { to.quality(it) }))
 
         val device = look.card()
         if (now.canWake) device.addView(look.button(t("Wake its computer")) { to.close(); to.wake() }.apply { margin() })
