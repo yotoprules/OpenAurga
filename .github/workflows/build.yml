@@ -16,6 +16,9 @@ jobs:
   windows:
     name: Windows program and installer
     runs-on: ubuntu-24.04
+    env:
+      # Programs built with 1.101 and this system's linker crash on Windows. See tools/check_exe.py.
+      RUST: 1.100.1
     outputs:
       version: ${{ steps.package.outputs.version }}
     steps:
@@ -23,8 +26,8 @@ jobs:
 
       - name: Install tools
         run: |
-          rustup toolchain install stable --profile minimal
-          rustup default stable
+          rustup toolchain install "$RUST" --profile minimal
+          rustup default "$RUST"
           rustup target add "$TARGET"
           sudo apt-get update
           sudo apt-get install -y gcc-mingw-w64-x86-64 nsis
@@ -34,6 +37,9 @@ jobs:
 
       - name: Build the program
         run: cargo build --release --locked --target "$TARGET" -p openaurga-windows
+
+      - name: Check that Windows can load it
+        run: python3 tools/check_exe.py "target/$TARGET/release/openaurga.exe"
 
       - name: Make the installer and zip
         id: package

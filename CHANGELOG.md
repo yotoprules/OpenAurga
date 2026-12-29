@@ -1,5 +1,12 @@
 # Changes
 
+## 0.6.3
+
+- On Windows, the program starts again. The earlier downloads for Windows crashed at once on most computers, because of a fault in the tools they were built with. If you have one of them, install this version over it. Your settings stay
+- Nothing else has changed since 0.6.1, so there is no need to update on Linux or Android
+
+**Download** `OpenAurga-setup.exe` or `OpenAurga-portable.zip` for Windows, `OpenAurga-x86_64.AppImage` for Linux, or `OpenAurga.apk` for Android.
+
 ## 0.6.1
 
 You no longer need the official app to set up an AURGA.
