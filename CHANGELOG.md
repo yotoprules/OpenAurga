@@ -11,7 +11,6 @@ You no longer need the official app to set up an AURGA.
 - The firmware is shown as its build number
 - On Android: while the keyboard is open in the direct and touchscreen modes, one finger moves the picture, so you can see what you type. A tap still goes to the computer
 - On Android 10 or newer, the app can join the AURGA's own hotspot by itself
-
 - An AURGA without a passcode no longer makes the Windows and Linux programs ask for one
 
 Installing firmware, WireGuard and going back to the factory settings have only been tried on a simulated AURGA so far.

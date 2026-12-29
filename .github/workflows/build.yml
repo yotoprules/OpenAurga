@@ -160,7 +160,5 @@ jobs:
             echo "::error::CHANGELOG.md says nothing about $VERSION"
             exit 1
           fi
-          # Versions before 1.0 are betas.
-          case "$VERSION" in 0.*) beta=--prerelease ;; *) beta= ;; esac
-          gh release create "v$VERSION" dist/* $beta --target "$GITHUB_SHA" --title "OpenAurga $VERSION" --notes-file notes.md
+          gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" --title "OpenAurga $VERSION" --notes-file notes.md
           echo "Published $VERSION." | tee -a "$GITHUB_STEP_SUMMARY"
