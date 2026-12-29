@@ -25,7 +25,7 @@
 
 !insertmacro Language "Spanish" \
   "No hace falta aceptar esta licencia para usar el programa. Regula cómo compartirlo y modificarlo." \
-  "OpenAurga está en ejecución. Ciérrelo y elija Reintentar." \
+  "OpenAurga está en ejecución. Ciérralo y elige Reintentar." \
   "OpenAurga necesita una versión de Windows de 64 bits." \
   "Acceso directo en el escritorio" \
   "¿Eliminar también los ajustes, los dispositivos guardados y los códigos de acceso?"

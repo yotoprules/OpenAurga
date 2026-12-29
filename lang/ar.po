@@ -2164,8 +2164,8 @@ msgid "the running program couldn't be replaced ({reason}). Close other windows 
 msgstr "تعذّر استبدال البرنامج قيد التشغيل ({reason}). أغلق نوافذ OpenAurga الأخرى ثم حاول مجددًا."
 
 #: update.rs
-msgid "the new program is missing."
-msgstr "البرنامج الجديد مفقود."
+msgid "the new version couldn't be started ({reason})."
+msgstr "تعذّر تشغيل الإصدار الجديد ({reason})."
 
 #: update.rs
 msgid "the installer couldn't be saved ({reason})."

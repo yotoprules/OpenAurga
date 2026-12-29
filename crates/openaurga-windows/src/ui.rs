@@ -430,10 +430,10 @@ impl App {
         };
         self.in_background(work, move |app, result| {
             log!("updating: {result:?}");
-            match result.and_then(|new| new.map(update::start).transpose()) {
+            match result {
                 Ok(None) => {}
                 Ok(Some(())) => unsafe {
-                    // The new version is starting, so this one makes way for it.
+                    // The new version is running, so this one makes way for it.
                     let _ = ShowWindow(app.main, SW_HIDE);
                     PostQuitMessage(0);
                 },
