@@ -4,7 +4,7 @@ An open source client for [AURGA Viewer](https://www.aurga.com), the small HDMI 
 
 [**Download for Windows, Linux or Android**](https://github.com/yotoprules/OpenAurga/releases/latest)
 
-![OpenAurga showing another computer's desktop, with its menu open](docs/images/session.png)
+![OpenAurga on Windows showing another computer's desktop, with its menu open](docs/images/session.png)
 
 OpenAurga is not made or supported by AURGA. It has been used with one device, on firmware 5.0.0.0.
 
@@ -31,7 +31,7 @@ OpenAurga is not made or supported by AURGA. It has been used with one device, o
 |---|---|
 | <img src="docs/images/android-devices.png" width="280" alt="The device list on a phone"> | <img src="docs/images/android-connected.png" width="280" alt="The other computer's picture, a trackpad, a row of keys such as Ctrl and Alt, and the phone's keyboard"> |
 
-These show version 0.6.1 with a simulated AURGA and a made-up desktop.
+The pictures in this section show version 0.6.1 with a simulated AURGA and a made-up desktop.
 
 ## Setup guide
 
