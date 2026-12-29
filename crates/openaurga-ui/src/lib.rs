@@ -250,13 +250,9 @@ impl Screens {
     }
 
     fn start_connecting(&mut self, device: usize) {
-        let secured = self.device_info(device).is_some_and(|d| d.reply.get("secured") == Some("1"));
-        match self.settings.devices[device].passcode.clone() {
-            None if secured => {
-                self.open(Dialog::Passcode { device, text: String::new(), remember: true, show: false, error: None })
-            }
-            passcode => self.connect(device, passcode.unwrap_or_default(), true),
-        }
+        // The AURGA says that it has a passcode even when it doesn't, so only its answer to a login counts.
+        let passcode = self.settings.devices[device].passcode.clone();
+        self.connect(device, passcode.unwrap_or_default(), true);
     }
 
     fn connect(&mut self, device: usize, passcode: String, remember: bool) {
@@ -844,10 +840,10 @@ impl Screens {
                                 ui.add(wrap(FIRMWARE_RISK, p.text));
                                 ui.add(wrap(FIRMWARE_ADVICE, p.quiet));
                                 if *ask_passcode {
-                                    ui.add(field(passcode).password(true).hint_text("The AURGA's passcode").char_limit(MAX_PASSCODE).desired_width(f32::INFINITY));
+                                    ui.add(field(passcode).password(true).hint_text("The AURGA's passcode, or nothing if it has none").char_limit(MAX_PASSCODE).desired_width(f32::INFINITY));
                                 }
                                 ui.checkbox(understood, "I understand that my AURGA could stop working for good");
-                                let ready = *understood && !(*ask_passcode && passcode.is_empty());
+                                let ready = *understood;
                                 // Enter doesn't start this.
                                 match buttons(ui, "Install", ready, false) {
                                     Choice::Yes => {
@@ -1113,7 +1109,10 @@ mod tests {
         let mut s = screens(Vec::new());
         s.search_done(vec![device("aa", "10.0.0.1")]);
         s.start_connecting(0);
-        assert!(matches!(s.dialog, Some(Dialog::Passcode { .. })) && s.actions.is_empty());
+        // First without one, because the AURGA may have none.
+        assert_eq!(s.actions, [Action::Connect { device: 0, passcode: String::new() }]);
+        s.passcode_needed(false);
+        assert!(matches!(&s.dialog, Some(Dialog::Passcode { error: None, remember: true, .. })));
         s.connect(0, "bad".into(), true);
         s.passcode_needed(true);
         assert!(matches!(&s.dialog, Some(Dialog::Passcode { error: Some(_), .. })));

@@ -1,6 +1,6 @@
 # Changes
 
-## 0.6.0
+## 0.6.1
 
 You no longer need the official app to set up an AURGA.
 
@@ -12,7 +12,9 @@ You no longer need the official app to set up an AURGA.
 - On Android: while the keyboard is open in the direct and touchscreen modes, one finger moves the picture, so you can see what you type. A tap still goes to the computer
 - On Android 10 or newer, the app can join the AURGA's own hotspot by itself
 
-These settings have mostly been tried on a simulated AURGA so far.
+- An AURGA without a passcode no longer makes the Windows and Linux programs ask for one
+
+Installing firmware, WireGuard and going back to the factory settings have only been tried on a simulated AURGA so far.
 
 **Download** `OpenAurga-setup.exe` or `OpenAurga-portable.zip` for Windows, `OpenAurga-x86_64.AppImage` for Linux, or `OpenAurga.apk` for Android.
 

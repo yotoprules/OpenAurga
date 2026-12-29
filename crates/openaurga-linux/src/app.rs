@@ -862,13 +862,14 @@ impl App {
             let ms = |us: u64, count: u64| us as f64 / 1000.0 / count.max(1) as f64;
             let count = now.shown - from.shown;
             log!(
-                "10 s: received {} frames, showed {count}, arrival to display {:.1} ms average {:.1} ms worst, decoding {:.1} ms, held by decoder {}, frame transfer {:.1} ms, lost {}, repeated blocks {}, rebuilt {}, reconnects {}, network {:.1} ms, input {:.1} ms",
+                "10 s: received {} frames, showed {count}, arrival to display {:.1} ms average {:.1} ms worst, decoding {:.1} ms, held by decoder {}, frame transfer {:.1} ms, {}, lost {}, repeated blocks {}, rebuilt {}, reconnects {}, network {:.1} ms, input {:.1} ms",
                 s.frames - a.frames,
                 ms(now.total_us - from.total_us, count),
                 ms(st.worst_us, 1),
                 ms(now.decode_us - from.decode_us, now.decoded - from.decoded),
                 self.shared.held.load(Relaxed),
                 ms(s.transfer_us - a.transfer_us, s.frames - a.frames),
+                s.arrival(&a, 10),
                 s.lost_frames - a.lost_frames,
                 s.repeated_blocks - a.repeated_blocks,
                 s.rebuilt_blocks - a.rebuilt_blocks,

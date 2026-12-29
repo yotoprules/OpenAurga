@@ -262,7 +262,7 @@ class Ask(private val activity: MainActivity, private val look: Look) {
 
     private fun newFirmware(device: Device, passcode: String?, builds: String, install: (String) -> Unit) {
         val needsPasscode = passcode == null && device.answer["secured"] == "1"
-        val (code, show) = secret("", "The AURGA's passcode", MAX_PASSCODE, "passcode")
+        val (code, show) = secret("", "Passcode, if it has one", MAX_PASSCODE, "passcode")
         val sure = CheckBox(activity).apply {
             text = "I understand that my AURGA could stop working for good"
             minimumHeight = look.dp(48)
@@ -274,7 +274,7 @@ class Ask(private val activity: MainActivity, private val look: Look) {
             look.text(ADVICE, 14f, look.p.quiet).apply { setPadding(0, look.dp(8), 0, look.dp(8)) },
             code.takeIf { needsPasscode }, show.takeIf { needsPasscode }, sure,
         )
-        val ready = { sure.isChecked && (!needsPasscode || code.text.isNotEmpty()) }
+        val ready = { sure.isChecked }
         val d = form("New firmware", "Install", views, listOf(code), focus = false, ready = ready) {
             install(passcode ?: code.text.toString())
             null

@@ -55,7 +55,7 @@ The menu also has a direct mode, where the pointer goes where you touch, and two
 
 - Remote access through AURGA's servers, account logins and streaming over the USB cable aren't supported.
 - **Installing firmware can break your AURGA for good.** If the power, the network or the app fails while it installs, the device may never start again, and OpenAurga can't repair it. This copies what the official app does and is experimental. The official app is the safer way.
-- Bluetooth setup, the AURGA's settings and firmware updates have mostly been tried on a simulated device so far.
+- Installing firmware, WireGuard and going back to the factory settings have only been tried on a simulated device so far.
 - Like the official app, OpenAurga sends Wi-Fi and hotspot passwords to the AURGA unencrypted. Someone who listens in on your network or nearby Bluetooth while you change them could read them.
 - Devices with firmware older than version 2 aren't supported.
 - "Cut off black bars" can also cut the bars of a full-screen film. Turn it off in the settings or the menu while watching.
@@ -87,7 +87,7 @@ Open an issue and say what you did, what happened, your version of Windows, Linu
 You need [Rust](https://rustup.rs).
 
 - On Windows: `cargo build --release`
-- For the installer, also run `makensis -DVERSION=0.6.0 installer/openaurga.nsi` with [NSIS](https://nsis.sourceforge.io). On Windows, add `-DEXE=` with the path of the program you built
+- For the installer, also run `makensis -DVERSION=0.6.1 installer/openaurga.nsi` with [NSIS](https://nsis.sourceforge.io). On Windows, add `-DEXE=` with the path of the program you built
 - On Linux, for Windows: install MinGW-w64, run `rustup target add x86_64-pc-windows-gnu`, then `cargo build --release --target x86_64-pc-windows-gnu`
 - On Linux, for Linux or Android: see below
 

@@ -646,12 +646,13 @@ impl App {
             let (a, shown_before, total_before) = st.log_from;
             let count = shown - shown_before;
             log!(
-                "10 s: received {} frames, showed {count}, arrival to display {:.1} ms average {:.1} ms worst, held by decoder {}, frame transfer {:.1} ms, lost {}, repeated blocks {}, rebuilt {}, reconnects {}, network {:.1} ms, input {:.1} ms",
+                "10 s: received {} frames, showed {count}, arrival to display {:.1} ms average {:.1} ms worst, held by decoder {}, frame transfer {:.1} ms, {}, lost {}, repeated blocks {}, rebuilt {}, reconnects {}, network {:.1} ms, input {:.1} ms",
                 s.frames - a.frames,
                 (total - total_before) as f64 / 1000.0 / count.max(1) as f64,
                 self.shared.worst_us.swap(0, Relaxed) as f64 / 1000.0,
                 self.shared.held.load(Relaxed),
                 (s.transfer_us - a.transfer_us) as f64 / 1000.0 / (s.frames - a.frames).max(1) as f64,
+                s.arrival(&a, 10),
                 s.lost_frames - a.lost_frames,
                 s.repeated_blocks - a.repeated_blocks,
                 s.rebuilt_blocks - a.rebuilt_blocks,

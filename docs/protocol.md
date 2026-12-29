@@ -44,7 +44,7 @@ The reply comes from port 32469 and is ASCII `key="value"` pairs separated by wh
 | `build` | firmware build number, decimal; 12 digits on the tested device, so it needs 64 bits |
 | `flags` | hexadecimal bit field |
 | `version` | `a.b.c.d`; the first number selects the protocol |
-| `secured` | 1 on the tested device, which has a passcode |
+| `secured` | 1 on the tested device, even without a passcode, so try to log in without one first |
 | `bridged` | unknown |
 | `hid_speed` | input device speed mode |
 | `account` | 16-byte account id as hex, if bound to an account |
@@ -217,7 +217,7 @@ Mouse buttons: 1 = left, 2 = right, 4 = middle. Absolute x and y run from 0 to 3
 
 ## Device settings
 
-Taken from the official clients and tried only on a simulated device. `manage.rs` has test vectors.
+Taken from the official clients. Reading and saving the settings, looking for networks and the USB mode were confirmed over the network on a real device with firmware 5.0.0.0, build 261116115828. The rest was only tried on a simulated device. `manage.rs` has test vectors.
 
 Commands are lines of text. Over the network, each one goes over its own TCP connection to port 32465, and the device answers with a line and closes it. An answer is a list of `name="value"` like the one in discovery. `rc` is 0 for success and 2 for a wrong passcode.
 
