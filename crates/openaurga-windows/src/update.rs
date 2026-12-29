@@ -7,10 +7,13 @@ use crate::log::log;
 use crate::net;
 use openaurga_ui::update::{download, Going, Step};
 use std::path::{Path, PathBuf};
+use std::os::windows::io::AsRawHandle;
 use std::process::Command;
 use std::time::Duration;
 use windows::core::w;
+use windows::Win32::Foundation::HANDLE;
 use windows::Win32::System::Registry::{RegGetValueW, HKEY_CURRENT_USER, RRF_RT_REG_SZ};
+use windows::Win32::System::Threading::WaitForInputIdle;
 
 /// Where the running program is moved to.
 fn aside(exe: &Path) -> PathBuf {
@@ -46,8 +49,8 @@ fn installed_in(folder: &Path) -> bool {
     }
 }
 
-/// Returns the program to start, or nothing if the user cancelled it.
-pub fn install(version: &str, going: &Going, step: &mut dyn FnMut(Step)) -> Result<Option<PathBuf>, String> {
+/// Returns once the new version is running, or nothing if the user cancelled it.
+pub fn install(version: &str, going: &Going, step: &mut dyn FnMut(Step)) -> Result<Option<()>, String> {
     let exe = std::env::current_exe().map_err(|e| format!("this program's file wasn't found ({e})."))?;
     let folder = exe.parent().ok_or("this program's folder wasn't found.")?;
     let installed = installed_in(folder);
@@ -64,14 +67,36 @@ pub fn install(version: &str, going: &Going, step: &mut dyn FnMut(Step)) -> Resu
     std::fs::rename(&exe, &old)
         .map_err(|e| format!("the running program couldn't be replaced ({e}). Close other windows of OpenAurga and try again."))?;
     let done = if installed { run_setup(&data) } else { unpack(&files, &exe) };
-    if let Err(e) = done.and_then(|()| if exe.exists() { Ok(()) } else { Err("the new program is missing.".into()) }) {
-        let _ = std::fs::remove_file(&exe);
-        if let Err(e) = std::fs::rename(&old, &exe) {
-            log!("could not put the old version back: {e}");
-        }
+    if let Err(e) = done.and_then(|()| start(&exe)) {
+        put_back(&old, &exe);
         return Err(e);
     }
-    Ok(Some(exe))
+    Ok(Some(()))
+}
+
+fn put_back(old: &Path, exe: &Path) {
+    for _ in 0..20 {
+        // Windows may still be looking at the one that didn't start.
+        match std::fs::rename(old, exe) {
+            Ok(()) => return,
+            Err(e) => log!("could not put the old version back: {e}"),
+        }
+        std::thread::sleep(Duration::from_millis(500));
+    }
+}
+
+/// Starts the new version and waits until its window is there, so that one that doesn't run gets noticed.
+fn start(exe: &Path) -> Result<(), String> {
+    let mut new = Command::new(exe).spawn().map_err(|e| format!("the new version couldn't be started ({e})."))?;
+    unsafe { WaitForInputIdle(HANDLE(new.as_raw_handle()), 15000) };
+    for _ in 0..10 {
+        if let Ok(Some(status)) = new.try_wait() {
+            log!("the new version ended at once: {status}");
+            return Err("the new version doesn't run on this computer.".into());
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
+    Ok(())
 }
 
 fn run_setup(data: &[u8]) -> Result<(), String> {
@@ -135,11 +160,4 @@ fn unzip(zip: &[u8]) -> Option<Vec<(String, Vec<u8>)>> {
         at += 46 + name + extra + comment;
     }
     Some(files)
-}
-
-pub fn start(exe: PathBuf) -> Result<(), String> {
-    Command::new(exe)
-        .spawn()
-        .map(drop)
-        .map_err(|e| format!("it is installed but couldn't be started ({e}). Close OpenAurga and start it again."))
 }

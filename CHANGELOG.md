@@ -3,6 +3,7 @@
 ## 0.7.0
 
 - **OpenAurga updates itself.** When it starts and finds a newer version, it asks whether to update, then downloads it, installs it and starts again. On Android, the system asks once more before it installs anything. You can put it off, skip a version, or turn the check off in the settings
+- **On Windows, the program starts again.** The earlier downloads for Windows crashed at once on most computers, because of a fault in the tools they were built with. If you have one of them, install this version over it. Your settings stay
 - **Automatic**, a new choice under **Network bandwidth**, uses HD and switches to Streaming while a complex scene makes the AURGA drop frames
 - The picture no longer jumps in size when the bandwidth changes
 
