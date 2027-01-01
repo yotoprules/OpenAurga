@@ -70,6 +70,8 @@ pub enum Event {
     /// Whether the connected computer is sending a picture.
     Signal(bool),
     Stats(Stats),
+    /// Something worth a line in the log.
+    Log(String),
 }
 
 /// A frame that takes this long delays the next one at 60 frames per second.

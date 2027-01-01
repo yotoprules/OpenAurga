@@ -588,6 +588,7 @@ impl App {
                 self.update_overlay();
             }
             Event::Stats(s) => self.show_stats(s),
+            Event::Log(text) => log!("session: {text}"),
             _ => {}
         }
     }

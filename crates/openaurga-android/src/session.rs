@@ -300,6 +300,7 @@ fn describe(e: Event) -> Option<String> {
             "stats\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
             s.frames, s.lost_frames, s.network_us, s.input_us, s.repeated_blocks, s.rebuilt_blocks, s.reconnects
         ),
+        Event::Log(text) => format!("log\t{text}"),
         _ => return None,
     })
 }
