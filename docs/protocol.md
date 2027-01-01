@@ -262,6 +262,7 @@ Firmware 5.0.0.0 with a 1920 x 1080 signal, over the local network.
 - **Keyframes don't come on a schedule.** After losing a frame, send refresh, or the picture stays damaged.
 - **The MD5 trailer** wasn't used.
 - **Frame reordering isn't limited in the stream**, so a decoder may hold back several frames. Adding `max_num_reorder_frames` = 0 to the parameter sets before decoding avoids that.
+- **The stream can stop after a restart.** Two or three seconds after the first login following a restart, the device sometimes stops sending video, sound and latency reports, but still answers commands, input and logins. Why isn't known. Logging in again from the same local port is accepted and changes nothing. After a login from another port, the stream began about 4 seconds after the last packet from the old one, so the device seems to serve one port at a time and to give up on it after 4 seconds of silence.
 - **Mouse reports must be paced.** The device confirms each one in about 2 ms but passes them on more slowly and queues the rest. Sending about 500 a second makes the pointer lag further and further behind. One every 12 ms works well.
 - **Mouse positions cover the desktop, not the picture.** The device sends the whole HDMI signal. If the computer adds black bars around its desktop, measure positions from the edges of the desktop inside them.
 - **Complex scenes drop frames.** At quality 2 the stream levels off near 5.5 Mbit/s, and the device leaves out up to 15% of the frames. Their numbers have no gaps, so only the frame rate shows it.

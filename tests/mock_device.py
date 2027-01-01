@@ -1,6 +1,6 @@
 """A stand-in for an AURGA device, written from docs/protocol.md.
 
-mock_device.py VIDEO.h264 [--passcode X] [--loss 0.05] [--no-discovery] [--status N] [--bind IP] [--stall 3,2] [--hdmi 3] [--fps 60]
+mock_device.py VIDEO.h264 [--passcode X] [--loss 0.05] [--no-discovery] [--status N] [--bind IP] [--stall 3,2] [--hdmi 3] [--fps 60] [--stuck 2]
 Sends --fps frames per second (default 30) until the client asks for 60. Prints what it saw as JSON on SIGTERM.
 """
 import argparse, hashlib, json, math, random, re, signal, socket, struct, subprocess, sys, time
@@ -13,6 +13,7 @@ ap.add_argument("--stall", help="START,LENGTH in seconds: go silent and forget t
 ap.add_argument("--pointer", type=float, help="VIDEO holds two stills; show the one for the half the mouse is in, after this many seconds")
 ap.add_argument("--fps", type=int, default=30)
 ap.add_argument("--hdmi", type=float, help="report a new HDMI signal after this many seconds")
+ap.add_argument("--stuck", type=float, help="after this many seconds stop streaming but go on answering, until a client on another port has waited for the old one to be quiet for 4 seconds")
 a = ap.parse_args()
 began = None
 rnd = random.Random(1)
@@ -54,6 +55,7 @@ audio_at = audio_no = 0
 client, streaming, fps, fno, at, nextt, pend = None, False, a.fps, 0, 0, 0, {}
 last, done, status_no, lat_t, last_input = 0, {}, 100, 0, 0
 pending_status = {}
+stuck, heard = None, {}               # the port that gets no stream, and when each was last heard
 while True:
     now = time.monotonic()
     if streaming and began is None: began = now
@@ -65,6 +67,9 @@ while True:
                 try: x.recvfrom(4096)
                 except BlockingIOError: pass
         a.stall = None; streaming = False; pend = {}; pending_status = {}; last_input = 0; at = 7; continue
+    if a.stuck and began and now - began > a.stuck: a.stuck = None; stuck = client; seen["stuck"] = []
+    if stuck and client != stuck and now - heard[stuck] > 4:
+        seen["stuck"].append("freed"); stuck = None; at = 0; pend = {}
     if a.hdmi and began and now - began > a.hdmi:
         a.hdmi = None; status_no += 1; at = 7; pend = {}
         pending_status[20, status_no] = pkt(20, status_no, sets, pid=1)
@@ -79,7 +84,7 @@ while True:
         try: d, src = s.recvfrom(4096)
         except BlockingIOError: break
         if rnd.random() < a.loss: seen["dropped"] += 1; continue
-        client, last = src, now
+        client, last = src, now; heard[src] = now
         while d:
             if d[4] == 2:                 # Wake on LAN has its own packet
                 assert d[5] == 0x6e and len(d) == 61, d
@@ -100,6 +105,7 @@ while True:
                         r[2] = 1; r[3] = 2; r[4:6] = struct.pack("<H", 48000); r[6] = 1; r[7] = len(sets)
                         r[8:8 + len(sets)] = sets
                     done[no] = bytes(r)
+                    if stuck: seen["stuck"].append("old port" if src == stuck else "new port")
                 send(pkt(4, no, done[no]))
             elif kind == 5: streaming = True; send(pkt(5, no)); nextt = nextt or now
             elif kind == 8:
@@ -130,6 +136,7 @@ while True:
                 assert size == 0; seen["echoes"][str(kind)] = seen["echoes"].get(str(kind), 0) + 1
                 pending_status.pop((kind, no), None)
     if streaming and now - last > 4: seen["timeouts"] += 1; streaming = False
+    if stuck: nextt = now; time.sleep(.0005); continue
     if streaming and now >= nextt:
         nextt = max(nextt + 1 / fps, now - .1)
         while moves and moves[0][0] <= now: half = moves.pop(0)[1]
