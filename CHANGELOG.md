@@ -2,7 +2,7 @@
 
 ## 0.7.1
 
-- **The picture comes back after the AURGA restarts.** It could freeze a second or two after the connection returned, at 0 fps, while the mouse and keyboard still worked. The AURGA sometimes stops sending then. OpenAurga now notices after about 3 seconds and connects in a way that makes it start again, so the picture should return after another 4 seconds or so, instead of only after you disconnect
+- **The picture comes back after the AURGA restarts.** It could freeze a second or two after the connection returned, at 0 fps, while the mouse and keyboard still worked. The AURGA sometimes stops sending then. OpenAurga now notices and connects in a way that makes it start again, so the picture should return after 4 to 5 seconds, instead of only after you disconnect
 
 **Download** `OpenAurga-setup.exe` or `OpenAurga-portable.zip` for Windows, `OpenAurga-x86_64.AppImage` for Linux, or `OpenAurga.apk` for Android. Version 0.7.0 updates itself.
 

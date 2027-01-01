@@ -18,8 +18,14 @@ const REPEAT: Duration = Duration::from_millis(200);
 const GIVE_UP: Duration = Duration::from_secs(4);
 /// The device normally sends several packets a second, so this long without one means trouble.
 const SILENCE: Duration = Duration::from_secs(2);
-/// The same while it still answers commands. A device can stop its stream like that soon after it restarted.
+/// The same while it still answers commands.
 const STREAM_STOPPED: Duration = Duration::from_secs(3);
+/// A device often stops its stream like that 2 or 3 seconds after it restarted. Shortly after a restart this
+/// much is enough, as its wait for the old port to go quiet only begins once we notice.
+const STOPPED_AFTER_RESTART: Duration = Duration::from_millis(600);
+const AFTER_RESTART: Duration = Duration::from_secs(15);
+/// Away for at least this long means that it restarted. It takes about 25 seconds.
+const RESTART: Duration = Duration::from_secs(10);
 /// How long the stream may take to begin after logging in again from the same port. Normally it's instant,
 /// but a device whose stream stopped accepts the login and then never sends one.
 const AGAIN: Duration = Duration::from_secs(2);
@@ -55,6 +61,10 @@ pub(crate) struct Worker {
     streaming: bool,
     /// Whether an earlier login used the same port.
     port_used: bool,
+    /// When the connection was lost, until it's back.
+    lost: Option<Instant>,
+    /// Set for a while after the device restarted.
+    restarted: bool,
     /// When the current login was accepted.
     logged_in: Instant,
     /// Whether the connected computer sends a picture.
@@ -98,6 +108,8 @@ impl Worker {
             last_stream: now,
             streaming: false,
             port_used: false,
+            lost: None,
+            restarted: false,
             logged_in: now,
             signal: false,
             next_no: u32::from(u16::from_le_bytes(r)) % 10000,
@@ -186,6 +198,7 @@ impl Worker {
     }
 
     fn connection_lost(&mut self) {
+        self.lost.get_or_insert(self.last_heard);
         self.set_state(if self.ever_connected { State::Reconnecting } else { State::Connecting });
         self.log_in();
     }
@@ -314,7 +327,9 @@ impl Worker {
         if self.state != State::Connected {
             return;
         }
+        self.restarted &= now.duration_since(self.logged_in) < AFTER_RESTART;
         let patience = match (self.streaming, self.port_used) {
+            (true, _) if self.restarted => STOPPED_AFTER_RESTART,
             (true, _) => STREAM_STOPPED,
             (false, true) => AGAIN,
             (false, false) => FROM_NEW_PORT,
@@ -450,6 +465,7 @@ impl Worker {
         self.last_stream = at;
         self.streaming = false;
         self.logged_in = at;
+        self.restarted = self.lost.take().is_some_and(|since| at.duration_since(since) >= RESTART);
         let old = std::mem::take(&mut self.video).stats;
         self.earlier.lost_frames += old.lost_frames;
         self.earlier.repeated_blocks += old.repeated_blocks;
