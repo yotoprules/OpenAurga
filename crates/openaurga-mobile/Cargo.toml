@@ -1,0 +1,11 @@
+[package]
+name = "openaurga-mobile"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "What the Android and iOS apps share: sessions that hand out video and sound, typing, and settings as texts"
+
+[dependencies]
+openaurga-client = { path = "../openaurga-client" }
+openaurga-text = { path = "../openaurga-text" }

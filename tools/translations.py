@@ -33,7 +33,7 @@ def quoted(text):
 def texts():
     """Every text, with the files it is in."""
     found = {}
-    files = sorted(ROOT.glob("crates/*/src/**/*.rs")) + sorted(ROOT.glob("android/app/src/main/kotlin/**/*.kt"))
+    files = sorted(ROOT.glob("crates/*/src/**/*.rs")) + sorted(ROOT.glob("android/app/src/main/kotlin/**/*.kt")) + sorted(ROOT.glob("ios/OpenAurga/*.swift"))
     for f in files:
         # The crate itself only has texts for its tests.
         if "openaurga-text" in f.parts:
@@ -42,7 +42,8 @@ def texts():
         code = re.sub(r"^\s*//.*$", "", code.split("\n#[cfg(test)]")[0], flags=re.M)
         for m in CALL.findall(code) + (REGION.findall(code) if f.name == "regions.rs" else []):
             places = found.setdefault(plain(m), [])
-            if f.name not in places:
+            # The iOS app shares most of its texts with the others, which say enough about where they are used.
+            if f.name not in places and not (places and f.suffix == ".swift"):
                 places.append(f.name)
     return found
 

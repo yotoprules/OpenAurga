@@ -1,0 +1,43 @@
+# Temporary, while the iOS app is being made: builds it on this branch, and keeps what comes out in a draft release.
+name: iOS trial
+on:
+  push:
+    branches: [claude/project-thread-s02z78]
+permissions:
+  contents: write
+concurrency:
+  group: ios-trial
+  cancel-in-progress: true
+jobs:
+  ios:
+    name: iOS app
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      SIMULATOR: platform=iOS Simulator,name=iPhone 16,OS=18.5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install tools
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+          mkdir -p target
+          brew install xcodegen ffmpeg
+
+      - name: Build and test
+        run: |
+          set -o pipefail
+          tools/ios/build.sh test 2>&1 | tee target/build.log
+
+      - name: Keep the results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cp target/ios/seen.json target/ios/shots/ 2> /dev/null || true
+          [ ! -d target/ios/shots ] || (cd target/ios && zip -qr ../shots.zip shots)
+          gh release view ios-trial > /dev/null 2>&1 || gh release create ios-trial --draft --title "iOS trial" --notes "Temporary"
+          for f in target/OpenAurga.ipa target/shots.zip target/build.log; do [ ! -f "$f" ] || gh release upload ios-trial "$f" --clobber; done

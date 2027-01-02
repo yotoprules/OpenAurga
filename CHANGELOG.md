@@ -1,5 +1,11 @@
 # Changes
 
+## 0.8.0
+
+- **OpenAurga for iPhone and iPad.** It has what the Android app has: touch control, the on-screen keyboard, full screen when you turn the device, sound, Bluetooth setup and the AURGA's settings. It needs iOS 16 or newer and isn't in the App Store, so you install it with a sideloading tool and your own Apple account. The setup guide in the README says how. It tells you about new versions, but can't install them itself
+
+**Download** `OpenAurga-setup.exe` or `OpenAurga-portable.zip` for Windows, `OpenAurga-x86_64.AppImage` for Linux, `OpenAurga.apk` for Android, or `OpenAurga.ipa` for iPhone and iPad. Version 0.7.0 and newer update themselves.
+
 ## 0.7.2
 
 - **No more frozen picture after the AURGA restarts.** OpenAurga now gives the AURGA 5 seconds to settle before it reconnects. Video that starts sooner stopped after 2 or 3 seconds

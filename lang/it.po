@@ -15,17 +15,13 @@ msgstr "l'indirizzo di questo AURGA non è valido"
 msgid "The port needs to be a number up to 65535."
 msgstr "La porta deve essere un numero fino a 65535."
 
-#: manage.rs linux.rs windows.rs Bluetooth.kt
+#: manage.rs linux.rs windows.rs lib.rs Bluetooth.kt
 msgid "the Bluetooth connection was lost"
 msgstr "la connessione Bluetooth è caduta"
 
-#: manage.rs
+#: manage.rs lib.rs
 msgid "AURGA's website didn't answer"
 msgstr "il sito di AURGA non ha risposto"
-
-#: manage.rs lib.rs
-msgid "the passcode wasn't accepted"
-msgstr "il codice non è stato accettato"
 
 #: linux.rs
 msgid "This computer's Bluetooth service isn't running."
@@ -310,6 +306,10 @@ msgstr "la nuova versione non funziona su questo computer."
 #: update.rs
 msgid "it is installed but couldn't be started ({reason}). Close OpenAurga and start it again."
 msgstr "è installata, ma non è stato possibile avviarla ({reason}). Chiudi OpenAurga e riavvialo."
+
+#: manage.rs lib.rs
+msgid "the passcode wasn't accepted"
+msgstr "il codice non è stato accettato"
 
 #: manage.rs
 msgid "the passcode is wrong"
@@ -2894,3 +2894,27 @@ msgstr "questo dispositivo non lo permette"
 #: Update.kt
 msgid "Android couldn't install it"
 msgstr "Android non è riuscito a installarla"
+
+#: Bluetooth.swift
+msgid "Allow OpenAurga to use Bluetooth in the system's settings."
+msgstr "Consenti a OpenAurga di usare il Bluetooth nelle impostazioni di sistema."
+
+#: HomeView.swift
+msgid "If your AURGA is on this network, check that OpenAurga may use the local network. The switch is in the system's settings for this app."
+msgstr "Se il tuo AURGA è su questa rete, controlla che OpenAurga possa usare la rete locale. L'interruttore è nelle impostazioni di sistema di questa app."
+
+#: HomeView.swift
+msgid "Open the system's Wi-Fi settings and choose the network that has the same name as the AURGA. Then come back to this app."
+msgstr "Apri le impostazioni Wi-Fi del sistema e scegli la rete che ha lo stesso nome dell'AURGA. Poi torna a questa app."
+
+#: Model.swift
+msgid "Install it in the same way as this one. Your devices and settings stay."
+msgstr "Installala nello stesso modo di questa. I tuoi dispositivi e le impostazioni restano."
+
+#: Model.swift
+msgid "OpenAurga looks for your AURGA on this network and connects to it."
+msgstr "OpenAurga cerca il tuo AURGA su questa rete e vi si collega."
+
+#: Model.swift
+msgid "OpenAurga uses Bluetooth to find an AURGA nearby and change its settings."
+msgstr "OpenAurga usa il Bluetooth per trovare un AURGA nelle vicinanze e modificarne le impostazioni."

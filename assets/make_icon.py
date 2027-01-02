@@ -1,6 +1,6 @@
 """Draws the app icon: a screen with a pointer moving out of it. Needs Pillow.
 
-make_icon.py OUTPUT_FOLDER   writes openaurga.ico, icon-512.png and installer.bmp
+make_icon.py OUTPUT_FOLDER   writes openaurga.ico, icon-512.png, installer.bmp and icon-ios.png
 The interface draws the same shape in crates/openaurga-ui/src/look.rs.
 """
 import sys
@@ -11,7 +11,7 @@ TOP, BOTTOM, WHITE, GOLD = (92, 99, 220), (63, 68, 178), (255, 255, 255), (255, 
 BIG = 2048
 
 
-def draw(size):
+def draw(size, rounded=True):
     small = size <= 32
     # Small sizes need thicker lines and fewer parts to stay readable.
     margin, line = (0.0, 0.1) if small else (0.04, 0.062)
@@ -42,7 +42,8 @@ def draw(size):
     p.polygon(points, fill=255)
     p.line(points + points[:2], fill=255, width=int(BIG * 0.018), joint="curve")
     fill.paste(GOLD, mask=pointer)
-    fill.putalpha(shape)
+    if rounded:
+        fill.putalpha(shape)
     return fill.resize((size, size), Image.Resampling.LANCZOS)
 
 
@@ -59,3 +60,6 @@ side.paste(Image.new("RGB", (212, 212), WHITE), (58, 90), draw(212).getchannel("
 icon = draw(200)
 side.paste(icon, (64, 96), icon)
 side.save(out / "installer.bmp")
+
+# iOS rounds the corners itself, and wants no see-through parts.
+draw(1024, rounded=False).save(out / "icon-ios.png", optimize=True)

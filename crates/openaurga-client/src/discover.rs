@@ -19,7 +19,9 @@ impl Device {
 
 /// This computer's addresses on local networks.
 fn own_addresses() -> Vec<Ipv4Addr> {
-    let mut own: Vec<IpAddr> = if_addrs::get_if_addrs().unwrap_or_default().iter().map(|i| i.ip()).collect();
+    // That is what iOS calls the mobile network, where no AURGA is.
+    let local = |i: &&if_addrs::Interface| !i.name.starts_with("pdp_ip");
+    let mut own: Vec<IpAddr> = if_addrs::get_if_addrs().unwrap_or_default().iter().filter(local).map(|i| i.ip()).collect();
     // If the list is unavailable, ask which address would be used to go out. Nothing is sent.
     if let Ok(a) = UdpSocket::bind("0.0.0.0:0").and_then(|s| s.connect("203.0.113.1:9").and_then(|()| s.local_addr())) {
         own.push(a.ip());

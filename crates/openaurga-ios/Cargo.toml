@@ -1,0 +1,16 @@
+[package]
+name = "openaurga-ios"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "What the iOS app calls: sessions, searching, typing and the AURGA's settings"
+
+[lib]
+name = "openaurga_ios"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+openaurga-client = { path = "../openaurga-client" }
+openaurga-mobile = { path = "../openaurga-mobile" }
+openaurga-text = { path = "../openaurga-text" }

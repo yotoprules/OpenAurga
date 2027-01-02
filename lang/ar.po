@@ -15,17 +15,13 @@ msgstr "عنوان جهاز AURGA هذا غير صالح"
 msgid "The port needs to be a number up to 65535."
 msgstr "يجب أن يكون المنفذ رقمًا لا يزيد على 65535."
 
-#: manage.rs linux.rs windows.rs Bluetooth.kt
+#: manage.rs linux.rs windows.rs lib.rs Bluetooth.kt
 msgid "the Bluetooth connection was lost"
 msgstr "انقطع اتصال البلوتوث"
 
-#: manage.rs
+#: manage.rs lib.rs
 msgid "AURGA's website didn't answer"
 msgstr "لم يستجب موقع AURGA"
-
-#: manage.rs lib.rs
-msgid "the passcode wasn't accepted"
-msgstr "لم يُقبل رمز المرور"
 
 #: linux.rs
 msgid "This computer's Bluetooth service isn't running."
@@ -310,6 +306,10 @@ msgstr "الإصدار الجديد لا يعمل على هذا الكمبيوت
 #: update.rs
 msgid "it is installed but couldn't be started ({reason}). Close OpenAurga and start it again."
 msgstr "تم التثبيت لكن تعذّر التشغيل ({reason}). أغلق OpenAurga ثم شغّله من جديد."
+
+#: manage.rs lib.rs
+msgid "the passcode wasn't accepted"
+msgstr "لم يُقبل رمز المرور"
 
 #: manage.rs
 msgid "the passcode is wrong"
@@ -2894,3 +2894,27 @@ msgstr "هذا الجهاز لا يسمح بذلك"
 #: Update.kt
 msgid "Android couldn't install it"
 msgstr "لم يتمكن Android من تثبيته"
+
+#: Bluetooth.swift
+msgid "Allow OpenAurga to use Bluetooth in the system's settings."
+msgstr "اسمح لـ OpenAurga باستخدام البلوتوث في إعدادات النظام."
+
+#: HomeView.swift
+msgid "If your AURGA is on this network, check that OpenAurga may use the local network. The switch is in the system's settings for this app."
+msgstr "إذا كان جهاز AURGA على هذه الشبكة، فتحقق من السماح لـ OpenAurga باستخدام الشبكة المحلية. ستجد المفتاح في إعدادات النظام الخاصة بهذا التطبيق."
+
+#: HomeView.swift
+msgid "Open the system's Wi-Fi settings and choose the network that has the same name as the AURGA. Then come back to this app."
+msgstr "افتح إعدادات Wi-Fi في النظام واختر الشبكة التي تحمل اسم جهاز AURGA نفسه. ثم عد إلى هذا التطبيق."
+
+#: Model.swift
+msgid "Install it in the same way as this one. Your devices and settings stay."
+msgstr "ثبّته بالطريقة نفسها التي ثبّت بها هذا الإصدار. ستبقى أجهزتك وإعداداتك."
+
+#: Model.swift
+msgid "OpenAurga looks for your AURGA on this network and connects to it."
+msgstr "يبحث OpenAurga عن جهاز AURGA على هذه الشبكة ويتصل به."
+
+#: Model.swift
+msgid "OpenAurga uses Bluetooth to find an AURGA nearby and change its settings."
+msgstr "يستخدم OpenAurga البلوتوث للعثور على جهاز AURGA قريب وتغيير إعداداته."

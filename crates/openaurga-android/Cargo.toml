@@ -12,5 +12,6 @@ crate-type = ["cdylib", "lib"]
 
 [dependencies]
 openaurga-client = { path = "../openaurga-client" }
+openaurga-mobile = { path = "../openaurga-mobile" }
 openaurga-text = { path = "../openaurga-text" }
 jni = { version = "0.21", default-features = false }

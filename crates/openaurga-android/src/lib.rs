@@ -1,8 +1,6 @@
 //! The functions of `Native.kt`.
 
 mod manage;
-mod session;
-mod typing;
 
 use openaurga_text::t;
 use jni::objects::{JByteArray, JByteBuffer, JClass, JObject, JObjectArray, JString};
@@ -14,7 +12,9 @@ use openaurga_client::input::{InputEvent, Report};
 use openaurga_client::link::Link;
 use openaurga_client::manage::*;
 use openaurga_client::{parse_mac, wake_computer, Options, Target};
-use session::{Next, Session};
+use openaurga_mobile::manage::{self as shared, answer, operation};
+use openaurga_mobile::session::{Next, Session};
+use openaurga_mobile::typing;
 use std::collections::HashMap;
 use std::net::IpAddr;
 use std::ptr::null_mut;
@@ -119,7 +119,7 @@ native!(Java_io_github_yotoprules_openaurga_Native_manage(env, ip: JString<'a>, 
     let mut passcode = text(&mut env, &passcode);
     let what = texts(&mut env, &what);
     let ip = text(&mut env, &ip).parse();
-    let result = match (manage::operation(&what), ip, link.is_null()) {
+    let result = match (operation(&what), ip, link.is_null()) {
         (Some(op), _, false) => {
             // Used on this thread only, and gone before this returns.
             let mut to = Bluetooth(manage::Link { env: unsafe { env.unsafe_clone() }, object: &link });
@@ -128,13 +128,13 @@ native!(Java_io_github_yotoprules_openaurga_Native_manage(env, ip: JString<'a>, 
         (Some(op), Ok(ip), true) => run(&mut Direct(ip), &mut passcode, &op),
         _ => Err(Problem::Other(t("this AURGA's address isn't valid").into())),
     };
-    new_texts(&mut env, &manage::answer(result, passcode))
+    new_texts(&mut env, &answer(result, passcode))
 });
 
 // Returns what is wrong with settings that are about to be saved, or null.
 native!(Java_io_github_yotoprules_openaurga_Native_problem(env, settings: JObjectArray<'a>) -> jstring {
     let all = texts(&mut env, &settings);
-    let wrong = manage::settings(&all).map_or(Some(t("The port needs to be a number up to 65535.")), |s| problem(&s));
+    let wrong = shared::settings(&all).map_or(Some(t("The port needs to be a number up to 65535.")), |s| problem(&s));
     wrong.map_or(null_mut(), |p| new_text(&mut env, p))
 });
 
@@ -155,7 +155,7 @@ native!(Java_io_github_yotoprules_openaurga_Native_languages(env) -> jobjectArra
 // What is wrong with a network to join, given like for `manage`, or null.
 native!(Java_io_github_yotoprules_openaurga_Native_joinProblem(env, what: JObjectArray<'a>) -> jstring {
     let all = texts(&mut env, &what);
-    let wrong = match manage::operation(&all) {
+    let wrong = match operation(&all) {
         Some(Op::Join(j)) => join_problem(&j),
         _ => None,
     };

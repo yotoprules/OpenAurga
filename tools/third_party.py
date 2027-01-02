@@ -1,5 +1,5 @@
 """Collects the licences of everything built into a program: THIRD-PARTY-LICENSES.txt for Windows, or
-THIRD-PARTY-LICENSES-linux.txt and -android.txt with the argument "linux" or "android".
+THIRD-PARTY-LICENSES-linux.txt, -android.txt and -ios.txt with the argument "linux", "android" or "ios".
 
 Run it from the repository's folder after changing dependencies. For Linux, build with tools/linux/build.sh first.
 """
@@ -11,6 +11,7 @@ SYSTEM = (sys.argv[1:] or ["windows"])[0]
 NAME, TARGET, OUT = {
     "windows": ("Windows", "x86_64-pc-windows-gnu", "THIRD-PARTY-LICENSES.txt"),
     "linux": ("Linux", "x86_64-unknown-linux-gnu", "THIRD-PARTY-LICENSES-linux.txt"),
+    "ios": ("iOS", "aarch64-apple-ios", "THIRD-PARTY-LICENSES-ios.txt"),
     "android": ("Android", "aarch64-linux-android", "THIRD-PARTY-LICENSES-android.txt"),
 }[SYSTEM]
 PROGRAM = f"openaurga-{SYSTEM}"
@@ -63,7 +64,7 @@ listing.append("Unicode CLDR (names of countries): Unicode-3.0  https://cldr.uni
 texts[(ident / "LICENSE-UNICODE").read_text(encoding="utf8").strip()].append("Unicode CLDR")
 
 line = "=" * 78
-out = [f"OpenAurga for {NAME} contains these libraries{'' if SYSTEM == 'android' else ' and fonts'}.\n", *listing, "Rust standard library: MIT OR Apache-2.0  https://github.com/rust-lang/rust"]
+out = [f"OpenAurga for {NAME} contains these libraries{'' if SYSTEM in ('android', 'ios') else ' and fonts'}.\n", *listing, "Rust standard library: MIT OR Apache-2.0  https://github.com/rust-lang/rust"]
 if missing:
     out.append("\nThese packages come without a licence file. The licence named above applies, with the text given below for other packages:\n" + ", ".join(missing))
 for text, names in texts.items():

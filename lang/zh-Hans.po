@@ -15,17 +15,13 @@ msgstr "此 AURGA 的地址无效"
 msgid "The port needs to be a number up to 65535."
 msgstr "端口必须是不大于 65535 的数字。"
 
-#: manage.rs linux.rs windows.rs Bluetooth.kt
+#: manage.rs linux.rs windows.rs lib.rs Bluetooth.kt
 msgid "the Bluetooth connection was lost"
 msgstr "蓝牙连接已断开"
 
-#: manage.rs
+#: manage.rs lib.rs
 msgid "AURGA's website didn't answer"
 msgstr "AURGA 的网站没有响应"
-
-#: manage.rs lib.rs
-msgid "the passcode wasn't accepted"
-msgstr "密码未被接受"
 
 #: linux.rs
 msgid "This computer's Bluetooth service isn't running."
@@ -310,6 +306,10 @@ msgstr "新版本无法在此电脑上运行。"
 #: update.rs
 msgid "it is installed but couldn't be started ({reason}). Close OpenAurga and start it again."
 msgstr "已安装，但无法启动（{reason}）。请关闭 OpenAurga 后重新打开。"
+
+#: manage.rs lib.rs
+msgid "the passcode wasn't accepted"
+msgstr "密码未被接受"
 
 #: manage.rs
 msgid "the passcode is wrong"
@@ -2894,3 +2894,27 @@ msgstr "此设备不允许"
 #: Update.kt
 msgid "Android couldn't install it"
 msgstr "Android 无法安装它"
+
+#: Bluetooth.swift
+msgid "Allow OpenAurga to use Bluetooth in the system's settings."
+msgstr "请在系统设置中允许 OpenAurga 使用蓝牙。"
+
+#: HomeView.swift
+msgid "If your AURGA is on this network, check that OpenAurga may use the local network. The switch is in the system's settings for this app."
+msgstr "如果您的 AURGA 在此网络中,请检查是否允许 OpenAurga 使用本地网络。开关位于系统设置中此应用的页面。"
+
+#: HomeView.swift
+msgid "Open the system's Wi-Fi settings and choose the network that has the same name as the AURGA. Then come back to this app."
+msgstr "打开系统的 Wi-Fi 设置,选择与 AURGA 同名的网络,然后返回此应用。"
+
+#: Model.swift
+msgid "Install it in the same way as this one. Your devices and settings stay."
+msgstr "请用与安装当前版本相同的方式安装。您的设备和设置会保留。"
+
+#: Model.swift
+msgid "OpenAurga looks for your AURGA on this network and connects to it."
+msgstr "OpenAurga 会在此网络中查找您的 AURGA 并与其连接。"
+
+#: Model.swift
+msgid "OpenAurga uses Bluetooth to find an AURGA nearby and change its settings."
+msgstr "OpenAurga 使用蓝牙查找附近的 AURGA 并更改其设置。"

@@ -128,10 +128,35 @@ jobs:
           path: target/OpenAurga.apk
           if-no-files-found: error
 
+  ios:
+    name: iOS app
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      SIMULATOR: platform=iOS Simulator,name=iPhone 16,OS=18.5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install tools
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+          brew install xcodegen ffmpeg
+
+      - name: Build and test
+        run: tools/ios/build.sh test
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: OpenAurga-ios
+          path: target/OpenAurga.ipa
+          if-no-files-found: error
+
   # Publishes a version the first time it reaches main. Other changes find their version already released.
   release:
     name: Release
-    needs: [windows, linux, android]
+    needs: [windows, linux, android, ios]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     concurrency: release
