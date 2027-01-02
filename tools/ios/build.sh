@@ -27,8 +27,7 @@ xcodegen --quiet --spec ios/project.yml
 if [ "${1:-}" = test ]; then
     : "${SIMULATOR:=platform=iOS Simulator,name=iPhone 16}"
     mkdir -p "$out/shots"
-    ffmpeg -v error -y -f lavfi -i testsrc2=s=1280x720:r=60:d=20 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -b:v 8M \
-        -g 9999 -sc_threshold 0 -x264-params slices=1:aud=0 "$out/clip.h264"
+    [ -f "$out/clip.h264" ] || tools/ios/clip.sh "$out/clip.h264"
     python3 tests/mock_device.py "$out/clip.h264" > "$out/seen.json" &
     mock=$!
     trap 'kill $mock 2> /dev/null || true' EXIT

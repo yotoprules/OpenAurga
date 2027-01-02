@@ -9,12 +9,28 @@ concurrency:
   group: ios-trial
   cancel-in-progress: true
 jobs:
+  # Homebrew would have to build FFmpeg itself on these Macs, so the video for the test comes from Linux.
+  clip:
+    name: Video for the iOS test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          tools/ios/clip.sh clip.h264
+      - uses: actions/upload-artifact@v7
+        with:
+          name: test-clip
+          path: clip.h264
+
   ios:
     name: iOS app
+    needs: clip
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-15, macos-15-intel]
+        runner: [macos-15-intel]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     env:
@@ -22,13 +38,22 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-clip
+          path: target/ios
+
       - name: Install tools
+        env:
+          XCODEGEN: 2.46.0
         run: |
           rustup toolchain install stable --profile minimal
           rustup default stable
-          rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
-          mkdir -p target
-          brew install xcodegen ffmpeg
+          rustup target add aarch64-apple-ios x86_64-apple-ios aarch64-apple-ios-sim
+          curl -fsSL -o "$RUNNER_TEMP/xcodegen.zip" "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN/xcodegen.zip"
+          shasum -a 256 "$RUNNER_TEMP/xcodegen.zip"
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
 
       - name: Build and test
         run: |
