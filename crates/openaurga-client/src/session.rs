@@ -3,14 +3,15 @@ use crate::discover::{discover, nearby};
 use crate::input::{InputEvent, InputQueue};
 use crate::link::{Datagram, Incoming, Link};
 use crate::{u32_pair, Control, Event, Options, State, Stats, Target, QUIET, SLOW_FRAME};
+use openaurga_proto::discovery::request;
 use openaurga_proto::packet::{kind, parse_datagram, u32_at, Packet};
 use openaurga_proto::session::{handshake, parse_handshake_reply, Command, HandshakeReply};
 use openaurga_proto::video::{is_keyframe, Assembler, Frame};
-use openaurga_proto::SESSION_PORT;
+use openaurga_proto::{DISCOVERY_PORT, SESSION_PORT};
 use std::collections::{BTreeMap, VecDeque};
 use std::net::SocketAddr;
 use std::thread;
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 const TICK: Duration = Duration::from_millis(2);
 const REPEAT: Duration = Duration::from_millis(200);
@@ -29,12 +30,26 @@ const RESTART: Duration = Duration::from_secs(10);
 /// How long the stream may take to begin after logging in again from the same port. Normally it's instant,
 /// but a device whose stream stopped accepts the login and then never sends one.
 const AGAIN: Duration = Duration::from_secs(2);
-/// The same from a new port. The device first waits until the old one was quiet for 4 seconds, and has
-/// been seen to take 9. Trying yet another port meanwhile would make it wait longer.
-const FROM_NEW_PORT: Duration = Duration::from_secs(12);
+/// The same from a new port. The device first waits until the old one was quiet for 4 seconds. Sometimes
+/// it doesn't begin even then, and only does for the next login.
+const FROM_NEW_PORT: Duration = Duration::from_secs(6);
+/// How long a device that restarted is left alone once it answers. A stream that runs 2 or 3 seconds
+/// after that stops for good.
+const SETTLE: Duration = Duration::from_secs(5);
+/// How often to ask whether it's back, and how long until trying a login without an answer.
+const ASK: Duration = Duration::from_millis(500);
+const NO_ANSWER: Duration = Duration::from_secs(40);
 const PATIENCE: Duration = Duration::from_millis(100);
 /// Time for a requested keyframe to arrive before asking again.
 const KEYFRAME_WAIT: Duration = Duration::from_millis(400);
+
+/// Waiting for a device that was away for long, and so has probably restarted.
+struct Return {
+    since: Instant,
+    asked: Option<Instant>,
+    searched: Instant,
+    answered: Option<Instant>,
+}
 
 type OnEvent = Box<dyn FnMut(Event) + Send>;
 
@@ -63,6 +78,7 @@ pub(crate) struct Worker {
     port_used: bool,
     /// When the connection was lost, until it's back.
     lost: Option<Instant>,
+    returning: Option<Return>,
     /// Set for a while after the device restarted.
     restarted: bool,
     /// When the current login was accepted.
@@ -109,6 +125,7 @@ impl Worker {
             streaming: false,
             port_used: false,
             lost: None,
+            returning: None,
             restarted: false,
             logged_in: now,
             signal: false,
@@ -154,7 +171,9 @@ impl Worker {
                     Incoming::Other(Control::Found(ip)) => {
                         if self.state != State::Connected && ip != self.target.ip {
                             self.target.ip = ip;
-                            self.log_in();
+                            if self.returning.is_none() {
+                                self.log_in();
+                            }
                         }
                     }
                     Incoming::Other(Control::Stop) => return self.goodbye(),
@@ -224,7 +243,45 @@ impl Worker {
         if !self.ever_connected && self.failed_logins >= 2 {
             return self.set_state(State::Failed(t("The AURGA did not answer. Check that it is on and on this network.").into()));
         }
+        if self.lost.is_some_and(|since| since.elapsed() >= RESTART) {
+            let now = Instant::now();
+            self.queue.clear();
+            self.flight = None;
+            self.returning = Some(Return { since: now, asked: None, searched: now, answered: None });
+            return;
+        }
         self.log_in();
+    }
+
+    /// Asks for the device without logging in, and logs in once it has settled.
+    fn wait_for_return(&mut self, now: Instant) {
+        let Some(r) = &mut self.returning else { return };
+        let ready = match r.answered {
+            Some(at) => now.duration_since(at) >= SETTLE,
+            None => now.duration_since(r.since) >= NO_ANSWER,
+        };
+        if ready {
+            self.returning = None;
+            return self.log_in();
+        }
+        if r.answered.is_some() {
+            return;
+        }
+        let ask = r.asked.is_none_or(|at| now.duration_since(at) >= ASK);
+        let search = now.duration_since(r.searched) >= GIVE_UP;
+        if ask {
+            r.asked = Some(now);
+        }
+        if search {
+            r.searched = now;
+        }
+        if ask {
+            let time = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_millis();
+            self.link.send(request(self.link.port, time).as_bytes(), SocketAddr::new(self.target.ip, DISCOVERY_PORT));
+        }
+        if search {
+            self.search();
+        }
     }
 
     /// Looks for the device in the background, since the router may have given it a new address.
@@ -305,6 +362,9 @@ impl Worker {
     }
 
     fn timers(&mut self, now: Instant) {
+        if self.returning.is_some() {
+            return self.wait_for_return(now);
+        }
         self.send_reliable(now);
         let mut failed = None;
         let mut repeat = None;
@@ -368,6 +428,13 @@ impl Worker {
     }
 
     fn datagram(&mut self, d: Datagram) {
+        if d.from == SocketAddr::new(self.target.ip, DISCOVERY_PORT) {
+            if let Some(r) = self.returning.as_mut().filter(|r| r.answered.is_none()) {
+                r.answered = Some(d.at);
+                (self.on_event)(Event::Log("the AURGA is back, giving it a moment".into()));
+            }
+            return;
+        }
         if d.from != self.device() {
             return;
         }

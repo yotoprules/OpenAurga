@@ -1,5 +1,11 @@
 # Changes
 
+## 0.7.2
+
+- **No more frozen picture after the AURGA restarts.** OpenAurga now gives the AURGA 5 seconds to settle before it reconnects. Video that starts sooner stopped after 2 or 3 seconds
+
+**Download** `OpenAurga-setup.exe` or `OpenAurga-portable.zip` for Windows, `OpenAurga-x86_64.AppImage` for Linux, or `OpenAurga.apk` for Android. Version 0.7.0 and newer update themselves.
+
 ## 0.7.1
 
 - **The picture comes back after the AURGA restarts.** It could freeze a second or two after the connection returned, at 0 fps, while the mouse and keyboard still worked. The AURGA sometimes stops sending then. OpenAurga now notices and connects in a way that makes it start again, so the picture returns by itself after some seconds, instead of only after you disconnect

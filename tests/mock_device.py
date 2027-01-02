@@ -1,6 +1,6 @@
 """A stand-in for an AURGA device, written from docs/protocol.md.
 
-mock_device.py VIDEO.h264 [--passcode X] [--loss 0.05] [--no-discovery] [--status N] [--bind IP] [--stall 3,2] [--hdmi 3] [--fps 60] [--stuck 2]
+mock_device.py VIDEO.h264 [--passcode X] [--loss 0.05] [--no-discovery] [--status N] [--bind IP] [--stall 3,2] [--hdmi 3] [--fps 60] [--stuck 2] [--unsettled 2.5]
 Sends --fps frames per second (default 30) until the client asks for 60. Prints what it saw as JSON on SIGTERM.
 """
 import argparse, hashlib, json, math, random, re, signal, socket, struct, subprocess, sys, time
@@ -14,6 +14,7 @@ ap.add_argument("--pointer", type=float, help="VIDEO holds two stills; show the 
 ap.add_argument("--fps", type=int, default=30)
 ap.add_argument("--hdmi", type=float, help="report a new HDMI signal after this many seconds")
 ap.add_argument("--stuck", type=float, help="after this many seconds stop streaming but go on answering, until a client on another port has waited for the old one to be quiet for 4 seconds")
+ap.add_argument("--unsettled", type=float, help="after --stall, get stuck as with --stuck if a stream runs this many seconds after the return")
 a = ap.parse_args()
 began = None
 rnd = random.Random(1)
@@ -55,7 +56,7 @@ audio_at = audio_no = 0
 client, streaming, fps, fno, at, nextt, pend = None, False, a.fps, 0, 0, 0, {}
 last, done, status_no, lat_t, last_input = 0, {}, 100, 0, 0
 pending_status = {}
-stuck, heard = None, {}               # the port that gets no stream, and when each was last heard
+back = None; stuck, heard = None, {}               # the port that gets no stream, and when each was last heard
 while True:
     now = time.monotonic()
     if streaming and began is None: began = now
@@ -66,8 +67,11 @@ while True:
             for x in (s, disc):
                 try: x.recvfrom(4096)
                 except BlockingIOError: pass
-        a.stall = None; streaming = False; pend = {}; pending_status = {}; last_input = 0; at = 7; continue
+        a.stall = None; streaming = False; pend = {}; pending_status = {}; last_input = 0; at = 7; back = time.monotonic(); continue
     if a.stuck and began and now - began > a.stuck: a.stuck = None; stuck = client; seen["stuck"] = []
+    if a.unsettled and back and now - back > a.unsettled:
+        back = None
+        if streaming: stuck = client; seen["stuck"] = []
     if stuck and client != stuck and now - heard[stuck] > 4:
         seen["stuck"].append("freed"); stuck = None; at = 0; pend = {}
     if a.hdmi and began and now - began > a.hdmi:
