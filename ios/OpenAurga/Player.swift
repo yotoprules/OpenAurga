@@ -121,11 +121,11 @@ final class VideoPlayer {
         let made = VTDecompressionSessionCreate(allocator: nil, formatDescription: new, decoderSpecification: nil, imageBufferAttributes: pictures as CFDictionary, outputCallback: nil, decompressionSessionOut: &decoder)
         guard let decoder else { return Log.line("video: no decoder: \(made)") }
         VTSessionSetProperty(decoder, key: kVTDecompressionPropertyKey_RealTime, value: kCFBooleanTrue)
-        var hardware: CFTypeRef?
+        var hardware: Unmanaged<CFBoolean>?
         if #available(iOS 17, *) {
             VTSessionCopyProperty(decoder, key: kVTDecompressionPropertyKey_UsingHardwareAcceleratedVideoDecoder, allocator: nil, valueOut: &hardware)
         }
-        Log.line("video: decoder ready, hardware: \(hardware.map { "\($0)" } ?? "unknown")")
+        Log.line("video: decoder ready, hardware: \(hardware.map { "\(CFBooleanGetValue($0.takeRetainedValue()))" } ?? "unknown")")
     }
 
     private func decode(_ f: Session.Frame) {

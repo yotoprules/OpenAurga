@@ -30,8 +30,10 @@ if [ "${1:-}" = test ]; then
     [ -f "$out/clip.h264" ] || tools/ios/clip.sh "$out/clip.h264"
     python3 tests/mock_device.py "$out/clip.h264" > "$out/seen.json" &
     mock=$!
-    trap 'kill $mock 2> /dev/null || true' EXIT
-    TEST_RUNNER_SHOTS="$PWD/$out/shots" xcodebuild test -quiet -project ios/OpenAurga.xcodeproj -scheme OpenAurga \
+    # The app's log shows why something failed.
+    trap 'kill $mock 2> /dev/null || true
+        find ~/Library/Developer/CoreSimulator/Devices -name "openaurga-log*" -newer "$out/seen.json" -exec cat {} + || true' EXIT
+    TEST_RUNNER_SHOTS="$PWD/$out/shots" xcodebuild test -project ios/OpenAurga.xcodeproj -scheme OpenAurga \
         -destination "$SIMULATOR" -derivedDataPath "$out/derived"
     kill $mock
     wait $mock || true

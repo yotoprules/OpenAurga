@@ -59,7 +59,7 @@ jobs:
       - name: Build and test
         run: |
           set -o pipefail
-          tools/ios/build.sh test 2>&1 | tee target/build.log
+          tools/ios/build.sh test 2>&1 | tee target/build.log | grep -vE "^ +(cd|export|/Applications|builtin)|^$|IDETest|SwiftCompile|^(Swift|Ld|Copy|Process|Write|Mk|Touch|Code|Ext|Comp|Emit|Reg|Val|Create|Gen)"
 
       - name: Keep the results
         if: always()

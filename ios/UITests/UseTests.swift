@@ -4,6 +4,10 @@ import XCTest
 final class UseTests: XCTestCase {
     private let app = XCUIApplication()
 
+    override func tearDown() {
+        if testRun?.hasSucceeded == false { shoot("failed") }
+    }
+
     override func setUp() {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
@@ -39,6 +43,7 @@ final class UseTests: XCTestCase {
 
         app.buttons["Connect"].firstMatch.tap()
         let picture = wait(app.otherElements["Picture of the connected computer"])
+        shoot("connected")
         let fps = app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'fps'")).firstMatch
         _ = wait(fps)
         sleep(3)
