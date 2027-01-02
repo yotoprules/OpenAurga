@@ -32,8 +32,8 @@ if [ "${1:-}" = test ]; then
     mock=$!
     # The app's log shows why something failed.
     trap 'kill $mock 2> /dev/null || true
-        find ~/Library/Developer/CoreSimulator/Devices -name "openaurga-log*" -newer "$out/seen.json" -exec cat {} + || true' EXIT
-    TEST_RUNNER_SHOTS="$PWD/$out/shots" xcodebuild test -project ios/OpenAurga.xcodeproj -scheme OpenAurga \
+        find ~/Library/Developer/CoreSimulator/Devices -name "openaurga-log*" -newer ios/build/Info.plist -exec cat {} + || true' EXIT
+    TEST_RUNNER_SHOTS="$PWD/$out/shots" xcodebuild test -parallel-testing-enabled NO -project ios/OpenAurga.xcodeproj -scheme OpenAurga \
         -destination "$SIMULATOR" -derivedDataPath "$out/derived"
     kill $mock
     wait $mock || true

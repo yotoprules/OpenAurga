@@ -146,9 +146,12 @@ final class SessionController: UIViewController, GestureTarget, KeyTarget, UIShe
         line.alignment = .center
         for v in [bar, line, words] as [UIView] { v.semanticContentAttribute = direction }
         for l in [name, status] { l.textAlignment = Words.mirrored ? .right : .left }
-        line.frame = bar.bounds.insetBy(dx: 10, dy: 0)
-        line.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        line.translatesAutoresizingMaskIntoConstraints = false
         bar.addSubview(line)
+        NSLayoutConstraint.activate([
+            line.leftAnchor.constraint(equalTo: bar.leftAnchor, constant: 10), line.rightAnchor.constraint(equalTo: bar.rightAnchor, constant: -10),
+            line.topAnchor.constraint(equalTo: bar.topAnchor), line.bottomAnchor.constraint(equalTo: bar.bottomAnchor),
+        ])
 
         pad.backgroundColor = .secondarySystemGroupedBackground
         pad.layer.cornerRadius = 16
