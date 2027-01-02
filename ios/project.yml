@@ -10,8 +10,9 @@ settings:
     SWIFT_VERSION: "5.0"
     SWIFT_INCLUDE_PATHS: $(PROJECT_DIR)/Core
     LIBRARY_SEARCH_PATHS[sdk=iphoneos*]: $(PROJECT_DIR)/../target/aarch64-apple-ios/release
-    LIBRARY_SEARCH_PATHS[sdk=iphonesimulator*]: $(PROJECT_DIR)/../target/aarch64-apple-ios-sim/release
-    ARCHS: arm64
+    LIBRARY_SEARCH_PATHS[sdk=iphonesimulator*]: $(PROJECT_DIR)/../target/${SIM_TARGET}/release
+    ARCHS[sdk=iphoneos*]: arm64
+    ARCHS[sdk=iphonesimulator*]: ${SIM_ARCH}
     TARGETED_DEVICE_FAMILY: "1,2"
     MARKETING_VERSION: ${VERSION}
     CURRENT_PROJECT_VERSION: ${VERSION}

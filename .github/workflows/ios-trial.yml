@@ -11,7 +11,11 @@ concurrency:
 jobs:
   ios:
     name: iOS app
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     env:
       SIMULATOR: platform=iOS Simulator,name=iPhone 16,OS=18.5
@@ -22,7 +26,7 @@ jobs:
         run: |
           rustup toolchain install stable --profile minimal
           rustup default stable
-          rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
           mkdir -p target
           brew install xcodegen ffmpeg
 
@@ -35,9 +39,10 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: trial-${{ matrix.runner }}
           GH_REPO: ${{ github.repository }}
         run: |
           cp target/ios/seen.json target/ios/shots/ 2> /dev/null || true
           [ ! -d target/ios/shots ] || (cd target/ios && zip -qr ../shots.zip shots)
-          gh release view ios-trial > /dev/null 2>&1 || gh release create ios-trial --draft --title "iOS trial" --notes "Temporary"
-          for f in target/OpenAurga.ipa target/shots.zip target/build.log; do [ ! -f "$f" ] || gh release upload ios-trial "$f" --clobber; done
+          gh release view $TAG > /dev/null 2>&1 || gh release create $TAG --draft --title "iOS trial" --notes "Temporary"
+          for f in target/OpenAurga.ipa target/shots.zip target/build.log; do [ ! -f "$f" ] || gh release upload $TAG "$f" --clobber; done

@@ -8,10 +8,16 @@ cd "$(dirname "$0")/../.."
 export IPHONEOS_DEPLOYMENT_TARGET=16.0
 VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 export VERSION
+# A simulator runs programs for the Mac's own processor.
+case $(uname -m) in
+    arm64) SIM_TARGET=aarch64-apple-ios-sim SIM_ARCH=arm64 ;;
+    *) SIM_TARGET=x86_64-apple-ios SIM_ARCH=x86_64 ;;
+esac
+export SIM_TARGET SIM_ARCH
 out=target/ios
 
 targets=aarch64-apple-ios
-[ "${1:-}" != test ] || targets="$targets aarch64-apple-ios-sim"
+[ "${1:-}" != test ] || targets="$targets $SIM_TARGET"
 for target in $targets; do cargo build --release --locked --target "$target" -p openaurga-ios; done
 
 rm -rf ios/build "$out/Payload" target/OpenAurga.ipa
