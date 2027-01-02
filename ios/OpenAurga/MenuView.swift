@@ -9,6 +9,10 @@ struct MenuView: View {
     @State var sound: Bool
     @State var input: Bool
     @State var quality: Int
+    @Environment(\.verticalSizeClass) private var height
+
+    /// A phone can be turned while the menu is open, which changes this.
+    private var isFull: Bool { UIDevice.current.userInterfaceIdiom == .pad ? full : height == .compact }
 
     var body: some View {
         NavigationStack {
@@ -59,7 +63,7 @@ struct MenuView: View {
     private var tiles: some View {
         HStack(spacing: 8) {
             if input { tile("keyboard", t("Keyboard")) { to.closeMenu { to.toggleKeyboard() } } }
-            tile(full ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right", full ? t("Leave full screen") : t("Full screen")) { to.closeMenu { to.toggleFull() } }
+            tile(isFull ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right", isFull ? t("Leave full screen") : t("Full screen")) { to.closeMenu { to.toggleFull() } }
             tile(sound ? "speaker.wave.2" : "speaker.slash", sound ? t("Sound on") : t("Sound off"), on: sound) {
                 sound.toggle()
                 to.setSound(sound)
