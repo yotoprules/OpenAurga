@@ -58,8 +58,11 @@ final class UseTests: XCTestCase {
         // Typing.
         app.buttons["Keyboard"].firstMatch.tap()
         _ = wait(app.keyboards.firstMatch)
+        // New simulators explain their keyboard first.
+        let explained = app.buttons["Continue"]
+        if explained.waitForExistence(timeout: 2) { explained.tap() }
         shoot("keyboard")
-        app.keyboards.keys["a"].tap()
+        wait(app.keyboards.keys["a"]).tap()
         app.buttons["Keyboard"].firstMatch.tap()
 
         // On its side, with the menu.

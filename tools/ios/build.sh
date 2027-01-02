@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the iOS app into target/OpenAurga.ipa. With the argument "test", tries it in a simulator first.
+# Builds the iOS app into target/OpenAurga.ipa. With the argument "test", then tries it in a simulator.
 #
 # Needs a Mac with Xcode 16 or newer, Rust with the targets below, and XcodeGen. The tests also need ffmpeg and OpenSSL.
 # The app isn't signed for a device. Sideloading tools do that with the Apple account of whoever installs it.
@@ -24,11 +24,18 @@ rm -rf ios/build "$out/Payload" target/OpenAurga.ipa
 python3 tools/ios/strings.py ios/build/strings
 xcodegen --quiet --spec ios/project.yml
 
+xcodebuild build -quiet -project ios/OpenAurga.xcodeproj -scheme OpenAurga -configuration Release \
+    -destination generic/platform=iOS -derivedDataPath "$out/derived" CODE_SIGNING_ALLOWED=NO
+mkdir -p "$out/Payload"
+cp -R "$out/derived/Build/Products/Release-iphoneos/OpenAurga.app" "$out/Payload/"
+codesign --force --sign - "$out/Payload/OpenAurga.app"
+(cd "$out" && zip -qry ../OpenAurga.ipa Payload)
+
 if [ "${1:-}" = test ]; then
     : "${SIMULATOR:=platform=iOS Simulator,name=iPhone 16}"
     mkdir -p "$out/shots"
     [ -f "$out/clip.h264" ] || tools/ios/clip.sh "$out/clip.h264"
-    python3 tests/mock_device.py "$out/clip.h264" > "$out/seen.json" &
+    python3 tests/mock_device.py "$out/clip.h264" --fps 10 > "$out/seen.json" &
     mock=$!
     # The app's log shows why something failed.
     trap 'kill $mock 2> /dev/null || true
@@ -39,10 +46,3 @@ if [ "${1:-}" = test ]; then
     wait $mock || true
     python3 tests/ios_seen.py "$out/seen.json"
 fi
-
-xcodebuild build -quiet -project ios/OpenAurga.xcodeproj -scheme OpenAurga -configuration Release \
-    -destination generic/platform=iOS -derivedDataPath "$out/derived" CODE_SIGNING_ALLOWED=NO
-mkdir -p "$out/Payload"
-cp -R "$out/derived/Build/Products/Release-iphoneos/OpenAurga.app" "$out/Payload/"
-codesign --force --sign - "$out/Payload/OpenAurga.app"
-(cd "$out" && zip -qry ../OpenAurga.ipa Payload)
