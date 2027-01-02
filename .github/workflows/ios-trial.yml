@@ -46,12 +46,13 @@ jobs:
       - name: Install tools
         env:
           XCODEGEN: 2.46.0
+          XCODEGEN_SHA256: 4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806
         run: |
           rustup toolchain install stable --profile minimal
           rustup default stable
           rustup target add aarch64-apple-ios x86_64-apple-ios aarch64-apple-ios-sim
           curl -fsSL -o "$RUNNER_TEMP/xcodegen.zip" "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN/xcodegen.zip"
-          shasum -a 256 "$RUNNER_TEMP/xcodegen.zip"
+          shasum -a 256 -c <<< "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip"
           unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
 

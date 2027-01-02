@@ -290,7 +290,9 @@ final class SessionController: UIViewController, GestureTarget, KeyTarget, UIShe
                 let h = min(all.width / aspect, (bottom - top) * 0.6)
                 picture.frame = CGRect(x: all.minX, y: top, width: all.width, height: h)
                 let foot = bottom - 12 - (buttons.isHidden ? 0 : 64)
-                pad.frame = CGRect(x: safe.minX + 12, y: picture.frame.maxY + 12, width: safe.width - 24, height: max(foot - picture.frame.maxY - 12, 1))
+                let head: CGFloat = picture.frame.maxY + 12
+                let left: CGFloat = max(foot - head, 1)
+                pad.frame = CGRect(x: safe.minX + 12, y: head, width: safe.width - 24, height: left)
                 buttons.frame = CGRect(x: pad.frame.minX, y: pad.frame.maxY + 8, width: pad.frame.width, height: 56)
                 hint.frame = pad.bounds.insetBy(dx: 16, dy: 8)
             }

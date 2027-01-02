@@ -24,8 +24,7 @@ targets:
     sources:
       - OpenAurga
       - Assets.xcassets
-      - path: build/strings
-        group: Generated
+      - build/strings
       - { path: ../LICENSE, buildPhase: resources }
       - { path: ../NOTICE.md, buildPhase: resources }
       - { path: ../THIRD-PARTY-LICENSES-ios.txt, buildPhase: resources }
